@@ -103,8 +103,8 @@ def test_sign_up():
     time.sleep(5)
     sucsmsg= driver.find_element(By.XPATH,"//p[@class='form-success signUp-success' and @id='signUp-success']")
     textmsg=sucsmsg.text
-    driver.get_screenshot_as_png()
-    driver.save_screenshot("newuser.png")
+    #driver.get_screenshot_as_png()
+    #driver.save_screenshot("SSnewuser.png")
 
     if "successfully" in textmsg:
         print("Sign up successfully")
