@@ -16,6 +16,7 @@ from seleniumbase import BaseCase
 import datetime
 
 # Launch browser and navigate to website
+
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
 driver.maximize_window()
 driver.get("https://test.estateagentpower.com")
