@@ -92,8 +92,8 @@ def  submit_profile():
     lname.send_keys(Keys.CONTROL + 'a')
     lname.send_keys("Account")
 
-      # Enter phone number
-    '''
+    # Enter phone number
+    
     phno=driver.find_element(By.ID, "phone_number")
     phno.click()
     phno.clear()
@@ -111,8 +111,10 @@ def  submit_profile():
     driver.find_element(By.ID, "otp").click()
     driver.find_element(By.ID, "otp").send_keys("8555")
     driver.find_element(By.ID, "submit_otp_button").click()
-    driver.find_element(By.CSS_SELECTOR, ".swal-button").click()
-    time.sleep(2)'''
+    time.sleep(3)
+    confirm=driver.find_element(By.CLASS_NAME,"swal-button swal-button--confirm")
+    driver.execute_script("arguments[0].click();", confirm)
+    time.sleep(2)
     
 
      
@@ -143,8 +145,9 @@ def  submit_profile():
     #slect random address from london
     html_list = driver.find_elements(By.CLASS_NAME,"suggestion-item")
     random_num = random.choice(html_list)
-    actions = ActionChains(driver)
-    actions.scroll_by_amount()
+    #actions = ActionChains(driver)
+    driver.execute_script("window.scrollBy(0,350)")
+    #actions.scroll_by_amount(0, 200)
     random_num.click()
     time.sleep(5) 
 
