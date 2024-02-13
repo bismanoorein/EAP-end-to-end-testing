@@ -1,4 +1,5 @@
-import random as r
+import random 
+import random 
 from typing import Self
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
@@ -9,8 +10,8 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select
 from selenium.webdriver.common.keys import Keys
 import time
-import autoit
-import os
+import phonenumbers
+
 from selenium.webdriver.common.action_chains import ActionChains 
 from seleniumbase import BaseCase
 import datetime
@@ -76,27 +77,21 @@ def generate_phonenum():
    for i in ph_no: 
     print(i, end="") 
     return ph_no
-
-def generate_random_numbers(count, min_value, max_value):
-    """
-    Generate a list of random integers within a given range.
-    Args:
-        count (int): The number of random integers to generate.
-        min_value (int): The minimum value for the random integers.
-        max_value (int): The maximum value for the random integers.
-    Returns:
-        list: A list of random integers.
-    """
-    random_numbers = [r.randint(min_value, max_value) for _ in range(count)]
-    return random_numbers
-   # Example usage:
-    random_numbers = generate_random_numbers(10, 1, 100)
-    print(random_numbers)
    
+
+
+    
+
+# select random option
+def random_option(list):
+    random_option = r.choice(list)
+    print(random_option)
+    return random_option
+
+
 # wait for page to load properly
 time.sleep(5)
-
-
+   
 # FIll basic details
 def  submit_profile():
     driver.get("https://test.estateagentpower.com/profile")
@@ -116,14 +111,16 @@ def  submit_profile():
     lname.send_keys(Keys.CONTROL + 'a')
     lname.send_keys("Account")
 
+      # Enter phone number
+    '''
     phno=driver.find_element(By.ID, "phone_number")
     phno.click()
-   
     phno.clear()
-    ph_no="+91856235687"
-    phno.send_keys("+918568528548")
+    #random_numbers = generate_random_numbers(10, 8, 10)
+    # print(random_numbers)
+    
+    phno.send_keys("+918568528545")
     time.sleep(2)
-
     driver.find_element(By.ID, "verify_button").click()
     time.sleep(2)
     element = driver.find_element(By.ID, "verify_button")
@@ -135,9 +132,10 @@ def  submit_profile():
     driver.find_element(By.ID, "otp").send_keys("8555")
     driver.find_element(By.ID, "submit_otp_button").click()
     driver.find_element(By.CSS_SELECTOR, ".swal-button").click()
-    time.sleep(2)
+    time.sleep(2)'''
     
-    
+
+     
     dob=driver.find_element(By.ID, "date_of_birth")
     dob.click()
     dob.clear()
@@ -146,23 +144,46 @@ def  submit_profile():
  
     driver.find_element(By.ID, "place_of_birth").click()
     driver.find_element(By.ID, "place_of_birth").send_keys("London")
+
+    #upload ID and id proof
+    id= driver.find_element(By.XPATH,"//input[@class='form-control fileInput' and @name='identity_proof']")
+    id.send_keys("D:\Digitsc\download.jpg")
+
+    #upload ID and adress proof
+    add_proof= driver.find_element(By.XPATH,"//input[@class='form-control fileInput' and @name='address_proof']")
+    add_proof.send_keys("D:\Digitsc\download.jpg")
    
+    
+    
+    # enter address
     address=driver.find_element(By.ID, "input")
-    address.click()
-    address.clear()
-    address.send_keys("London")
+    address.send_keys("London") 
+   
+    time.sleep(5)
+    #slect random address from london
+    html_list = driver.find_elements(By.CLASS_NAME,"suggestion-item")
+    random_num = random.choice(html_list)
+    actions = ActionChains(driver)
+    actions.scroll_by_amount()
+    random_num.click()
+    time.sleep(5) 
+
+    #select city from dropdown if not selected
+    city_list=Select(driver.find_element(By.NAME,"city"))
+    print(city_list.all_selected_options)
+    city_list.select_by_value('London')
+    time.sleep(4)
+
+
 
     driver.find_element(By.CSS_SELECTOR, ".suggestion-item:nth-child(4)").click()
     driver.find_element(By.ID, "btn-save-profile").click()
     driver.execute_script("window.scrollTo(0,593.5999755859375)")
-    driver.find_element(By.ID, "identity_proof").click()
-    driver.find_element(By.ID, "identity_proof").send_keys("C:\\fakepath\\download.jpg")
-    driver.find_element(By.ID, "address_proof").click()
-    driver.find_element(By.ID, "address_proof").send_keys("C:\\fakepath\\download.jpg")
-    driver.find_element(By.ID, "btn-save-profile").click()
+    
     driver.find_element(By.CSS_SELECTOR, ".swal-button").click()
     driver.find_element(By.ID, "btn-save-next-profile").click()
     driver.find_element(By.CSS_SELECTOR, ".form-check:nth-child(3) > .form-check-label").click()
+   
     driver.find_element(By.NAME, "verification_mode").click()
     driver.find_element(By.ID, "btn-initiate-verification").click()
     driver.find_element(By.CSS_SELECTOR, ".swal-button").click()
