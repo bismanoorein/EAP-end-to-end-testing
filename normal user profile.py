@@ -1,4 +1,5 @@
-import random as r
+import random
+import time
 from typing import Self
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
@@ -9,7 +10,6 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select
 from selenium.webdriver.common.keys import Keys
 import time
-import autoit
 import os
 from selenium.webdriver.common.action_chains import ActionChains 
 from seleniumbase import BaseCase
@@ -60,41 +60,17 @@ def loginTest(username, password):
     except:
         return False
  
-def generate_phonenum():
 
-   ph_no = [] 
-  
-   # the first number should be in the range of 7 to 9 
-   ph_no.append(r.randint(7, 9)) 
-  
-  # the for loop is used to append the other 9 numbers. 
-  # the other 9 numbers can be in the range of 0 to 9. 
-   for i in range(1, 10): 
-    ph_no.append(r.randint(0, 9)) 
-  
-  # printing the number 
-   for i in ph_no: 
-    print(i, end="") 
-    return ph_no
 
-def generate_random_numbers(count, min_value, max_value):
-    """
-    Generate a list of random integers within a given range.
-    Args:
-        count (int): The number of random integers to generate.
-        min_value (int): The minimum value for the random integers.
-        max_value (int): The maximum value for the random integers.
-    Returns:
-        list: A list of random integers.
-    """
-    random_numbers = [r.randint(min_value, max_value) for _ in range(count)]
-    return random_numbers
-   # Example usage:
-    random_numbers = generate_random_numbers(10, 1, 100)
-    print(random_numbers)
-   
-# wait for page to load properly
-time.sleep(5)
+def generate_random_phone_number():
+    
+    first_digit = str(random.randint(7, 9)) 
+    rest_of_number = str(random.randint(100000000, 999999999)).zfill(9)
+    phone_number = first_digit + rest_of_number
+    return phone_number
+    
+
+time.sleep(3)
 
 
 # FIll basic details
@@ -118,10 +94,10 @@ def  submit_profile():
 
     phno=driver.find_element(By.ID, "phone_number")
     phno.click()
-   
     phno.clear()
-    ph_no="+91856235687"
-    phno.send_keys("+918568528548")
+    random_phone_number = generate_random_phone_number()
+    number = "+91"+random_phone_number
+    phno.send_keys(number)
     time.sleep(2)
 
     driver.find_element(By.ID, "verify_button").click()
