@@ -21,9 +21,9 @@ from selenium.common.exceptions import NoSuchElementException
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
 driver.maximize_window()
 driver.get("https://test.estateagentpower.com")
-title=driver.title
-
 time.sleep(5)
+#accept cookies
+driver.find_element(By.XPATH,"//div[@id='cookie-consent-popup']//div/button[@id='cookie-consent-accept']").click()
 
 # Ask email and passowrd to login first time
 '''user_fname=input("What is your name ?\n")
@@ -64,8 +64,8 @@ def generate_phonenum():
 
    ph_no = [] 
   
-   # the first number should be in the range of 6 to 9 
-   ph_no.append(r.randint(6, 9)) 
+   # the first number should be in the range of 7 to 9 
+   ph_no.append(r.randint(7, 9)) 
   
   # the for loop is used to append the other 9 numbers. 
   # the other 9 numbers can be in the range of 0 to 9. 
@@ -77,6 +77,22 @@ def generate_phonenum():
     print(i, end="") 
     return ph_no
 
+def generate_random_numbers(count, min_value, max_value):
+    """
+    Generate a list of random integers within a given range.
+    Args:
+        count (int): The number of random integers to generate.
+        min_value (int): The minimum value for the random integers.
+        max_value (int): The maximum value for the random integers.
+    Returns:
+        list: A list of random integers.
+    """
+    random_numbers = [r.randint(min_value, max_value) for _ in range(count)]
+    return random_numbers
+   # Example usage:
+    random_numbers = generate_random_numbers(10, 1, 100)
+    print(random_numbers)
+   
 # wait for page to load properly
 time.sleep(5)
 
@@ -102,10 +118,11 @@ def  submit_profile():
 
     phno=driver.find_element(By.ID, "phone_number")
     phno.click()
-    phno.send_keys(Keys.CONTROL + 'a')
-    ph_num = str(generate_phonenum())
-    n = ph_num.replace(",","")
-    phno.send_keys(n)
+   
+    phno.clear()
+    ph_no="+91856235687"
+    phno.send_keys("+918568528548")
+    time.sleep(2)
 
     driver.find_element(By.ID, "verify_button").click()
     time.sleep(2)
@@ -113,21 +130,28 @@ def  submit_profile():
     actions = ActionChains(driver)
     actions.move_to_element(element).perform()
     element = driver.find_element(By.CSS_SELECTOR, "body")
-    actions = ActionChains(driver)
-    actions.move_to_element(element, 0, 0).perform()
+    
     driver.find_element(By.ID, "otp").click()
-    driver.find_element(By.ID, "otp").send_keys("855")
+    driver.find_element(By.ID, "otp").send_keys("8555")
     driver.find_element(By.ID, "submit_otp_button").click()
     driver.find_element(By.CSS_SELECTOR, ".swal-button").click()
-    driver.find_element(By.CSS_SELECTOR, ".mb-3 > .form-group:nth-child(3)").click()
-    driver.find_element(By.ID, "date_of_birth").click()
-    driver.find_element(By.ID, "date_of_birth").click()
-    driver.find_element(By.ID, "date_of_birth").send_keys("27051989")
-    driver.find_element(By.CSS_SELECTOR, ".row:nth-child(8) > .mb-3").click()
+    time.sleep(2)
+    
+    
+    dob=driver.find_element(By.ID, "date_of_birth")
+    dob.click()
+    dob.clear()
+
+    driver.find_element(By.ID, "date_of_birth").send_keys("27051999")
+ 
     driver.find_element(By.ID, "place_of_birth").click()
     driver.find_element(By.ID, "place_of_birth").send_keys("London")
-    driver.find_element(By.ID, "input").click()
-    driver.find_element(By.ID, "input").send_keys("london")
+   
+    address=driver.find_element(By.ID, "input")
+    address.click()
+    address.clear()
+    address.send_keys("London")
+
     driver.find_element(By.CSS_SELECTOR, ".suggestion-item:nth-child(4)").click()
     driver.find_element(By.ID, "btn-save-profile").click()
     driver.execute_script("window.scrollTo(0,593.5999755859375)")
