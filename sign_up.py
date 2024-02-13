@@ -65,7 +65,7 @@ def loginTest(username, password):
 
 
 def test_sign_up():
-    driver.maximize_window()
+   
     time.sleep(5)
     driver.execute_script('$("#myModal2").modal("show")')
     driver.find_element(By.ID,"LoginToRegModal").click()
@@ -110,6 +110,7 @@ def test_sign_up():
         print("Sign up successfully")
     else:
         print("Signup again")    
+    
    
 
 

@@ -14,7 +14,9 @@ import os
 from selenium.webdriver.common.action_chains import ActionChains 
 from seleniumbase import BaseCase
 import datetime
-from selenium.common.exceptions import NoSuchElementException
+from selenium.common.exceptions import ElementNotInteractableException
+
+
 
 # Launch browser and navigate to website
 
@@ -35,7 +37,7 @@ password=input('Please enter password?\n')'''
 
 
 def loginTest(username, password):
-
+   
     driver.execute_script('$("#myModal2").modal("show")')
 
     element = driver.find_element(By.ID, "email_login")
@@ -78,10 +80,14 @@ def  submit_profile():
     driver.get("https://test.estateagentpower.com/profile")
     time.sleep(5)
     
-    #driver.execute_script("moveToStep(1))")
-
-    driver.find_element(By.XPATH,"//div[@id='verification-part']//span[@class='btn btn-rounded btn-link mx-1']").click()
+    verification=driver.find_element(By.XPATH,"//div[@data-target='#verification-part']//button[@id='verification-part-trigger' ]")
     
+    # check if user is on verification tab
+    if verification:   
+     #driver.execute_script("moveToStep(1))")
+     driver.find_element(By.XPATH,"//div[@id='verification-part']//span[@class='btn btn-rounded btn-link mx-1']").click()
+   
+        
     fname=driver.find_element(By.ID, "first_name")
     fname.click()
     fname.send_keys(Keys.CONTROL + 'a')
@@ -112,7 +118,8 @@ def  submit_profile():
     driver.find_element(By.ID, "otp").send_keys("8555")
     driver.find_element(By.ID, "submit_otp_button").click()
     time.sleep(3)
-    confirm=driver.find_element(By.CLASS_NAME,"swal-button swal-button--confirm")
+    #confirm=driver.find_element(By.CLASS_NAME,"swal-button swal-button--confirm")
+    confirm=driver.find_element(By.XPATH,"//div[@class='swal-modal']//button[@class='swal-button swal-button--confirm' ]")
     driver.execute_script("arguments[0].click();", confirm)
     time.sleep(2)
     
@@ -155,20 +162,28 @@ def  submit_profile():
     city_list.select_by_value('London')
     time.sleep(4)
 
+   #Save and navigate to verification tab
 
-
-    driver.find_element(By.CSS_SELECTOR, ".suggestion-item:nth-child(4)").click()
-    driver.find_element(By.ID, "btn-save-profile").click()
-    driver.execute_script("window.scrollTo(0,593.5999755859375)")
-    
-    driver.find_element(By.CSS_SELECTOR, ".swal-button").click()
-    driver.find_element(By.ID, "btn-save-next-profile").click()
-    driver.find_element(By.CSS_SELECTOR, ".form-check:nth-child(3) > .form-check-label").click()
-   
-    driver.find_element(By.NAME, "verification_mode").click()
-    driver.find_element(By.ID, "btn-initiate-verification").click()
-    driver.find_element(By.CSS_SELECTOR, ".swal-button").click()
+    try:
+        driver.find_element(By.CSS_SELECTOR, ".suggestion-item:nth-child(4)").click()
+        
+    except ElementNotInteractableException:
+      driver.execute_script('$("#btn-save-next-profile").trigger("click")')
+      driver.execute_script('$("#verify_profile").trigger("click")')
+      time.sleep(3)
      
+      driver.find_element(By.XPATH, "//input[@type='radio' and @value='email']").click()
+      driver.find_element(By.CSS_SELECTOR, ".form-check:nth-child(3) > .form-check-label").click()
+      driver.find_element(By.NAME, "verification_mode").click()
+      driver.find_element(By.ID, "btn-initiate-verification").click()
+      confirm=driver.find_element(By.XPATH,"//div[@class='swal-modal']//button[@class='swal-button swal-button--confirm' ]")
+      driver.execute_script("arguments[0].click();", confirm)
+      time.sleep(2)
+
+      
+      
+    
+   
     
        
 
@@ -184,4 +199,4 @@ else:
     print("Login Failed")
     
 
-
+driver.quit()
