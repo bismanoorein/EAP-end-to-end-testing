@@ -145,10 +145,8 @@ def  submit_profile():
     #slect random address from london
     html_list = driver.find_elements(By.CLASS_NAME,"suggestion-item")
     random_num = random.choice(html_list)
-    #actions = ActionChains(driver)
-    driver.execute_script("window.scrollBy(0,350)")
-    #actions.scroll_by_amount(0, 200)
-    random_num.click()
+    driver.execute_script("arguments[0].click();", random_num)
+    
     time.sleep(5) 
 
     #select city from dropdown if not selected
