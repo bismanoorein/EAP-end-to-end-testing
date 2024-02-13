@@ -1,5 +1,5 @@
-import random 
-import random 
+import random
+import time
 from typing import Self
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
@@ -10,8 +10,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select
 from selenium.webdriver.common.keys import Keys
 import time
-import phonenumbers
-
+import os
 from selenium.webdriver.common.action_chains import ActionChains 
 from seleniumbase import BaseCase
 import datetime
@@ -61,37 +60,19 @@ def loginTest(username, password):
     except:
         return False
  
-def generate_phonenum():
-
-   ph_no = [] 
-  
-   # the first number should be in the range of 7 to 9 
-   ph_no.append(r.randint(7, 9)) 
-  
-  # the for loop is used to append the other 9 numbers. 
-  # the other 9 numbers can be in the range of 0 to 9. 
-   for i in range(1, 10): 
-    ph_no.append(r.randint(0, 9)) 
-  
-  # printing the number 
-   for i in ph_no: 
-    print(i, end="") 
-    return ph_no
-   
 
 
+def generate_random_phone_number():
+    
+    first_digit = str(random.randint(7, 9)) 
+    rest_of_number = str(random.randint(100000000, 999999999)).zfill(9)
+    phone_number = first_digit + rest_of_number
+    return phone_number
     
 
-# select random option
-def random_option(list):
-    random_option = r.choice(list)
-    print(random_option)
-    return random_option
+time.sleep(3)
 
 
-# wait for page to load properly
-time.sleep(5)
-   
 # FIll basic details
 def  submit_profile():
     driver.get("https://test.estateagentpower.com/profile")
@@ -116,10 +97,9 @@ def  submit_profile():
     phno=driver.find_element(By.ID, "phone_number")
     phno.click()
     phno.clear()
-    #random_numbers = generate_random_numbers(10, 8, 10)
-    # print(random_numbers)
-    
-    phno.send_keys("+918568528545")
+    random_phone_number = generate_random_phone_number()
+    number = "+91"+random_phone_number
+    phno.send_keys(number)
     time.sleep(2)
     driver.find_element(By.ID, "verify_button").click()
     time.sleep(2)
