@@ -21,9 +21,8 @@ driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
 driver.maximize_window()
 driver.get("https://test.estateagentpower.com")
 title=driver.title
-wait = WebDriverWait(driver, 10)
-element = wait.until(EC.title_contains("Estateagentpower"))
-var=1
+print(title)
+
 
 # Time to wait for loading website
 time.sleep(5)
@@ -81,9 +80,18 @@ def upload_files(path):
     autoit.control_click(handle, "Button1")
     time.sleep(10)
     # Click upload to upload image
-    driver.find_element(By.XPATH,"//button[@type='button' and @id='add_documents']").click()
+
+    # check if it's media tab or document tab
+    id=driver.find_element(By.XPATH,"//button[@type='button' and @id='add_file']")
+    if id:
+        #click 
+        driver.find_element(By.XPATH,"//button[@type='button' and @id='add_file']").click()
+    
+    else :
+       driver.find_element(By.XPATH,"//button[@type='button' and @id='add_documents']").click()
+    
     time.sleep(5)
-    driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
+    #driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
 
 
 def test_addProperty():
@@ -101,7 +109,7 @@ def test_addProperty():
     for item in html_list:
         print(item.text)
 
-    print(len(html_list))
+    time.sleep(2)
     random_num = random.choice(html_list)
     random_num.click()
     time.sleep(5) 
@@ -180,18 +188,20 @@ def test_addProperty():
     driver.execute_script("getDynamicSection('media-tab','')")  # navigate to media tab
 
     # Media tab upload_imagebtn
-    time.sleep(1)
+    time.sleep(3)
     driver.execute_script('$("#upload_imagebtn").trigger("click")')
     time.sleep(2)
     # open dialog box and upload image
-    img_path1 =os.path.abspath(r'C:\\Users\\dell\\VSCode\\image.jpg') # image to be uploaded
+    
     
     action = ActionChains(driver)
     dropzonne= driver.find_element(By.XPATH,"//div[@class='dropzone dz-clickable ui-sortable' and @id='myDrop']")
     action.click(dropzonne).perform()
+    
+    img_path1 =os.path.abspath(r'C:\\Users\\dell\\VSCode\\image1.jpg') # image to be uploaded
+    upload_files(img_path1)
 
-
-    time.sleep(5)
+    '''time.sleep(5)
     handle = "[CLASS:#32770; TITLE:Open]"
     autoit.win_wait(handle, 60)
     autoit.control_set_text(handle, "Edit1", "C:\\Users\\dell\\VSCode\\image.jpg")
@@ -199,10 +209,14 @@ def test_addProperty():
     autoit.control_click(handle, "Button1")
     time.sleep(7)
     # Click upload to upload image
-    driver.find_element(By.XPATH,"//button[@type='button' and @id='add_file']").click()
-    time.sleep(10)
-    driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
-          
+    driver.find_element(By.XPATH,"//button[@type='button' and @id='add_file']").click()'''
+    check_image= driver.find_elements(By.XPATH,"//span[@class='close upload-img-close']")
+    if check_image:
+      time.sleep(10)
+      driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
+   
+    time.sleep(4)
+    #navigate to amenities tab
     driver.execute_script("getDynamicSection('amenities-tab','')")
 
     #amenities tab
@@ -226,21 +240,7 @@ def test_addProperty():
     time.sleep(7)
      # upload property  documents
        
-     # upload local authority
-    element =driver.find_element(By.XPATH,"//div[@class='btn btn-primary mt-1 float-end upload_document' and @data-type='NA==']")
-    element.click()
-    dropzone = driver.find_element(By.ID, 'myuploadDocuments')
-    #dropzone=driver.find_element(By.XPATH,"//div[@class='dropzone dz-clickable ui-sortable dz-started' and @id='myuploadDocuments']")
-    driver.execute_script("arguments[0].click();", dropzone)
-        
      
-    time.sleep(5)
-     
-
-    path_local= os.path.abspath(r'C:\\Users\\dell\\VSCode\\local.JPG') # file to be uploaded
-    upload_files(path_local)
-    time.sleep(3)
-
     # upload land regitry doc
     driver.find_element(By.XPATH,"//div[@class='btn btn-primary mt-1 float-end upload_document' and @data-type='MQ==']//span[@class='upload-icon upload_document']").click()
     time.sleep(3) 
@@ -252,7 +252,8 @@ def test_addProperty():
     path_landrgstry= os.path.abspath(r'C:\\Users\\dell\\VSCode\\land.png') # file to be uploaded
     upload_files(path_landrgstry)
     time.sleep(3)
-    
+    driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
+
     #upload envirnoment doc
      
     driver.find_element(By.XPATH,"//div[@class='btn btn-primary mt-1 float-end upload_document' and @data-type='Mw==']").click()
@@ -266,7 +267,27 @@ def test_addProperty():
     upload_files(path_env)
     
     time.sleep(3)
-       
+    driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
+    time.sleep(3)
+
+    # upload local authority
+    element =driver.find_element(By.XPATH,"//div[@class='btn btn-primary mt-1 float-end upload_document' and @data-type='NQ==']")
+    element.click()
+    dropzone = driver.find_element(By.ID, 'myuploadDocuments')
+    #dropzone=driver.find_element(By.XPATH,"//div[@class='dropzone dz-clickable ui-sortable dz-started' and @id='myuploadDocuments']")
+    driver.execute_script("arguments[0].click();", dropzone)
+        
+     
+    time.sleep(5)
+     
+
+    path_local= os.path.abspath(r'C:\\Users\\dell\\VSCode\\local.JPG') # file to be uploaded
+    upload_files(path_local)
+    time.sleep(3)
+    driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
+    time.sleep(3)
+
+   
     
     # navigate to EAP package page
     driver.execute_script("getDynamicSection('package-tab','')")
