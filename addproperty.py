@@ -19,7 +19,7 @@ import datetime
 
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
 driver.maximize_window()
-driver.get("https://test.estateagentpower.com")
+driver.get("http://127.0.0.1:8000/")
 title=driver.title
 print(title)
 

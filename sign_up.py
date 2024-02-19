@@ -1,3 +1,4 @@
+from ast import Assert
 import random
 from typing import Self
 from selenium import webdriver
@@ -17,7 +18,7 @@ import datetime
 
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
 driver.maximize_window()
-driver.get("https://test.estateagentpower.com")
+driver.get("http://127.0.0.1:8000/")
 
 # get title of page
 title=driver.title
@@ -40,6 +41,7 @@ def random_option(list):
 time.sleep(5)
 
 def loginTest(username, password):
+ driver.refresh()
  driver.execute_script('$("#myModal2").modal("show")')
 
  element = driver.find_element(By.ID, "email_login")
@@ -93,7 +95,12 @@ def test_sign_up():
  
     terms = driver.find_element(By.XPATH, "//input[@id='check' and  @class='form-check-input']")
     terms.click()
- 
+    
+    auto=driver.find_element(By.XPATH,"//input[@id='auto']")
+    #auto.send_keys("value:YES")
+    driver.execute_script("arguments[0].setAttribute('value', 'YES')", auto)
+    
+    
     login_button = driver.find_element(By.ID,"sign-up-btn")
     login_button.click()
  
@@ -103,19 +110,23 @@ def test_sign_up():
     time.sleep(5)
     sucsmsg= driver.find_element(By.XPATH,"//p[@class='form-success signUp-success' and @id='signUp-success']")
     textmsg=sucsmsg.text
-    #driver.get_screenshot_as_png()
-    #driver.save_screenshot("SSnewuser.png")
+    
+    #actualUrl="https://test.estateagentpower.com/#sign-up"
+    #expectedUrl= driver.getCurrentUrl()
+    #Assert.assertEquals(expectedUrl,actualUrl)
 
     if "successfully" in textmsg:
         print("Sign up successfully")
     else:
         print("Signup again")    
+    return newemail_
+        
     
+
    
 
-
-
-loginStatus = loginTest("bisma.test@gmail.com", "Test13@")
+email=test_sign_up()
+loginStatus = loginTest(email, "Auto123@")
 if loginStatus:
     print("Login Successful")
     
@@ -123,6 +134,7 @@ if loginStatus:
 else:
     print("Login Failed")
     test_sign_up()
+    
 
 
 time.sleep(10)
