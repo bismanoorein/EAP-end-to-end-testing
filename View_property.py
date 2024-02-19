@@ -1,3 +1,4 @@
+import math
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
@@ -61,38 +62,55 @@ def loginTest(username, password):
         return False
 
 
-def view_property():
+def place_offer():
     properties=driver.find_elements(By.XPATH,"//div[@class='properties-list row']")
-    list=driver.find_elements(By.XPATH,"//div[@class='property-card-img']//label[ @class='label-status bg-success']")
-    for i in list:
-         print(i.get_attribute('href'))
-         print(i.text)
-         
+
     time.sleep(5)
-    print(properties.count)
-
-    random_num = random.choice(properties)
-    
-    
-
-    if random_num:
-        text=random_num.text
-        text.__contains__("ON SALE")
+    list=driver.find_elements(By.XPATH,"//div[@class='property-card-img']//label[ @class='label-status bg-success']")
+               
+    time.sleep(5)
         
-        
-    action = ActionChains(driver)
-    
-    action.click(random_num).perform()   
 
+    #random_num = random.sample(list,3)
+    random_num=random.choice(list)
+    text=random_num.text
+    print(text)
+    status=text.__contains__("ON SALE")
+    
+    if status:       
+              
+      action = ActionChains(driver)
+      action.click(random_num).perform()   
+      action.double_click(random_num)
+      driver.execute_script("arguments[0].click();", random_num)
+    else:
+      driver.back()
+      random_num.click()
+         
                         
-        
-    time.sleep(5) 
-    driver.find_element(By.XPATH,"//*[@id='placeoffer']").click()
+    # wait for property details page to be  loaded properly   
+    time.sleep(5)
+
+
+    actual_price_ele=driver.find_element(By.XPATH,"//div[@class='proprtie-price']//h4[@class='blue-color']")
+    actual_price= actual_price_ele.text
+    actual_price=actual_price.replace(",","").replace("£","")
+    print(actual_price)
+
+    
+    place_offer_button=driver.find_element(By.XPATH,"//*[@id='placeoffer']")
+    if place_offer_button:
+         place_offer_button.click()
+    
+         
+              
+    time.sleep(5)
     
     try:
         element = driver.find_element(By.CLASS_NAME, "pro-name")    
     except NoSuchElementException:
                loginTest("bisma.test@gmail.com", "Test123@")
+    time.sleep(5)           
 
     nO=driver.find_element(By.XPATH,"//input[@type='radio' and @id='0']")
     nO.click()
@@ -100,10 +118,43 @@ def view_property():
     input_price=driver.find_element(By.XPATH,"//label[@class='form-label']")
     if input_price.text=="Please enter your offer":
          price=driver.find_element(By.XPATH,"//input[@id='offer_price']")
-         price.send_keys("600")
+         # offer_price=int(actual_price)/2
+         offer_price=int(actual_price)
+         price.send_keys(int(offer_price))
 
-    driver.find_element(By.XPATH,"//button[@type='button' and @class='btn btn-sm btn-warning btn-rounded px-4']").click()
+    #next=driver.find_element(By.XPATH,"//button[@type='button' and @class='btn btn-sm btn-warning btn-rounded px-4']")
+    #driver.execute_script("arguments[0].click();", next)
+    driver.execute_script('$("#sub1").trigger("click")')
+    # wait for page load 
+    time.sleep(5)
+    driver.execute_script('$("#1").trigger("click")')
+    driver.execute_script('$("#agent").trigger("click")')
     
+    submit=driver.find_element(By.XPATH,"//button[@type='submit' and @id='submit_offer']")
+    driver.execute_script("arguments[0].click();", submit)
+    time.sleep(10)
+    driver.execute_script('$("#confirm_form").trigger("click")')
+    driver.execute_script('$("#accept_terms").trigger("click")')
+    driver.execute_script('$("#submit_buyer_agreement").trigger("click")')
+
+def payment():
+     driver.execute_script('$(".paypal-button-text true").trigger("click")')
+    
+     card_no=driver.find_element(By.ID,"credit-card-number")
+     card_no.send_keys("4111 1111 1111 1111")
+
+     exp_date=driver.find_element(By.ID,"expiry-date")
+     exp_date.send_keys("0526")
+
+     csv=driver.find_element(By.ID,"credit-card-security")
+     csv.send_keys("111")
+
+
+
+
+
+     
+
 
     
     
@@ -112,7 +163,8 @@ def view_property():
 
         
 
-view_property()
+place_offer()
+payment()
 
 loginStatus = loginTest("bisma.test@gmail.com", "Test123@")
 if loginStatus:
