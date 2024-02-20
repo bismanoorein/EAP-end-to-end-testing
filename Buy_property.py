@@ -197,8 +197,9 @@ def submit_offer():
     driver.execute_script('$("#submit_buyer_agreement").trigger("click")')
 
 def payment():
+    time.sleep(5)
     try:
-        element = driver.find_element(By.XPATH,"//div[@class='paypal-button-label-container']//span[@class='paypal-button-text true']")
+        element = driver.find_element(By.XPATH,"//div[@role='link']//div[@class='paypal-button-label-container']//span[@class='paypal-button-text true']")
         #debit=driver.find_element(By.XPATH,"//div[@class='paypal-button-label-container']//span[@class='paypal-button-text true']")
         action = ActionChains(driver)
         action.moveToElement(element)
