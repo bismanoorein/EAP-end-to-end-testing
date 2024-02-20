@@ -70,7 +70,7 @@ def select_property():
                loginTest("bisma.test@gmail.com", "Test123@")
     time.sleep(5) 
     
-    time.sleep(5)
+    '''
     list=driver.find_elements(By.XPATH,"//div[@class='property-card-img']")
                
     time.sleep(5)
@@ -90,10 +90,25 @@ def select_property():
       #driver.execute_script("arguments[0].click();", random_num)
     else:
       driver.back()
-      random_num.click()
+      random_num.click()'''
          
-                        
+    property_cards = driver.find_elements(By.XPATH, "//div[@class='property-card-img']")
+    # Get the count of elements
+    count = len(property_cards)
+    time.sleep(5)
+    # Generate a random index within the range of the count
+    random_index = random.randint(0, count - 1)
+    # Select a random element from the list
+    random_property_card = property_cards[random_index]
+    
+    # Click on the randomly selected element
+    action = ActionChains(driver)
+    action.click(random_property_card).perform()
+    #random_property_card.click()                   
     # wait for property details page to be  loaded properly   
+    time.sleep(2)
+
+
 def property_details():
     time.sleep(5)
       # Get page title
@@ -109,21 +124,33 @@ def property_details():
     else:
         print("TEST 0: `title` test Failed")   
     time.sleep(2)
-    actual_price_ele=driver.find_element(By.XPATH,"//div[@class='proprtie-price']//h4[@class='blue-color']")
+    '''actual_price_ele=driver.find_element(By.XPATH,"//div[@class='proprtie-price']//h4[@class='blue-color']")
     #actual_price_ele=driver.find_element(By.XPATH,"//div[@class='prop-text']//div[@class='price-date']//span[text()='Property Price']")
     actual_price= actual_price_ele.text
     actual_price=actual_price.replace(",","").replace("£","")
     print(actual_price)
-    return actual_price
+    return actual_price'''
     
 
 def place_offer():  
+    actual_price_ele=driver.find_element(By.XPATH,"//div[@class='proprtie-price']//h4[@class='blue-color']")
+    actual_price= actual_price_ele.text
+    actual_price=actual_price.replace(",","").replace("£","")
+
     try:
-         place_offer_button=driver.find_element(By.XPATH,"//*[@id='placeoffer']")
-         place_offer_button.click()    
+         prop_url=driver.current_url
+         place_offer_button=driver.find_element(By.CLASS_NAME,"place-offer-btn")
+         driver.execute_script("arguments[0].click();", place_offer_button)
+         question_url=driver.current_url
+         if question_url==prop_url:
+             print("You have already placed offer ")
+             select_property() 
+             place_offer()
+         
     except NoSuchElementException:
         print("This is your own property. You can not place offer on your own property")
-        select_property()
+    
+        
 
     
     
@@ -131,31 +158,32 @@ def place_offer():
 def submit_offer():              
     time.sleep(5)
     
-             
-  
-    try:
+    # Place offer on asking price
+    yes=driver.find_element(By.XPATH,"//input[@class='market_price']")   
+    yes.click()     
 
-        nO=driver.find_element(By.XPATH,"//input[@type='radio' and @id='0']")
-        nO.click()
-    except:
-        print("You have already placed offer on this property")  
-        driver.get("http://127.0.0.1:8000/search")
-        time.sleep(5)
-        select_property() 
-        place_offer()
+    #place offer on less than asking price 
+    #nO=driver.find_element(By.XPATH,"//input[@type='radio' and @id='0']")
+    #nO.click()
 
-
-    input_price=driver.find_element(By.XPATH,"//label[@class='form-label']")
-    if input_price.text=="Please enter your offer":
-         price=driver.find_element(By.XPATH,"//input[@id='offer_price']")
+    #input_price=driver.find_element(By.XPATH,"//label[@class='form-label']")
+    #if input_price.text=="Please enter your offer":
+        # price=driver.find_element(By.XPATH,"//input[@id='offer_price']")
          # offer_price=int(actual_price)/2
-         actual_price=property_details()
-         offer_price=int(actual_price)
-         price.send_keys(int(offer_price))
+        # actual_price=place_offer()
+        #offer_price=int(actual_price)
+        # price.send_keys(int(offer_price))'''
 
     #next=driver.find_element(By.XPATH,"//button[@type='button' and @class='btn btn-sm btn-warning btn-rounded px-4']")
     #driver.execute_script("arguments[0].click();", next)
-    driver.execute_script('$("#sub1").trigger("click")')
+    #driver.execute_script('$("#sub1").trigger("click")')
+    
+   
+    button_next=driver.find_element(By.XPATH,"//button[@type='submit' and normalize-space(.)='Next']")
+    
+    driver.execute_script("arguments[0].click();", button_next)
+    
+    
     # wait for page load 
     time.sleep(5)
     driver.execute_script('$("#1").trigger("click")')
@@ -170,9 +198,11 @@ def submit_offer():
 
 def payment():
     try:
-        element = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH,"//div[@class='paypal-button-label-container']//span[@class='paypal-button-text true']")))
+        element = driver.find_element(By.XPATH,"//div[@class='paypal-button-label-container']//span[@class='paypal-button-text true']")
         #debit=driver.find_element(By.XPATH,"//div[@class='paypal-button-label-container']//span[@class='paypal-button-text true']")
-        element.click()
+        action = ActionChains(driver)
+        action.moveToElement(element)
+        action.click(element).perform()
     finally:
         driver.quit()
 
@@ -207,6 +237,7 @@ select_property()
 place_offer()
 submit_offer()
 payment()
+print("test executed succesfully")
 driver.quit()
 
 loginStatus = loginTest("bisma.test@gmail.com", "Test123@")
