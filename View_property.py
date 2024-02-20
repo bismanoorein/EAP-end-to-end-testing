@@ -63,6 +63,12 @@ def loginTest(username, password):
 
 
 def select_property():
+
+    try:
+         element = driver.find_element(By.CLASS_NAME, "pro-name")    
+    except NoSuchElementException:
+               loginTest("bisma.test@gmail.com", "Test123@")
+    time.sleep(5) 
     
     time.sleep(5)
     list=driver.find_elements(By.XPATH,"//div[@class='property-card-img']")
@@ -103,8 +109,8 @@ def property_details():
     else:
         print("TEST 0: `title` test Failed")   
     time.sleep(2)
-    #actual_price_ele=driver.find_element(By.XPATH,"//div[@class='proprtie-price']//h4[@class='blue-color']")
-    actual_price_ele=driver.find_element(By.XPATH,"//div[@class='prop-text']//div[@class='price-date']//span[text()='Property Price']")
+    actual_price_ele=driver.find_element(By.XPATH,"//div[@class='proprtie-price']//h4[@class='blue-color']")
+    #actual_price_ele=driver.find_element(By.XPATH,"//div[@class='prop-text']//div[@class='price-date']//span[text()='Property Price']")
     actual_price= actual_price_ele.text
     actual_price=actual_price.replace(",","").replace("£","")
     print(actual_price)
@@ -117,7 +123,7 @@ def place_offer():
          place_offer_button.click()    
     except NoSuchElementException:
         print("This is your own property. You can not place offer on your own property")
-        driver.quit()
+        select_property()
 
     
     
@@ -125,11 +131,7 @@ def place_offer():
 def submit_offer():              
     time.sleep(5)
     
-    try:
-         element = driver.find_element(By.CLASS_NAME, "pro-name")    
-    except NoSuchElementException:
-               loginTest("bisma.test@gmail.com", "Test123@")
-    time.sleep(5)           
+             
   
     try:
 
