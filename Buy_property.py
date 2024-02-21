@@ -8,7 +8,6 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select
 from selenium.webdriver.common.keys import Keys
 import time
-import autoit
 import os
 from selenium.webdriver.common.action_chains import ActionChains 
 from seleniumbase import BaseCase
@@ -19,8 +18,11 @@ from selenium.common.exceptions import NoSuchElementException
 # Launch browser and navigate to website
 
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
+
+local_url="http://127.0.0.1:8000/search"
+test_url="https://test.estateagentpower.com/search"
 driver.maximize_window()
-driver.get("http://127.0.0.1:8000/search")
+driver.get(local_url)
 title=driver.title
 print(title)
 
@@ -115,7 +117,7 @@ def property_details():
     title=driver.title.replace("-"," ")
     
     url=driver.current_url
-    property_name=url.removeprefix("http://127.0.0.1:8000/search/").replace("-"," ")
+    property_name=url.removeprefix(local_url).replace("-"," ")
    
     
     # Test if title is correct
