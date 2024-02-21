@@ -12,9 +12,10 @@ from selenium.webdriver.common.keys import Keys
 import time
 from selenium.webdriver.common.action_chains import ActionChains 
 from seleniumbase import BaseCase
-import datetime
 from selenium.common.exceptions import ElementNotInteractableException
 import sign_up
+from datetime import datetime
+import datetime
 
 
 
@@ -75,18 +76,19 @@ def  submit_profile():
     driver.get(local_url+"profile")
     time.sleep(5)
     
-    #verification=driver.find_element(By.XPATH,"//div[@data-target='#verification-part']//button[@id='verification-part-trigger' ]")
+    # Dob and current time
+    dt=datetime.now()
+    date=datetime.today()
+    current_minutes = dt.minute
+
+    dob = date.replace(year=dt.year - 20)   
+    format_date=datetime.date.strftime(dob,"%d%m%Y")
     
-    # check if user is on verification tab
-    #if verification:   
-     #driver.execute_script("moveToStep(1))")
-     #driver.find_element(By.XPATH,"//div[@id='verification-part']//span[@class='btn btn-rounded btn-link mx-1']").click()
-   
         
     fname=driver.find_element(By.ID, "first_name")
     fname.click()
     fname.send_keys(Keys.CONTROL + 'a')
-    fname.send_keys("Automated")
+    fname.send_keys("Automated"+current_minutes)
      
     lname=driver.find_element(By.ID, "last_name")
     lname.click()
@@ -118,10 +120,7 @@ def  submit_profile():
     driver.execute_script("arguments[0].click();", confirm)
     time.sleep(2)
     
-    dt=datetime.date.today()
-       
-    format_date=datetime.date.strftime(dt,"%d%m%Y")
-     
+        
     dob=driver.find_element(By.ID, "date_of_birth")
     dob.click()
     dob.clear()
@@ -174,7 +173,7 @@ def  submit_profile():
     driver.find_element(By.CSS_SELECTOR, ".form-check:nth-child(3) > .form-check-label").click()
     driver.find_element(By.NAME, "verification_mode").click()
     driver.find_element(By.ID, "btn-initiate-verification").click()
-    confirm=driver.find_element(By.XPATH,"//div[@class='swal-modal']//button[@class='swal-button swal-button--confirm' ]")
+    confirm=driver.find_element(By.XPATH,"//div[@class='swal-button swal-button--confirm']")
     if confirm:
         driver.execute_script("arguments[0].click();", confirm)
     else:
