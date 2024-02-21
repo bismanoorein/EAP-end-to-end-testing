@@ -12,7 +12,7 @@ from selenium.webdriver.common.keys import Keys
 import time
 from selenium.webdriver.common.action_chains import ActionChains 
 from seleniumbase import BaseCase
-import datetime
+
 
 # Launch browser and navigate to website
 
@@ -21,11 +21,14 @@ driver.maximize_window()
 driver.get("http://127.0.0.1:8000/")
 
 # get title of page
-title=driver.title
-
 wait = WebDriverWait(driver, 10)
 element = wait.until(EC.title_contains("estateagentpower"))
+title=driver.title
+print(title)
 
+#wait for website to load property
+#time.sleep(5)
+# Wait for the next page to load (adjust the timeout as needed)
 time.sleep(5)
 
 #accept cookies
@@ -37,8 +40,7 @@ def random_option(list):
     print(random_option)
     return random_option
 
-# Wait for the next page to load (adjust the timeout as needed)
-time.sleep(5)
+
 
 def loginTest(username, password):
  driver.refresh()
@@ -72,7 +74,7 @@ def test_sign_up():
     driver.execute_script('$("#myModal2").modal("show")')
     driver.find_element(By.ID,"LoginToRegModal").click()
 
- #filling in the form
+    # fill the signup form
     first_name = driver.find_element(By.ID, "fname")
     first_name.send_keys("FirstName")
  
@@ -97,7 +99,6 @@ def test_sign_up():
     terms.click()
     
     auto=driver.find_element(By.XPATH,"//input[@id='auto']")
-    #auto.send_keys("value:YES")
     driver.execute_script("arguments[0].setAttribute('value', 'YES')", auto)
     
     
@@ -137,6 +138,6 @@ else:
     
 
 
-time.sleep(10)
+time.sleep(5)
 
 driver.close()
