@@ -14,6 +14,9 @@ from selenium.webdriver.common.action_chains import ActionChains
 from seleniumbase import BaseCase
 
 
+# generate globla email
+random_email = str(random.randint(0,99999)) 
+newemail_="bisma.test+"+random_email+"@gmail.com"
 # Launch browser and navigate to website
 
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
@@ -81,9 +84,7 @@ def test_sign_up():
     last_name = driver.find_element(By.ID, "lname")
     last_name.send_keys("LastName")
  
-    random_email = str(random.randint(0,99999)) 
-    newemail_="bisma.test+"+random_email+"@gmail.com"
- 
+    
     email = driver.find_element(By.ID, "email2")
     email.send_keys(newemail_)
 
@@ -120,21 +121,22 @@ def test_sign_up():
         print("Sign up successfully")
     else:
         print("Signup again")    
-    return newemail_
+    #return newemail_
+    
         
     
 
-   
+test_sign_up()   
 
-email=test_sign_up()
-loginStatus = loginTest(email, "Auto123@")
+loginStatus = loginTest(newemail_, "Auto123@")
 if loginStatus:
     print("Login Successful")
     
     
+    
 else:
     print("Login Failed")
-    test_sign_up()
+    
     
 
 

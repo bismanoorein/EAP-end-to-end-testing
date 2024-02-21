@@ -18,22 +18,17 @@ import sign_up
 
 
 
-# Launch browser and navigate to website
 
+# Launch browser and navigate to website
+local_url="http://127.0.0.1:8000/"
+test_url="https://test.estateagentpower.com/"
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
 driver.maximize_window()
-driver.get("https://test.estateagentpower.com")
+driver.get(local_url)
 time.sleep(5)
 #accept cookies
 driver.find_element(By.XPATH,"//div[@id='cookie-consent-popup']//div/button[@id='cookie-consent-accept']").click()
 
-# Ask email and passowrd to login first time
-'''user_fname=input("What is your name ?\n")
-user_lname=input("What is your name ?\n")
-phone_number=input("What is your contact number ?\n")
-
-email= input('Please enter your  new regiered email?\n')
-password=input('Please enter password?\n')'''
 
 
 def loginTest(username, password):
@@ -77,15 +72,15 @@ time.sleep(3)
 
 # FIll basic details
 def  submit_profile():
-    driver.get("https://test.estateagentpower.com/profile")
+    driver.get(local_url+"profile")
     time.sleep(5)
     
-    verification=driver.find_element(By.XPATH,"//div[@data-target='#verification-part']//button[@id='verification-part-trigger' ]")
+    #verification=driver.find_element(By.XPATH,"//div[@data-target='#verification-part']//button[@id='verification-part-trigger' ]")
     
     # check if user is on verification tab
-    if verification:   
+    #if verification:   
      #driver.execute_script("moveToStep(1))")
-     driver.find_element(By.XPATH,"//div[@id='verification-part']//span[@class='btn btn-rounded btn-link mx-1']").click()
+     #driver.find_element(By.XPATH,"//div[@id='verification-part']//span[@class='btn btn-rounded btn-link mx-1']").click()
    
         
     fname=driver.find_element(By.ID, "first_name")
@@ -129,7 +124,7 @@ def  submit_profile():
     dob.click()
     dob.clear()
 
-    driver.find_element(By.ID, "date_of_birth").send_keys("27051999")
+    driver.find_element(By.ID, "date_of_birth").send_keys("27051998")
  
     driver.find_element(By.ID, "place_of_birth").click()
     driver.find_element(By.ID, "place_of_birth").send_keys("London")
@@ -169,16 +164,21 @@ def  submit_profile():
         
     except ElementNotInteractableException:
       driver.execute_script('$("#btn-save-next-profile").trigger("click")')
-      driver.execute_script('$("#verify_profile").trigger("click")')
-      time.sleep(3)
+    
+    
+    #driver.execute_script('$("#verify_profile").trigger("click")')
+    time.sleep(3)
      
-      driver.find_element(By.XPATH, "//input[@type='radio' and @value='email']").click()
-      driver.find_element(By.CSS_SELECTOR, ".form-check:nth-child(3) > .form-check-label").click()
-      driver.find_element(By.NAME, "verification_mode").click()
-      driver.find_element(By.ID, "btn-initiate-verification").click()
-      confirm=driver.find_element(By.XPATH,"//div[@class='swal-modal']//button[@class='swal-button swal-button--confirm' ]")
-      driver.execute_script("arguments[0].click();", confirm)
-      time.sleep(2)
+    driver.find_element(By.XPATH, "//input[@type='radio' and @value='email']").click()
+    driver.find_element(By.CSS_SELECTOR, ".form-check:nth-child(3) > .form-check-label").click()
+    driver.find_element(By.NAME, "verification_mode").click()
+    driver.find_element(By.ID, "btn-initiate-verification").click()
+    confirm=driver.find_element(By.XPATH,"//div[@class='swal-modal']//button[@class='swal-button swal-button--confirm' ]")
+    if confirm:
+        driver.execute_script("arguments[0].click();", confirm)
+    else:
+        driver.get(local_url)    
+    time.sleep(2)
 
       
       
@@ -187,17 +187,20 @@ def  submit_profile():
     
        
 
-sign_up()
-email=sign_up.test_sign_up()
+
+new_email=sign_up.newemail_
     
-loginStatus = loginTest(email, "Auto123@")
+loginStatus = loginTest(new_email, "Auto123@")
 if loginStatus:
     print("Login Successful")
-    submit_profile()
+    submit_profile()  
+else:
+    print("Login Failed")    
+
+  
        
     
-else:
-    print("Login Failed")
+
     
 
 driver.quit()
