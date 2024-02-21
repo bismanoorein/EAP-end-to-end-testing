@@ -19,9 +19,12 @@ random_email = str(random.randint(0,99999))
 newemail_="eap.autobot+"+random_email+"@gmail.com"
 # Launch browser and navigate to website
 
+local_url="http://127.0.0.1:8000/"
+test_url="https://test.estateagentpower.com/"
+
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
 driver.maximize_window()
-driver.get("http://127.0.0.1:8000/")
+driver.get(local_url)
 
 # get title of page
 wait = WebDriverWait(driver, 10)
