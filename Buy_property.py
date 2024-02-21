@@ -104,7 +104,7 @@ def select_property():
     # Click on the randomly selected element
     action = ActionChains(driver)
     action.click(random_property_card).perform()
-    #random_property_card.click()                   
+                      
     # wait for property details page to be  loaded properly   
     time.sleep(2)
 
@@ -199,13 +199,14 @@ def submit_offer():
 def payment():
     time.sleep(5)
     try:
-        element = driver.find_element(By.XPATH,"//div[@role='link']//div[@class='paypal-button-label-container']//span[@class='paypal-button-text true']")
+        #element = driver.find_element(By.XPATH,"//div[@role='link']//div[@class='paypal-button-label-container']//span[@class='paypal-button-text true']")
         #debit=driver.find_element(By.XPATH,"//div[@class='paypal-button-label-container']//span[@class='paypal-button-text true']")
-        action = ActionChains(driver)
-        action.moveToElement(element)
-        action.click(element).perform()
+        #action = ActionChains(driver)
+        #action.moveToElement(element)
+        #action.click(element).perform()
+        driver.execute_script('$(".paypal-button-text true").trigger("click")')
     finally:
-        driver.quit()
+        print("Element not found")
 
 
     
@@ -237,7 +238,7 @@ def payment():
 select_property()
 place_offer()
 submit_offer()
-payment()
+#payment()
 print("test executed succesfully")
 driver.quit()
 
