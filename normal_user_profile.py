@@ -10,11 +10,11 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select
 from selenium.webdriver.common.keys import Keys
 import time
-import os
 from selenium.webdriver.common.action_chains import ActionChains 
 from seleniumbase import BaseCase
 import datetime
 from selenium.common.exceptions import ElementNotInteractableException
+import sign_up
 
 
 
@@ -187,9 +187,10 @@ def  submit_profile():
     
        
 
-
+sign_up()
+email=sign_up.test_sign_up()
     
-loginStatus = loginTest("Bisma.Noorein+Afeb12@digitsc.in", "Test123@")
+loginStatus = loginTest(email, "Auto123@")
 if loginStatus:
     print("Login Successful")
     submit_profile()
