@@ -44,9 +44,9 @@ time.sleep(5)
 
 def loginTest(username, password):
  driver.refresh()
- driver.execute_script('$("#myModal2").modal("show")')
+ driver.get("http://127.0.0.1:8000/auser/login")
 
- element = driver.find_element(By.ID, "email_login")
+ element = driver.find_element(By.ID, "email")
  element.send_keys(Keys.CONTROL + 'a')
  element.send_keys(username)
     
@@ -56,13 +56,13 @@ def loginTest(username, password):
  time.sleep(3)
  element.send_keys(password)
     
- driver.execute_script('$("#btnFetch").trigger("click")')
+ driver.execute_script('$("#btn-login").trigger("click")')
     
  # Wait for the next page to load (adjust the timeout as needed)
  time.sleep(5)
     
  try:
-        element = driver.find_element(By.CLASS_NAME, "pro-name")
+        element = driver.find_element(By.CLASS_NAME, "active")
         return True
  except:
         return False
@@ -97,14 +97,16 @@ def test_sign_up():
     driver.execute_script("arguments[0].setAttribute('value', 'YES')", auto)
     
     
-    login_button = driver.find_element(By.XPATH,"//button[@type='submit' and @id='btn-change-email']")
-    driver.execute_script("arguments[0].click();", login_button)
+    reg_button = driver.find_element(By.ID,"btn-register")
+    driver.execute_script("arguments[0].click();", reg_button)
+
+    time.sleep(5)
  
     #asserting that signup
-    verification=driver.find_element(By.XPATH,"//div[@class='alert alert-success']")
-    text=verification.text()
+    verification=driver.find_element(By.XPATH,"//div[@id='error-message']//div[@class='alert alert-success']")
+    message=verification.text
     
-    if "completed successfully" in text:
+    if "completed successfully" in message:
        print("Sign up succesfully")
     else:
         print("Signup again")
@@ -121,15 +123,12 @@ def test_sign_up():
 email=test_sign_up()
 loginStatus = loginTest(email, "Auto123@")
 if loginStatus:
-    print("Login Successful")
-    
-    
+    print("Login Successful") 
 else:
     print("Login Failed")
-    test_sign_up()
     
+ 
 
-
-time.sleep(10)
+time.sleep(2)
 
 driver.close()
