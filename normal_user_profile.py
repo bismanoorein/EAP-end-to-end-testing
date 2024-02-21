@@ -118,13 +118,14 @@ def  submit_profile():
     driver.execute_script("arguments[0].click();", confirm)
     time.sleep(2)
     
-
+    dt=datetime.date.today()
+       
+    format_date=datetime.date.strftime(dt,"%d%m%Y")
      
     dob=driver.find_element(By.ID, "date_of_birth")
     dob.click()
     dob.clear()
-
-    driver.find_element(By.ID, "date_of_birth").send_keys("27051998")
+    driver.find_element(By.ID, "date_of_birth").send_keys(format_date)
  
     driver.find_element(By.ID, "place_of_birth").click()
     driver.find_element(By.ID, "place_of_birth").send_keys("London")
