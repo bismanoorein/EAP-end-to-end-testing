@@ -16,6 +16,8 @@ from selenium.common.exceptions import ElementNotInteractableException
 import sign_up
 from datetime import datetime
 import datetime
+from selenium.common.exceptions import NoSuchElementException
+from selenium.common.exceptions import WebDriverException
 
 
 
@@ -26,11 +28,24 @@ test_url="https://test.estateagentpower.com/"
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
 driver.maximize_window()
 driver.get(local_url)
+
 time.sleep(5)
 #accept cookies
 driver.find_element(By.XPATH,"//div[@id='cookie-consent-popup']//div/button[@id='cookie-consent-accept']").click()
 
-
+def convert_to_words(num):
+    ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]  
+    TEENS = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]   
+    TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]  
+ 
+    if num == 0:  
+        return "zero"  
+    elif num< 10:  
+        return ONES[num]  
+    elif num< 20:  
+        return TEENS[num - 10]  
+    elif num< 100:  
+        return TENS[num // 10] + (" " + convert_to_words(num % 10) if num % 10 != 0 else "") 
 
 def loginTest(username, password):
    
@@ -77,9 +92,10 @@ def  submit_profile():
     time.sleep(5)
     
     # Dob and current time
-    dt=datetime.now()
-    date=datetime.today()
+    dt=datetime.datetime.now()
+    date=datetime.date.today()
     current_minutes = dt.minute
+    time_name = convert_to_words(current_minutes)  
 
     dob = date.replace(year=dt.year - 20)   
     format_date=datetime.date.strftime(dob,"%d%m%Y")
@@ -88,7 +104,7 @@ def  submit_profile():
     fname=driver.find_element(By.ID, "first_name")
     fname.click()
     fname.send_keys(Keys.CONTROL + 'a')
-    fname.send_keys("Automated"+current_minutes)
+    fname.send_keys("Automated"+time_name)
      
     lname=driver.find_element(By.ID, "last_name")
     lname.click()
@@ -169,15 +185,22 @@ def  submit_profile():
     #driver.execute_script('$("#verify_profile").trigger("click")')
     time.sleep(3)
      
-    driver.find_element(By.XPATH, "//input[@type='radio' and @value='email']").click()
+    email=driver.find_element(By.XPATH, "//input[@type='radio' and @value='email']")
+    email.click()
+
     driver.find_element(By.CSS_SELECTOR, ".form-check:nth-child(3) > .form-check-label").click()
     driver.find_element(By.NAME, "verification_mode").click()
     driver.find_element(By.ID, "btn-initiate-verification").click()
-    confirm=driver.find_element(By.XPATH,"//div[@class='swal-button swal-button--confirm']")
-    if confirm:
+    time.sleep(3)
+    
+    try:
+        confirm=driver.find_element(By.XPATH,"//div[@class='swal-button swal-button--confirm']")
         driver.execute_script("arguments[0].click();", confirm)
-    else:
-        driver.get(local_url)    
+    except NoSuchElementException:
+        driver.get(local_url)  
+        print("Profile submitted successfully")  
+    
+    
     time.sleep(2)
 
       
