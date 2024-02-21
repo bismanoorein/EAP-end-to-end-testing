@@ -8,7 +8,6 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select
 from selenium.webdriver.common.keys import Keys
 import time
-import autoit
 import os
 from selenium.webdriver.common.action_chains import ActionChains 
 from seleniumbase import BaseCase

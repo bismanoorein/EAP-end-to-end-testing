@@ -16,7 +16,7 @@ from seleniumbase import BaseCase
 
 # generate globla email
 random_email = str(random.randint(0,99999)) 
-newemail_="bisma.test+"+random_email+"@gmail.com"
+newemail_="eap.autobot+"+random_email+"@gmail.com"
 # Launch browser and navigate to website
 
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
@@ -73,10 +73,9 @@ def loginTest(username, password):
 
 def test_sign_up():
    
-    time.sleep(5)
-    driver.execute_script('$("#myModal2").modal("show")')
-    driver.find_element(By.ID,"LoginToRegModal").click()
-
+    time.sleep(1)
+    driver.execute_script('$("#myModal3").modal("show")')
+    
     # fill the signup form
     first_name = driver.find_element(By.ID, "fname")
     first_name.send_keys("FirstName")
@@ -103,8 +102,9 @@ def test_sign_up():
     driver.execute_script("arguments[0].setAttribute('value', 'YES')", auto)
     
     
-    login_button = driver.find_element(By.ID,"sign-up-btn")
-    login_button.click()
+    driver.execute_script('$("#sign-up-btn").trigger("click")')
+    time.sleep(3)
+    
  
     #asserting that the browser title is correct
     title= driver.title
@@ -131,15 +131,8 @@ test_sign_up()
 loginStatus = loginTest(newemail_, "Auto123@")
 if loginStatus:
     print("Login Successful")
-    
-    
-    
 else:
     print("Login Failed")
-    
-    
 
-
-time.sleep(5)
 
 driver.close()
