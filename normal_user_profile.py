@@ -1,6 +1,5 @@
 import random
 import time
-from typing import Self
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
@@ -203,15 +202,15 @@ def  submit_profile():
     
     time.sleep(2)
 
+     
       
-      
-    
-   
-    
+  
+     
        
 
 
 new_email=sign_up.newemail_
+
     
 loginStatus = loginTest(new_email, "Auto123@")
 if loginStatus:

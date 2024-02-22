@@ -1,5 +1,4 @@
 import random
-from typing import Self
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
@@ -16,10 +15,11 @@ from seleniumbase import BaseCase
 import datetime
 
 # Launch browser and navigate to website
-
+local_url="http://127.0.0.1:8000/"
+test_url="https://test.estateagentpower.com/"
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
 driver.maximize_window()
-driver.get("http://127.0.0.1:8000/")
+driver.get(local_url)
 title=driver.title
 print(title)
 
@@ -30,13 +30,6 @@ time.sleep(5)
 #accept cookies
 driver.find_element(By.XPATH,"//div[@id='cookie-consent-popup']//div/button[@id='cookie-consent-accept']").click()
 
-# select current date
-def current_day(date):
-    present_date = datetime.date.today()
-    fromat_date=datetime.date.strftime(present_date,"%d%m%Y")
-    print(present_date)
-    print(fromat_date)
-    return(fromat_date)
 
 # select random option
 def random_option(list):
@@ -96,7 +89,7 @@ def upload_files(path):
 
 def test_addProperty():
     #add property, navigation postfree add link
-    driver.execute_script("window.location.href = 'https://test.estateagentpower.com/property-add/bG9jYXRpb24tdGFi'")
+    driver.execute_script("window.location.href = 'http://127.0.0.1:8000/property-add/bG9jYXRpb24tdGFi'")
     time.sleep(5)
     
          # Location Tab
@@ -111,7 +104,7 @@ def test_addProperty():
 
     time.sleep(2)
     random_num = random.choice(html_list)
-    random_num.click()
+    driver.execute_script("arguments[0].click();", random_num)
     time.sleep(5) 
     #select city from dropdown if not selected
     city_list=Select(driver.find_element(By.NAME,"lstCity"))
@@ -184,7 +177,7 @@ def test_addProperty():
     time.sleep(2)
     driver.execute_script('$(".swal-button--confirm").trigger("click")')
     driver.find_element(By.CSS_SELECTOR,"#slotsModal .btn-close").click()  # close property visit model
-    time.sleep(2)
+    time.sleep(5)
     driver.execute_script("getDynamicSection('media-tab','')")  # navigate to media tab
 
     # Media tab upload_imagebtn

@@ -1,5 +1,6 @@
 from datetime import datetime
 import datetime
+from selenium.common.exceptions import WebDriverException
 
 dt=datetime.datetime.now()
 print(dt)
@@ -27,12 +28,12 @@ def convert_to_words(num):
 
 minute_name = convert_to_words(current_minutes)  
 print(minute_name)   
-'''
-from selenium.common.exceptions import WebDriverException
 
-try:
-     driver.execute_script("alert('Welcome to EAP');")
-     except WebDriverException:
-      pass
-    driver.switch_to.alert.text # output is "Welcome to EAP"
-    driver.switch_to.alert.accept() # alert closed   '''
+
+
+def current_day(date):
+    present_date = datetime.date.today()
+    fromat_date=datetime.date.strftime(present_date,"%d%m%Y")
+    print(present_date)
+    print(fromat_date)
+    return(fromat_date)

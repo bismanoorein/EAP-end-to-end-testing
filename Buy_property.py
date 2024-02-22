@@ -93,19 +93,28 @@ def select_property():
     else:
       driver.back()
       random_num.click()'''
-         
-    property_cards = driver.find_elements(By.XPATH, "//div[@class='property-card-img']")
+       
+    property_cards = driver.find_elements(By.XPATH, "//div[@class='property-card-img']/a")
+   # property_cards=driver.execute_script("document.getElementsByClassName('property-card-img');")
+    print(property_cards)
+    
+    
     # Get the count of elements
     count = len(property_cards)
+    print(count)
     time.sleep(5)
     # Generate a random index within the range of the count
-    random_index = random.randint(0, count - 1)
+    random_index = random.randint(1, count)
     # Select a random element from the list
     random_property_card = property_cards[random_index]
+    link=random_property_card.get_attribute("href")
+
+    print(link)
+    driver.get(link)
     
     # Click on the randomly selected element
-    action = ActionChains(driver)
-    action.click(random_property_card).perform()
+    # action = ActionChains(driver)
+    #action.click(random_property_card).perform()
                       
     # wait for property details page to be  loaded properly   
     time.sleep(2)
