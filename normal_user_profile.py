@@ -86,6 +86,7 @@ time.sleep(3)
 
 
 # FIll basic details
+
 def  submit_profile():
     driver.get(local_url+"profile")
     time.sleep(5)
