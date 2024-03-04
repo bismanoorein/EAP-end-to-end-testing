@@ -13,6 +13,7 @@ import os
 from selenium.webdriver.common.action_chains import ActionChains 
 from seleniumbase import BaseCase
 import datetime
+from selenium.common.exceptions import NoSuchElementException
 
 # Launch browser and navigate to website
 local_url="http://127.0.0.1:8000/"
@@ -94,6 +95,9 @@ def test_addProperty():
     
          # Location Tab
     # Add property in london
+    # Select property type 
+    prop_type=driver.find_element(By.ID,"listing-type-residential")
+    prop_type.click()
     element=driver.find_element(By.XPATH,"//input[@type='text' and @aria-label='Text input with segmented dropdown button'][1]")
     element.send_keys("London") 
     time.sleep(5)
@@ -104,6 +108,7 @@ def test_addProperty():
 
     time.sleep(2)
     random_num = random.choice(html_list)
+    
     driver.execute_script("arguments[0].click();", random_num)
     time.sleep(5) 
     #select city from dropdown if not selected
@@ -120,7 +125,8 @@ def test_addProperty():
     property_title=driver.execute_script("var items = [\'London\', \'Birmingham\',\'Westminster\', \'Nottingham\',\'Liverpool\',\'Menchester\'];   return items[Math.floor(Math.random()*items.length)];  ")
     time.sleep(5)
     driver.execute_script('$("#txtTitle").trigger("click")')
-    driver.find_element(By.CSS_SELECTOR, "#txtTitle").send_keys(property_title+ " House")   # Property Title
+    #driver.find_element(By.CSS_SELECTOR, "#txtTitle").send_keys(property_title+ " House")   # Property Title
+    driver.find_element(By.CSS_SELECTOR, "#txtTitle").send_keys( " House  in"+ property_title)   # Property Title
     time.sleep(2)
     driver.find_element(By.ID, "my-summernote3").click()   # Property Description
     driver.find_element(By.ID,"my-summernote3").send_keys("This description will form your property’s opening lines. Please keep the title crisp and attractive. In the description box, tell us about your property and its detailed features.This description will form your property’s opening lines. Please keep the title crisp and attractive. In the description box, tell us about your property and its detailed features.")
@@ -203,10 +209,14 @@ def test_addProperty():
     time.sleep(7)
     # Click upload to upload image
     driver.find_element(By.XPATH,"//button[@type='button' and @id='add_file']").click()'''
-    check_image= driver.find_elements(By.XPATH,"//span[@class='close upload-img-close']")
-    if check_image:
-      time.sleep(10)
-      driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
+    try:
+        check_image= driver.find_elements(By.XPATH,"//span[@class='close upload-img-close']")
+        time.sleep(5)
+        driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
+    except NoSuchElementException:
+         print("Image not uploaded successfully")   
+
+
    
     time.sleep(4)
     #navigate to amenities tab
@@ -235,7 +245,7 @@ def test_addProperty():
        
      
     # upload land regitry doc
-    driver.find_element(By.XPATH,"//div[@class='btn btn-primary mt-1 float-end upload_document' and @data-type='MQ==']//span[@class='upload-icon upload_document']").click()
+    driver.find_element(By.XPATH,"//span[@class='btn btn-primary upload_document' and @data-type='MQ==']").click()
     time.sleep(3) 
     dropzone = driver.find_element(By.ID, 'myuploadDocuments')
     driver.execute_script("arguments[0].click();", dropzone)
@@ -249,7 +259,7 @@ def test_addProperty():
 
     #upload envirnoment doc
      
-    driver.find_element(By.XPATH,"//div[@class='btn btn-primary mt-1 float-end upload_document' and @data-type='Mw==']").click()
+    driver.find_element(By.XPATH,"//span[@class='btn btn-primary upload_document' and @data-type='Mw==']").click()
      
     time.sleep(3)
     dropzone = driver.find_element(By.ID, 'myuploadDocuments')
@@ -264,7 +274,7 @@ def test_addProperty():
     time.sleep(3)
 
     # upload local authority
-    element =driver.find_element(By.XPATH,"//div[@class='btn btn-primary mt-1 float-end upload_document' and @data-type='NQ==']")
+    element =driver.find_element(By.XPATH,"//span[@class='btn btn-primary upload_document' and @data-type='NQ==']")
     element.click()
     dropzone = driver.find_element(By.ID, 'myuploadDocuments')
     #dropzone=driver.find_element(By.XPATH,"//div[@class='dropzone dz-clickable ui-sortable dz-started' and @id='myuploadDocuments']")
