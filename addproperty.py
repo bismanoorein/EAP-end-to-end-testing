@@ -20,7 +20,8 @@ local_url="http://127.0.0.1:8000/"
 test_url="https://test.estateagentpower.com/"
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
 driver.maximize_window()
-driver.get(local_url)
+#driver.get(local_url)
+driver.get(test_url)
 title=driver.title
 print(title)
 
@@ -67,21 +68,24 @@ def loginTest(username, password):
         return False
 
 def upload_files(path): 
+
+    
     handle = "[CLASS:#32770; TITLE:Open]"
     autoit.win_wait(handle, 60)
     autoit.control_set_text(handle, "Edit1",path )
-    time.sleep(3)
+    time.sleep(5)
     autoit.control_click(handle, "Button1")
     time.sleep(10)
     # Click upload to upload image
 
     # check if it's media tab or document tab
-    id=driver.find_element(By.XPATH,"//button[@type='button' and @id='add_file']")
-    if id:
+    try:
+        id=driver.find_element(By.XPATH,"//button[@type='button' and @id='add_file']")
+        id.click()
         #click 
         driver.find_element(By.XPATH,"//button[@type='button' and @id='add_file']").click()
     
-    else :
+    except NoSuchElementException :
        driver.find_element(By.XPATH,"//button[@type='button' and @id='add_documents']").click()
     
     time.sleep(5)
@@ -90,8 +94,11 @@ def upload_files(path):
 
 def test_addProperty():
     #add property, navigation postfree add link
-    driver.execute_script("window.location.href = 'http://127.0.0.1:8000/property-add/bG9jYXRpb24tdGFi'")
+    #driver.execute_script("window.location.href = 'http://127.0.0.1:8000/property-add/bG9jYXRpb24tdGFi'")
+    driver.execute_script("window.location.href='https://test.estateagentpower.com/property-add/bG9jYXRpb24tdGFi'")
     time.sleep(5)
+
+    property_title=driver.execute_script("var items = [\'London\', \'Birmingham\',\'Westminster\', \'Nottingham\',\'Liverpool\',\'Menchester\'];   return items[Math.floor(Math.random()*items.length)];  ")
     
          # Location Tab
     # Add property in london
@@ -99,10 +106,12 @@ def test_addProperty():
     prop_type=driver.find_element(By.ID,"listing-type-residential")
     prop_type.click()
     element=driver.find_element(By.XPATH,"//input[@type='text' and @aria-label='Text input with segmented dropdown button'][1]")
-    element.send_keys("London") 
+    element.send_keys(property_title)  # type city name picket from property title randomly
     time.sleep(5)
     #slect random address from london
     html_list = driver.find_elements(By.CLASS_NAME,"suggestion-item")
+    #html_list=driver.execute_script("document.getElementsByClassName('suggestion-item');")
+    time.sleep(5)
     for item in html_list:
         print(item.text)
 
@@ -114,7 +123,7 @@ def test_addProperty():
     #select city from dropdown if not selected
     city_list=Select(driver.find_element(By.NAME,"lstCity"))
     print(city_list.all_selected_options)
-    city_list.select_by_value('London')
+    city_list.select_by_value(property_title)
     time.sleep(4)
     #navigating to description price tab
     driver.execute_script("getDynamicSection('description-tab','')")
@@ -122,11 +131,11 @@ def test_addProperty():
 
       # Description and Price Tab
     # Proprty Title by selecting different name of city
-    property_title=driver.execute_script("var items = [\'London\', \'Birmingham\',\'Westminster\', \'Nottingham\',\'Liverpool\',\'Menchester\'];   return items[Math.floor(Math.random()*items.length)];  ")
+    
     time.sleep(5)
     driver.execute_script('$("#txtTitle").trigger("click")')
     #driver.find_element(By.CSS_SELECTOR, "#txtTitle").send_keys(property_title+ " House")   # Property Title
-    driver.find_element(By.CSS_SELECTOR, "#txtTitle").send_keys( " House  in"+ property_title)   # Property Title
+    driver.find_element(By.CSS_SELECTOR, "#txtTitle").send_keys( " House  in "+ property_title)   # Property Title
     time.sleep(2)
     driver.find_element(By.ID, "my-summernote3").click()   # Property Description
     driver.find_element(By.ID,"my-summernote3").send_keys("This description will form your property’s opening lines. Please keep the title crisp and attractive. In the description box, tell us about your property and its detailed features.This description will form your property’s opening lines. Please keep the title crisp and attractive. In the description box, tell us about your property and its detailed features.")
@@ -450,7 +459,7 @@ def test_sign_up():
 
 
 
-loginStatus = loginTest("bisma.test@gmail.com", "Test123@")
+loginStatus = loginTest("bisma.noorein+mar07@digitsc.in", "Test123@")
 if loginStatus:
     print("Login Successful")
     test_addProperty()
@@ -465,4 +474,4 @@ time.sleep(10)
 
 
 
-#driver.close()
+driver.quit()

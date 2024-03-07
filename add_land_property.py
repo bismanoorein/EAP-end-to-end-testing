@@ -88,7 +88,7 @@ def upload_files(path):
     #driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
 
 
-def test_addProperty():
+def test_add_land_Property():
     #add property, navigation postfree add link
     driver.execute_script("window.location.href = 'http://127.0.0.1:8000/property-add/bG9jYXRpb24tdGFi'")
     time.sleep(5)
@@ -183,7 +183,8 @@ def test_addProperty():
     dropzonne= driver.find_element(By.XPATH,"//div[@class='dropzone dz-clickable ui-sortable' and @id='myDrop']")
     action.click(dropzonne).perform()
     
-    img_path1 =os.path.abspath(r'C:\\Users\\dell\\VSCode\\image1.jpg') # image to be uploaded
+    #img_path1 =os.path.abspath(r'C:\\Users\\dell\\VSCode\\image1.jpg') # image to be uploaded 
+    img_path1 =os.path.abspath(r'C:\\Users\\dell\\VSCode\\Land.jpg')
     upload_files(img_path1)
 
    
@@ -240,7 +241,7 @@ def test_addProperty():
 loginStatus = loginTest("bisma.test@gmail.com", "Test123@")
 if loginStatus:
     print("Login Successful")
-    test_addProperty()
+    test_add_land_Property()
     #test_edit_drafted_property()
     
 else:
@@ -252,4 +253,4 @@ time.sleep(10)
 
 
 
-driver.close()
+driver.quit()
