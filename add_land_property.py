@@ -81,71 +81,71 @@ def upload_files(path):
     time.sleep(3)
     autoit.control_click(handle, "Button1")
     time.sleep(10)
-    # Click upload to upload image
-
+   
     # check if it's media tab or document tab
     try:
         id=driver.find_element(By.XPATH,"//button[@type='button' and @id='add_file']")
         id.click()
-        #click 
         driver.find_element(By.XPATH,"//button[@type='button' and @id='add_file']").click()
-    
     except NoSuchElementException :
        driver.find_element(By.XPATH,"//button[@type='button' and @id='add_documents']").click()
     
     time.sleep(5)
-    #driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
-
+    
 
 def test_add_land_Property():
    
     #driver.execute_script("window.location.href = 'http://127.0.0.1:8000/property-add/bG9jYXRpb24tdGFi'")
     driver.execute_script("window.location.href = 'https://test.estateagentpower.com/property-add/bG9jYXRpb24tdGFi'")
+
     time.sleep(5)
+
     # Proprty Title by selecting different name of city
     property_title=driver.execute_script("var items = [\'London\', \'Birmingham\',\'Westminster\', \'Nottingham\',\'Liverpool\',\'Manchester\'];   return items[Math.floor(Math.random()*items.length)];  ")
     
     
-         # Location Tab
-    # Add property in london    # Select property type 
-    prop_type=driver.find_element(By.ID,"listing-type-land")
+     #************************************************ Location tab*******************************************************************
+    
+    prop_type=driver.find_element(By.ID,"listing-type-land")       # Select property type 
     prop_type.click()
     element=driver.find_element(By.XPATH,"//input[@type='text' and @aria-label='Text input with segmented dropdown button'][1]")
     element.send_keys(property_title) 
     time.sleep(5)
-    #slect random address 
-    html_list = driver.find_elements(By.CLASS_NAME,"suggestion-item")
-    for item in html_list:
-        print(item.text)
-
+    
+    html_list = driver.find_elements(By.CLASS_NAME,"suggestion-item") 
+    
     time.sleep(2)
-    random_num = random.choice(html_list)
+
+    random_num = random.choice(html_list)    #slect random address
     
     driver.execute_script("arguments[0].click();", random_num)
     time.sleep(5) 
-    #select city from dropdown if not selected
-    city_list=Select(driver.find_element(By.NAME,"lstCity"))
-    print(city_list.all_selected_options)
+    
+    city_list=Select(driver.find_element(By.NAME,"lstCity")) 
+    print(city_list.all_selected_options) #select city from dropdown 
     city_list.select_by_value(property_title)
     time.sleep(4)
-    #navigating to description price tab
-    driver.execute_script("getDynamicSection('description-tab','')")
+    
+    driver.execute_script("getDynamicSection('description-tab','')")       #navigating to description price tab
     time.sleep(5) 
 
-      # Description and Price Tab
+    #***************************************** Description and Price Tab***************************************************************
     
     time.sleep(5)
     driver.execute_script('$("#txtTitle").trigger("click")')
-    #driver.find_element(By.CSS_SELECTOR, "#txtTitle").send_keys(property_title+ " House")   # Property Title
     driver.find_element(By.CSS_SELECTOR, "#txtTitle").send_keys( " Land in "+ property_title)   # Property Title
+
     time.sleep(2)
+
     driver.find_element(By.ID, "my-summernote3").click()   # Property Description
     driver.find_element(By.ID,"my-summernote3").send_keys("This description will form your property’s opening lines. Please keep the title crisp and attractive. In the description box, tell us about your property and its detailed features.This description will form your property’s opening lines. Please keep the title crisp and attractive. In the description box, tell us about your property and its detailed features.")
               
     
     driver.execute_script('$("#free_hold").trigger("click")')    # Select lease hold/ freehold
     driver.execute_script('$("#yes_shared").trigger("click")')   #select property is shared
+
     time.sleep(5)
+    
     driver.find_element(By.XPATH,"//input[@id='txt_shared_percentage']").send_keys(80)   # Enter what percentage of shared ownership 
            
     driver.find_element(By.XPATH, "//input[@id='txtPrice']").send_keys("5690") # Max Asking price
@@ -154,10 +154,11 @@ def test_add_land_Property():
     driver.execute_script('$("#pltfrms_listed_no").trigger("click")')   # Answer if the property listed only on  EAP ?
     driver.execute_script('$("#auto_accept_offer").trigger("click")')   # marck checkbox for  accepting offer that are greater than minimum offer price
     driver.execute_script("getDynamicSection('listing-tab','')")        # navigating to listing tab
+
     time.sleep(5)
       
        
-    #Listing page
+    #************************************************ Listing tab*******************************************************************
 
     
     
@@ -167,35 +168,44 @@ def test_add_land_Property():
     driver.find_element(By.XPATH, "//*[@name=\"txtAvailableDate\"]").send_keys(fromat_date)   # Select handover date
     
     driver.execute_script('$("#btn-property-visit-modal").trigger("click")')    # Property visit slots available
+
     time.sleep(3)
-    driver.execute_script('$("input[name^=\'start_time\']").val("11:00")')    
+
+    driver.execute_script('$("input[name^=\'start_time\']").val("11:00")')
+
     time.sleep(3)
+
     driver.execute_script('$("input[name^=\'end_time\']").val("15:00")')
+
     time.sleep(3)
     
     driver.find_element(By.XPATH,"//div[@class='copy-days']//input[@value='SUNDAY']").click()    # mark checkbox sunday for same slot availablity
     driver.execute_script('$("#btn-save-slots").trigger("click")')  # save slots
-      
     driver.execute_script('$(".swal-button--confirm").trigger("click")') # Click ok on popup
+
     time.sleep(2)
+
     driver.execute_script('$(".swal-button--confirm").trigger("click")')
     driver.find_element(By.CSS_SELECTOR,"#slotsModal .btn-close").click()  # close property visit model
+
     time.sleep(5)
+
     driver.execute_script("getDynamicSection('media-tab','')")  # navigate to media tab
 
-    # Media tab upload_imagebtn
+    #************************************************ Media tab*******************************************************************
     time.sleep(3)
+
     driver.execute_script('$("#upload_imagebtn").trigger("click")')
+
     time.sleep(2)
-    # open dialog box and upload image
-    
-    
+        
     action = ActionChains(driver)
     dropzonne= driver.find_element(By.XPATH,"//div[@class='dropzone dz-clickable ui-sortable' and @id='myDrop']")
-    action.click(dropzonne).perform()
+    action.click(dropzonne).perform()   # open dialog box and upload image   
+    
     
     #img_path1 =os.path.abspath(r'C:\\Users\\dell\\VSCode\\image1.jpg') # image to be uploaded 
-    img_path1 =os.path.abspath(r'C:\\Users\\dell\\VSCode\\Land.jpg')
+    img_path1 =os.path.abspath(r'D:\\eap-tests\\Images\\Land.jpg')
     upload_files(img_path1)
 
    
@@ -208,34 +218,40 @@ def test_add_land_Property():
     except NoSuchElementException:
          print("Image not uploaded successfully")   
 
-
-   
     time.sleep(4)    
+
     driver.execute_script("getDynamicSection('docs-tab','')")
     time.sleep(7)
      
-     # upload property  documents    
+    #************************************************ Documentation tab******************************************************************* 
      
-    # upload land regitry doc
-    driver.find_element(By.XPATH,"//span[@class='btn btn-primary upload_document' and @data-type='MQ==']").click()
+   
+    driver.find_element(By.XPATH,"//span[@class='btn btn-primary upload_document' and @data-type='MQ==']").click()  
+
     time.sleep(3) 
+
     dropzone = driver.find_element(By.ID, 'myuploadDocuments')
     driver.execute_script("arguments[0].click();", dropzone)
             
      
     time.sleep(3)
-    path_landrgstry= os.path.abspath(r'C:\\Users\\dell\\VSCode\\land.png') # file to be uploaded
-    upload_files(path_landrgstry)
-    time.sleep(3)
-    driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
-    time.sleep(5)
-    
-         
-    # navigate to EAP package page
-    driver.execute_script("getDynamicSection('package-tab','')")
-    time.sleep(2)
 
-    # EAP Package tab
+    prop_doc= os.path.abspath(r'D:\\eap-tests\\Images\\land.png') # file to be uploaded
+    upload_files(prop_doc)   # upload Property registry doc
+
+    time.sleep(3)
+
+    driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
+
+    time.sleep(5)   
+         
+   
+    driver.execute_script("getDynamicSection('package-tab','')")   # navigate to EAP package page
+
+    #************************************************ EAP Package tab*******************************************************************
+    
+    time.sleep(2)
+    
     driver.find_element(By.XPATH,"//input[@id='percent_sign']").send_keys("5")
     driver.find_element(By.XPATH,"//span[@class='label-text']").click()
     driver.execute_script("getDynamicSection('preview-tab','')")
@@ -260,10 +276,5 @@ if loginStatus:
 else:
     print("Login Failed")
   
-
-
-time.sleep(10)
-
-
 
 driver.quit()

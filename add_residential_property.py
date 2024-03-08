@@ -261,7 +261,7 @@ def test_addProperty():
             
      
     time.sleep(3)
-    path_landrgstry= os.path.abspath(r'C:\\Users\\dell\\VSCode\\land.png') # file to be uploaded
+    path_landrgstry= os.path.abspath(r'D:\\eap-tests\\Images\\land.png') # file to be uploaded
     upload_files(path_landrgstry)
     time.sleep(3)
     driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
@@ -275,34 +275,34 @@ def test_addProperty():
     driver.execute_script("arguments[0].click();", dropzone)
        
     time.sleep(5)
-    path_env= os.path.abspath(r'C:\\Users\\dell\\VSCode\\env.png') # file to be uploaded
+    path_env= os.path.abspath(r'D:\\eap-tests\\Images\\env.png') # file to be uploaded
     upload_files(path_env)
     
     time.sleep(3)
     driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
     time.sleep(3)
 
-    # upload local authority
+   
     element =driver.find_element(By.XPATH,"//span[@class='btn btn-primary upload_document' and @data-type='NQ==']")
     element.click()
-    dropzone = driver.find_element(By.ID, 'myuploadDocuments')
+    dropzone = driver.find_element(By.ID, 'myuploadDocuments') 
     #dropzone=driver.find_element(By.XPATH,"//div[@class='dropzone dz-clickable ui-sortable dz-started' and @id='myuploadDocuments']")
-    driver.execute_script("arguments[0].click();", dropzone)
-        
-     
+    driver.execute_script("arguments[0].click();", dropzone)       
+
     time.sleep(5)
      
+    path_local= os.path.abspath(r'D:\\eap-tests\\Images\\local.JPG') # file to be uploaded
+    upload_files(path_local)    # upload local authority
 
-    path_local= os.path.abspath(r'C:\\Users\\dell\\VSCode\\local.JPG') # file to be uploaded
-    upload_files(path_local)
     time.sleep(3)
+
     driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
-    time.sleep(3)
 
-   
+    time.sleep(3)  
     
-    # navigate to EAP package page
-    driver.execute_script("getDynamicSection('package-tab','')")
+    
+    driver.execute_script("getDynamicSection('package-tab','')")   # navigate to EAP package page
+    
     time.sleep(2)
 
     #************************************************ EAP Package tab*******************************************************************
