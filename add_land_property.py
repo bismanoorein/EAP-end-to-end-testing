@@ -20,7 +20,7 @@ chrome_opt = webdriver.ChromeOptions()
 
 
 prefs = {"credentials_enable_service": False,
-     "profile.password_manager_enabled": False,"autofill.profile_enabled": False}
+     "profile.password_manager_enabled": False,"autofill.address_enabled": False}
 chrome_opt.add_experimental_option("prefs", prefs)
 local_url="http://127.0.0.1:8000/"
 test_url="https://test.estateagentpower.com/"
