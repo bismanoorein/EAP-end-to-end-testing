@@ -98,7 +98,7 @@ def upload_files(path):
 
 
 def test_add_land_Property():
-    #add property, navigation postfree add link
+   
     #driver.execute_script("window.location.href = 'http://127.0.0.1:8000/property-add/bG9jYXRpb24tdGFi'")
     driver.execute_script("window.location.href = 'https://test.estateagentpower.com/property-add/bG9jYXRpb24tdGFi'")
     time.sleep(5)
