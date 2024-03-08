@@ -212,7 +212,7 @@ def test_addProperty():
     dropzonne= driver.find_element(By.XPATH,"//div[@class='dropzone dz-clickable ui-sortable' and @id='myDrop']")
     action.click(dropzonne).perform()
     
-    img_path1 =os.path.abspath(r'C:\\Users\\dell\\VSCode\\image1.jpg') # image to be uploaded
+    img_path1 =os.path.abspath(r'D:\\eap-tests\\Images\\property.jpg') # image to be uploaded
     upload_files(img_path1)
 
    
@@ -342,7 +342,7 @@ def test_edit_drafted_property():
      
      time.sleep(5)
      
-     path_local= os.path.abspath(r'C:\\Users\\dell\\VSCode\\local.JPG') # file to be uploaded
+     path_local= os.path.abspath(r'D:\\eap-test\\Images\\local.JPG') # file to be uploaded
      upload_files(path_local)
      time.sleep(3)
 
