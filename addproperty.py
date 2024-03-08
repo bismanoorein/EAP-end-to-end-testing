@@ -71,7 +71,8 @@ def upload_files(path):
 
     
     handle = "[CLASS:#32770; TITLE:Open]"
-    autoit.win_wait(handle, 60)
+    autoit.win_wait(handle, 100)
+    time.sleep(5)
     autoit.control_set_text(handle, "Edit1",path )
     time.sleep(5)
     autoit.control_click(handle, "Button1")
@@ -89,7 +90,7 @@ def upload_files(path):
        driver.find_element(By.XPATH,"//button[@type='button' and @id='add_documents']").click()
     
     time.sleep(5)
-    #driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
+   
 
 
 def test_addProperty():
@@ -98,38 +99,43 @@ def test_addProperty():
     driver.execute_script("window.location.href='https://test.estateagentpower.com/property-add/bG9jYXRpb24tdGFi'")
     time.sleep(5)
 
-    property_title=driver.execute_script("var items = [\'London\', \'Birmingham\',\'Westminster\', \'Nottingham\',\'Liverpool\',\'Menchester\'];   return items[Math.floor(Math.random()*items.length)];  ")
+    property_title=driver.execute_script("var items = [\'London\', \'Birmingham\',\'Westminster\', \'Nottingham\',\'Liverpool\',\'Manchester\'];   return items[Math.floor(Math.random()*items.length)];  ")
     
-         # Location Tab
-    # Add property in london
+    #*******************************************Location Tab*********************************************************************
+    
     # Select property type 
     prop_type=driver.find_element(By.ID,"listing-type-residential")
     prop_type.click()
     element=driver.find_element(By.XPATH,"//input[@type='text' and @aria-label='Text input with segmented dropdown button'][1]")
     element.send_keys(property_title)  # type city name picket from property title randomly
     time.sleep(5)
+   
     #slect random address from london
     html_list = driver.find_elements(By.CLASS_NAME,"suggestion-item")
     #html_list=driver.execute_script("document.getElementsByClassName('suggestion-item');")
+    
     time.sleep(5)
+    
     for item in html_list:
         print(item.text)
 
     time.sleep(2)
-    random_num = random.choice(html_list)
-    
+    random_num = random.choice(html_list)    
     driver.execute_script("arguments[0].click();", random_num)
     time.sleep(5) 
+   
     #select city from dropdown if not selected
     city_list=Select(driver.find_element(By.NAME,"lstCity"))
     print(city_list.all_selected_options)
     city_list.select_by_value(property_title)
     time.sleep(4)
+   
     #navigating to description price tab
     driver.execute_script("getDynamicSection('description-tab','')")
     time.sleep(5) 
 
-      # Description and Price Tab
+    #*********************************************** Description and Price Tab*******************************************************
+  
     # Proprty Title by selecting different name of city
     
     time.sleep(5)
@@ -158,7 +164,7 @@ def test_addProperty():
     time.sleep(5)
       
        
-    #Listing page
+    #*****************************************************Listing page**************************************************************
 
     select= Select(driver.find_element(By.ID, "lstStructureType"))   # Select house tuype
     select.select_by_value('1')  # Select house 
@@ -195,7 +201,7 @@ def test_addProperty():
     time.sleep(5)
     driver.execute_script("getDynamicSection('media-tab','')")  # navigate to media tab
 
-    # Media tab upload_imagebtn
+    #******************************************** Media tab***************************************************************************
     time.sleep(3)
     driver.execute_script('$("#upload_imagebtn").trigger("click")')
     time.sleep(2)
@@ -209,19 +215,14 @@ def test_addProperty():
     img_path1 =os.path.abspath(r'C:\\Users\\dell\\VSCode\\image1.jpg') # image to be uploaded
     upload_files(img_path1)
 
-    '''time.sleep(5)
-    handle = "[CLASS:#32770; TITLE:Open]"
-    autoit.win_wait(handle, 60)
-    autoit.control_set_text(handle, "Edit1", "C:\\Users\\dell\\VSCode\\image.jpg")
-    time.sleep(3)
-    autoit.control_click(handle, "Button1")
-    time.sleep(7)
-    # Click upload to upload image
-    driver.find_element(By.XPATH,"//button[@type='button' and @id='add_file']").click()'''
+   
     try:
+        
         check_image= driver.find_elements(By.XPATH,"//span[@class='close upload-img-close']")
-        time.sleep(5)
-        driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
+        if check_image:
+            print("Image uploaded successfully")
+            time.sleep(5)
+            driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
     except NoSuchElementException:
          print("Image not uploaded successfully")   
 
@@ -231,7 +232,7 @@ def test_addProperty():
     #navigate to amenities tab
     driver.execute_script("getDynamicSection('amenities-tab','')")
 
-    #amenities tab
+    #******************************************************amenities tab****************************************************************
     driver.execute_script("if (!window.__cfRLUnblockHandlers) return false; getDynamicSection('amenities-tab','tab',event)")
 
     time.sleep(5)
@@ -240,8 +241,6 @@ def test_addProperty():
     driver.execute_script("arguments[0].checked = true;", random_checkbox)
     
     #random_num = random.choice(amenity)
-     
-    #print(random_num)
     #random_num.click()  
     driver.execute_script("getDynamicSection('yield-tab','')")
     time.sleep(2)
@@ -250,7 +249,8 @@ def test_addProperty():
     time.sleep(3)
     driver.execute_script("getDynamicSection('docs-tab','')")
     time.sleep(7)
-     # upload property  documents
+    
+    #*************************************** Property  documents*****************************************************************
        
      
     # upload land regitry doc
@@ -305,7 +305,7 @@ def test_addProperty():
     driver.execute_script("getDynamicSection('package-tab','')")
     time.sleep(2)
 
-    # EAP Package tab
+    #************************************************ EAP Package tab*******************************************************************
     driver.find_element(By.XPATH,"//input[@id='percent_sign']").send_keys("5")
     driver.find_element(By.XPATH,"//span[@class='label-text']").click()
     driver.execute_script("getDynamicSection('preview-tab','')")

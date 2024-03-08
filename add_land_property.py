@@ -16,11 +16,18 @@ import datetime
 from selenium.common.exceptions import NoSuchElementException
 
 # Launch browser and navigate to website
+chrome_opt = webdriver.ChromeOptions()
+
+
+prefs = {"credentials_enable_service": False,
+     "profile.password_manager_enabled": False,"autofill.profile_enabled": False}
+chrome_opt.add_experimental_option("prefs", prefs)
 local_url="http://127.0.0.1:8000/"
 test_url="https://test.estateagentpower.com/"
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
 driver.maximize_window()
-driver.get(local_url)
+#driver.get(local_url)
+driver.get(test_url)
 title=driver.title
 print(title)
 
@@ -68,7 +75,8 @@ def loginTest(username, password):
 
 def upload_files(path): 
     handle = "[CLASS:#32770; TITLE:Open]"
-    autoit.win_wait(handle, 60)
+    autoit.win_wait(handle, 100)
+    time.sleep(5)
     autoit.control_set_text(handle, "Edit1",path )
     time.sleep(3)
     autoit.control_click(handle, "Button1")
@@ -76,12 +84,13 @@ def upload_files(path):
     # Click upload to upload image
 
     # check if it's media tab or document tab
-    id=driver.find_element(By.XPATH,"//button[@type='button' and @id='add_file']")
-    if id:
+    try:
+        id=driver.find_element(By.XPATH,"//button[@type='button' and @id='add_file']")
+        id.click()
         #click 
         driver.find_element(By.XPATH,"//button[@type='button' and @id='add_file']").click()
     
-    else :
+    except NoSuchElementException :
        driver.find_element(By.XPATH,"//button[@type='button' and @id='add_documents']").click()
     
     time.sleep(5)
@@ -90,18 +99,21 @@ def upload_files(path):
 
 def test_add_land_Property():
     #add property, navigation postfree add link
-    driver.execute_script("window.location.href = 'http://127.0.0.1:8000/property-add/bG9jYXRpb24tdGFi'")
+    #driver.execute_script("window.location.href = 'http://127.0.0.1:8000/property-add/bG9jYXRpb24tdGFi'")
+    driver.execute_script("window.location.href = 'https://test.estateagentpower.com/property-add/bG9jYXRpb24tdGFi'")
     time.sleep(5)
+    # Proprty Title by selecting different name of city
+    property_title=driver.execute_script("var items = [\'London\', \'Birmingham\',\'Westminster\', \'Nottingham\',\'Liverpool\',\'Manchester\'];   return items[Math.floor(Math.random()*items.length)];  ")
+    
     
          # Location Tab
-    # Add property in london
-    # Select property type 
+    # Add property in london    # Select property type 
     prop_type=driver.find_element(By.ID,"listing-type-land")
     prop_type.click()
     element=driver.find_element(By.XPATH,"//input[@type='text' and @aria-label='Text input with segmented dropdown button'][1]")
-    element.send_keys("London") 
+    element.send_keys(property_title) 
     time.sleep(5)
-    #slect random address from london
+    #slect random address 
     html_list = driver.find_elements(By.CLASS_NAME,"suggestion-item")
     for item in html_list:
         print(item.text)
@@ -114,19 +126,18 @@ def test_add_land_Property():
     #select city from dropdown if not selected
     city_list=Select(driver.find_element(By.NAME,"lstCity"))
     print(city_list.all_selected_options)
-    city_list.select_by_value('London')
+    city_list.select_by_value(property_title)
     time.sleep(4)
     #navigating to description price tab
     driver.execute_script("getDynamicSection('description-tab','')")
     time.sleep(5) 
 
       # Description and Price Tab
-    # Proprty Title by selecting different name of city
-    property_title=driver.execute_script("var items = [\'London\', \'Birmingham\',\'Westminster\', \'Nottingham\',\'Liverpool\',\'Menchester\'];   return items[Math.floor(Math.random()*items.length)];  ")
+    
     time.sleep(5)
     driver.execute_script('$("#txtTitle").trigger("click")')
     #driver.find_element(By.CSS_SELECTOR, "#txtTitle").send_keys(property_title+ " House")   # Property Title
-    driver.find_element(By.CSS_SELECTOR, "#txtTitle").send_keys( " House  in"+ property_title)   # Property Title
+    driver.find_element(By.CSS_SELECTOR, "#txtTitle").send_keys( " Land in "+ property_title)   # Property Title
     time.sleep(2)
     driver.find_element(By.ID, "my-summernote3").click()   # Property Description
     driver.find_element(By.ID,"my-summernote3").send_keys("This description will form your property’s opening lines. Please keep the title crisp and attractive. In the description box, tell us about your property and its detailed features.This description will form your property’s opening lines. Please keep the title crisp and attractive. In the description box, tell us about your property and its detailed features.")
@@ -189,9 +200,11 @@ def test_add_land_Property():
 
    
     try:
-        check_image= driver.find_elements(By.XPATH,"//span[@class='close upload-img-close']")
-        time.sleep(5)
-        driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
+        check_image= driver.find_elements(By.XPATH,"//span[@class='listitemClass']")
+        if check_image:
+            print("Image uploaded successfully")
+            time.sleep(5)
+            driver.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
     except NoSuchElementException:
          print("Image not uploaded successfully")   
 
