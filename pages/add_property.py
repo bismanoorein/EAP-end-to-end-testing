@@ -1,0 +1,370 @@
+
+import datetime
+import os
+import random
+import time
+import autoit
+from selenium.webdriver.support.ui import Select
+from typing import Self
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.action_chains import ActionChains 
+from selenium.common.exceptions import NoSuchElementException
+from utilities.util import availability_date, create_dob,generate_random_phone_number, upload_files
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+
+class AddPropertyPage:
+    def __init__(self, driver):
+        self.browser = driver
+        #self.url = "https://test.estateagentpower.com/property-add/bG9jYXRpb24tdGFi?mode=add"
+        self.url = "http://local.estateagentpower.com/property-add/bG9jYXRpb24tdGFi?mode=add"
+    
+    
+
+        # Locators of location tab
+        self.property_type = (By.ID, "listing-type-residential")
+        self.save_and_next_button=(By.ID,"saveProperty")
+        self.id_proof=(By.XPATH,"//input[@class='form-control fileInput' and @name='identity_proof']")
+        self.address_proof=(By.XPATH,"//input[@class='form-control fileInput' and @name='address_proof']")           
+        self.cookies=(By.XPATH,"//div[@id='cookie-consent-popup']//div/button[@id='cookie-consent-accept']")
+        
+        # Locators of description tab
+        self.title=(By.XPATH,"//input[@name='txtTitle' and @id='txtTitle']")
+        self.description=(By.XPATH, "//div[@class='note-editable']")
+        self.prop_status=(By.ID, "hotoffer_text")
+        self.prop_ownership=(By.XPATH,"//div[@id='slidingDiv']//input[@id='free_hold']")
+        self.shared=(By.ID,"no_shared")
+        self.asking_price=(By.XPATH, "//input[@id='txtPrice']")
+        self.minimum_price=(By.ID, "txtMinimumOfferPrice")
+        self.exclusive_prop=(By.XPATH,"//div[@id='pltfrms_listed_div']//input[@id='pltfrms_listed_no']")
+        self.accpet_offer_greaterthan_minimum_price=(By.ID,"auto_accept_offer")
+        self.accept_offer_less_than_min_price=(By.ID,"yes_min_offer")
+
+        # Locators of listing tab
+        self.structure_type=(By.ID, "lstStructureType")
+        self.carpet_area=(By.ID, "txtSizeNumber")
+        self.completed_yr =(By.ID, "lstYear")
+        self.bedroom= (By.ID, "txtBedrooms")
+        self.bathroom=(By.ID, "txtBathrooms")
+        self.availability=(By.XPATH, "//input[@name='txtAvailableDate' ]")  
+        self.external_info=(By.ID,"txtExternalConstruction")        
+        self.close_slot=(By.CSS_SELECTOR,"#slotsModal .btn-close")
+
+        # Locators of Media tab
+        self.image_drag_drop_zone=(By.XPATH,"//div[@class='dropzone dz-clickable ui-sortable' and @id='myDrop']")
+       
+       
+        # Locators of Amenities tab  
+        self.amenities_list= (By.ID, "amenities_list") 
+
+        # Locators of yield tab
+        self.yield_box=(By.XPATH,"//input[@class='yield']")
+        self.yield_value_field=(By.XPATH,"//input[@id='yield_value']")
+
+        # Locators on docs tab
+        self.upload_land_registry=(By.XPATH,"//span[@class='btn btn-primary upload_document' and @data-type='MQ==']")
+        self.doc_zone=(By.ID, 'myuploadDocuments')
+        self.upload_env=(By.XPATH,"//span[@class='btn btn-primary upload_document' and @data-type='Mw==']")
+        self.upload_local=(By.XPATH,"//span[@class='btn btn-primary upload_document' and @data-type='NQ==']")
+
+        # Locators on EAP Package tab
+        self.percentage=(By.XPATH,"//input[@id='percent_sign']")
+        self.consent_checkbox=(By.XPATH,"//span[@class='label-text']")
+
+        # Locators on preview page
+        self.alert_msg=(By.XPATH,"//div[@class='col-12']//p[@class='alert alert-warning']")
+
+    def open(self):
+        self.browser.get(self.url)
+
+    def input_details(self):
+        
+        #self.browser.find_element(*self.lname).send_keys(lname)      
+        ph_no= generate_random_phone_number()
+        phno=self.browser.find_element(*self.phone_number)
+        phno.click()
+        phno.clear()
+        phno.send_keys(ph_no)
+        date_of_birth=create_dob()
+        dob=self.browser.find_element(*self.dob)
+        dob.clear()
+        dob.send_keys(date_of_birth)
+                            
+    def upload_files(self,idproof,addressproof):
+         self.browser.find_element(*self.id_proof).send_keys(idproof)
+         self.browser.find_element(*self.address_proof).send_keys(addressproof)
+
+    def prop_type(self):
+        select_prop = WebDriverWait(self.browser, 10).until(EC.element_to_be_clickable((By.ID, "listing-type-residential")))
+        self.browser.execute_script('arguments[0].click()', select_prop)
+        # self.browser.find_element(*self.property_type).click()
+         
+    def accept_cookies(self):
+         self.browser.find_element(*self.cookies).click()
+
+    def name_title_of_property(self):
+        
+        property_title=self.browser.execute_script("var items = [\'Magnificent Art Deco Style Family Home On Quiet Street\', \'Cheapest House On A Private Street\',\'A Grand Resort-Style Entertainer\', \'Family Perfection In A Dress Circle Setting\',\'Large Family Home In A Great Location\',\'Stylish Entertainer Close To Local Attractions\'];   return items[Math.floor(Math.random()*items.length)];  ")
+        prop_title=WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.title))  
+        time.sleep(3)       
+        prop_title.click()
+        #self.browser.find_element(*self.title).click()
+        time.sleep(2)
+        #self.browser.find_element(*self.title).send_keys(property_title)        
+        prop_title.send_keys(property_title)
+   
+    def save_and_next(self):
+        self.browser.find_element(*self.save_and_next_button).click()   # navigating to description tab 
+                
+    def navigate_to_listing(self):
+        self.browser.execute_script("getDynamicSection('listing-tab','')")        # navigating to listing tab             
+   
+    def navigate_to_media(self):
+        self.browser.execute_script("getDynamicSection('media-tab','')")        # navigating to media tab  
+
+    def navigate_to_amenities(self):
+        self.browser.execute_script("getDynamicSection('amenities-tab','')")        # navigating to media tab     
+
+    def add_description_tab_details(self):
+        self.browser.find_element(*self.description).click()
+        time.sleep(2)
+        self.browser.find_element(*self.description).send_keys("This 1,523 square foot single-family home has 3 bedrooms and 3.0 bathrooms. It is located at 3991 Bleacher Ave, Burbank, California.” Way too short. Only includes basic information.  The property description is repetitive, as it contains data already available to a reader in the property information area.")
+        time.sleep(2)
+        select_status=self.browser.find_element(*self.prop_status)
+        status_dropdown= Select(select_status)
+        status_dropdown.select_by_visible_text("New")             
+        time.sleep(2)
+        self.browser.execute_script('$("#free_hold").trigger("click")')
+        self.browser.execute_script('$("#no_shared").trigger("click")')
+
+        # Wait for asking price element to be present and send keys
+        asking_price_input = WebDriverWait(self.browser, 10).until(
+        EC.presence_of_element_located(self.asking_price)
+         ) 
+        asking_price_input.send_keys("5000000")
+
+    # Wait for minimum price element to be present and send keys
+        minimum_price_input = WebDriverWait(self.browser, 10).until(
+        EC.presence_of_element_located(self.minimum_price)
+         )
+        minimum_price_input.send_keys("4000000")
+
+     # Wait for pltfrms_listed_no element to be clickable and trigger click event
+        pltfrms_listed_no_button = WebDriverWait(self.browser, 10).until(
+        EC.element_to_be_clickable((By.ID, "pltfrms_listed_no"))
+        )
+        self.browser.execute_script('arguments[0].click()', pltfrms_listed_no_button)
+
+    # Add a short wait if necessary
+        time.sleep(1)
+
+    # Wait for auto_accept_offer element to be clickable and trigger click event
+        auto_accept_offer_button = WebDriverWait(self.browser, 10).until(
+        EC.element_to_be_clickable((By.ID, "auto_accept_offer"))
+        )
+        self.browser.execute_script('arguments[0].click()', auto_accept_offer_button)
+
+    # Wait for yes_min_offer element to be clickable and trigger click event
+        yes_min_offer_button = WebDriverWait(self.browser, 10).until(
+        EC.element_to_be_clickable((By.ID, "yes_min_offer"))
+        )
+        self.browser.execute_script('arguments[0].click()', yes_min_offer_button)
+       
+    def listing_tab(self): 
+         # Add WebDriverWait with expected conditions
+        select_structure_type = WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.structure_type))
+        time.sleep(3)
+        structure_dropdown = Select(select_structure_type)        
+        structure_dropdown.select_by_value('1')
+
+         # Wait for carpet area element to be clickable and send keys
+        carpet_area_element = WebDriverWait(self.browser, 10).until(EC.element_to_be_clickable(self.carpet_area))
+        carpet_area_element.click()
+        carpet_area_element.send_keys("1000")
+
+        # Select construction year
+        select_construction_year = WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.completed_yr))
+        year_dropdown = Select(select_construction_year)
+        year_dropdown.select_by_value('2020')
+
+        # Select bedrooms
+        select_bedrooms = WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.bedroom))
+        bedroom_dropdown = Select(select_bedrooms)
+        bedroom_dropdown.select_by_value('5')
+
+        # Select bathrooms
+        select_bathroom = WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.bathroom))
+        bathroom_dropdown = Select(select_bathroom)
+        bathroom_dropdown.select_by_value('5')
+ 
+       # Select Availability handover date
+        
+        #date = availability_date()
+        date=datetime.datetime.now()
+        #current_date = datetime.now()
+        current_day = date.today
+        current_month = date.strftime('%b')  # 'Jan', 'Feb', etc.
+        current_year = date.year
+        #self.browser.find_element(self.availability).click()
+        input_date=WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.availability))         
+        #input_date.send_keys(date)
+        input_date.click()
+
+        # Wait for the month dropdown to be present and select the desired month
+        month_dropdown = WebDriverWait(self.browser, 10).until(
+            EC.presence_of_element_located((By.CLASS_NAME, "ui-datepicker-month"))
+        )
+        month_select = Select(month_dropdown)
+        month_select.select_by_visible_text(current_month)  # Replace 'Jul' with the desired month
+
+        # Wait for the year dropdown to be present and select the desired year
+        '''year_dropdown = WebDriverWait(self.browser, 10).until(
+            EC.presence_of_element_located((By.CLASS_NAME, "ui-datepicker-year"))
+        )
+        year_select = Select(year_dropdown)
+        year_select.select_by_visible_text(current_year)  # Replace '2024' with the desired year'''
+
+        # Select the desired day
+        day = WebDriverWait(self.browser, 10).until(
+            EC.element_to_be_clickable((By.XPATH, "//td[@class=' ui-datepicker-days-cell-over  ui-datepicker-today']"))  # select current day
+        )
+        time.sleep(2)
+        day.click()
+
+
+
+        external_field=WebDriverWait(self.browser,10).until(EC.visibility_of_element_located(self.external_info))
+        external_field.send_keys("Extra information")
+       # Wait for property visit modal button to be clickable and trigger click event
+        visit_modal_button = WebDriverWait(self.browser, 10).until(EC.element_to_be_clickable((By.ID, "btn-property-visit-modal")))
+        self.browser.execute_script('arguments[0].click()', visit_modal_button)
+
+       # Wait for input fields for start time and end time to be present and set values
+        start_time_input = WebDriverWait(self.browser, 10).until(EC.presence_of_element_located((By.CSS_SELECTOR, "input[name^='start_time']"))
+          )
+        self.browser.execute_script('arguments[0].value = "11:00"', start_time_input)
+
+        end_time_input = WebDriverWait(self.browser, 10).until(EC.presence_of_element_located((By.CSS_SELECTOR, "input[name^=\'end_time\']"))
+          )
+        self.browser.execute_script('arguments[0].value = "15:00"', end_time_input)     
+        
+        #self.browser.find_element(By.XPATH,"//div[@class='copy-days']//input[@value='SUNDAY']").click()    # mark checkbox sunday for same slot availablity
+        self.browser.execute_script('$("#btn-save-slots").trigger("click")')  # save slots
+      
+        self.browser.execute_script('$(".swal-button--confirm").trigger("click")') # Click ok on popup
+        time.sleep(2)
+        self.browser.execute_script('$(".swal-button--confirm").trigger("click")')
+        #self.browser.find_element(self.close_slot).click()  # close property visit model
+    
+    def check_media_or_doc(self):
+        try:
+          id=self.browser.find_element(By.XPATH,"//button[@type='button' and @id='add_file']")    # check if it's media tab or document tab
+          id.click()    
+          time.sleep(10)   
+          #self.browser.find_element(By.XPATH,"//button[@type='button' and @id='add_file']").click()    
+        except NoSuchElementException :
+          self.browser.find_element(By.XPATH,"//button[@type='button' and @id='add_documents']").click()
+          time.sleep(5)
+    
+    def media_tab(self):
+        #self.browser.get()
+        #action = ActionChains(self)
+        #dropzone= WebDriverWait(self.browser, 10).until(EC.presence_of_element_located((By.XPATH,"//div[@class='dropzone dz-clickable ui-sortable' and @id='myDrop']")))
+        dropzone=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.image_drag_drop_zone))
+        #action.click(dropzone).perform()(self.browser, 10).until(EC.presence_of_element_located((By.CSS_SELECTOR, 'input[name^=\'end_time\']'))
+        dropzone.click()
+    
+        img_path1 =os.path.abspath(r'C:\\Users\\dell\\VSCode\\property.jpg') # image to be uploaded
+        upload_files(img_path1)
+        
+               
+    def assert_image(self):
+        try:        
+           check_image= self.browser.find_elements(By.XPATH,"//span[@class='close upload-img-close']")
+           if check_image:
+            print("Image uploaded successfully")
+            time.sleep(5)
+            self.browser.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
+        except NoSuchElementException:
+            print("Image not uploaded successfully")   
+
+    def amenities_tab(self):    
+        checkboxes =WebDriverWait(self.browser,10).until(EC.presence_of_all_elements_located(self.amenities_list))
+        time.sleep(3)
+        random_checkbox = random.choice(checkboxes)
+        self.browser.execute_script("arguments[0].checked = true;", random_checkbox)
+        
+    def navigate_to_yield(self):
+        self.browser.execute_script("getDynamicSection('yield-tab','')")
+       
+    def yield_tab(self):   
+        checkbox_yield_yes=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.yield_box))
+        checkbox_yield_yes.click()
+        time.sleep(2)
+        yield_val=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.yield_value_field))
+        yield_val.send_keys("5")
+    
+    def navigate_to_docs(self):
+        self.browser.execute_script("getDynamicSection('docs-tab','')")
+
+    def docs_tab_land(self):
+            # upload land regitry doc
+        land=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.upload_land_registry))
+        land.click()
+        time.sleep(3) 
+        dropzone = WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.doc_zone))
+        dropzone.click()
+        #self.browser.execute_script("arguments[0].click();", dropzone)             
+        time.sleep(3)
+        path_landrgstry= os.path.abspath(r'D:\\eap-tests\\Images\\land.png') # file to be uploaded
+        upload_files(path_landrgstry)
+        time.sleep(3)
+        
+        #upload envirnoment doc
+    def docs_tab_env(self):    
+        env=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.upload_env))
+        env.click()
+        time.sleep(3)
+        dropzone = WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.doc_zone))
+        dropzone.click()
+        #self.browser.execute_script("arguments[0].click();", dropzone)        
+        time.sleep(5)
+        path_env= os.path.abspath(r'D:\\eap-tests\\Images\\env.png') # file to be uploaded
+        upload_files(path_env)        
+        time.sleep(3)
+            
+    def docs_tab_local(self): 
+        local=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.upload_local))
+        local.click()
+        time.sleep(3)
+        dropzone = WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.doc_zone))
+        dropzone.click()
+        #self.browser.execute_script("arguments[0].click();", dropzone)
+        time.sleep(5)        
+        path_local= os.path.abspath(r'D:\\eap-tests\\Images\\local.JPG') # file to be uploaded
+        upload_files(path_local)    # upload local authority
+        time.sleep(3)
+
+                
+    def navigate_to_package(self):    
+        self.browser.execute_script("getDynamicSection('package-tab','')")   # navigate to EAP package page
+        time.sleep(2)
+
+        #************************************************ EAP Package tab*******************************************************************
+    def package_tab(self): 
+        #enter_comm=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.percentage))
+        #enter_comm.clear()
+        #enter_comm.send_keys("5")
+        check_box=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.consent_checkbox))
+        check_box.click()
+        #self.browser.find_element(By.XPATH,"//input[@id='percent_sign']").send_keys("5")
+        #self.browser.find_element(By.XPATH,"//span[@class='label-text']").click()
+        
+    def navigate_to_preview(self):
+        self.browser.execute_script("getDynamicSection('preview-tab','')")
+
+    def assert_preview_page(self):
+        alert=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.alert_msg))
+        assert alert.is_displayed
+        print(alert.text)
