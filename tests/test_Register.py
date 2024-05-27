@@ -8,6 +8,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from pages.login_page import LoginPage
+from pages.register_page import RegisterPage
 from utilities.util import generate_email_with_time_stamp
 
 
@@ -19,47 +20,13 @@ def browser():
     browser.quit()
 
 
-def test_register_with_all_fields(browser:webdriver):
-  
-   #browser.get("https://test.estateagentpower.com/")
-   browser.get("http://local.estateagentpower.com/")
-   time.sleep(5)
-   browser.execute_script('$("#myModal3").modal("show")')
-   
-    
-    # fill the signup form
-   first_name = browser.find_element(By.ID, "fname")
-   first_name.send_keys("FirstName")
- 
-   last_name = browser.find_element(By.ID, "lname")
-   last_name.send_keys("LastName")
- 
-    
-   email = browser.find_element(By.ID, "email2")   
-   new_email=generate_email_with_time_stamp()
-   email.send_keys(new_email)
+def test_register_with_all_fields(browser:webdriver):  
+   signup=RegisterPage(browser)
+   signup.open()
+   signup.signup_form()
 
  
-   password = browser.find_element(By.ID, "new_password")
-   password.send_keys("Auto123@")
- 
-   password_confirm = browser.find_element(By.ID, "password_confirmation")
-   password_confirm.send_keys("Auto123@")
- 
- 
-   terms = browser.find_element(By.XPATH, "//input[@id='check' and  @class='form-check-input']")
-   terms.click()
-    
-   auto=browser.find_element(By.XPATH,"//input[@id='auto']")
-   browser.execute_script("arguments[0].setAttribute('value', 'YES')", auto)
-    
-    
-   browser.execute_script('$("#sign-up-btn").trigger("click")')
-   time.sleep(3)
-    
-    
- 
-    #asserting that the browser title is correct
+   #asserting that the browser title is correct
    title= browser.title
    print(title)
    time.sleep(5)
@@ -71,13 +38,14 @@ def test_register_with_all_fields(browser:webdriver):
     
     # Assert that the total homes element is displayed
    assert sucsmsg.is_displayed()
-   return new_email
+   
 
-def test_register_with_empty_fields(browser:webdriver):
-   browser.get("https://test.estateagentpower.com/")
-   time.sleep(5)
-   browser.execute_script('$("#myModal3").modal("show")')
+def test_register_with_empty_fields(browser:webdriver):  
+   signup=RegisterPage(browser)
+   signup.open()  
+   
    time.sleep(3)
+   browser.execute_script('$("#myModal3").modal("show")')       
    browser.execute_script('$("#sign-up-btn").trigger("click")')
    assert browser.find_element(By.ID, "fname-error").is_displayed
    assert browser.find_element(By.ID, "lname-error").is_displayed

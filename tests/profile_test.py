@@ -9,6 +9,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from pages.login_page import LoginPage
 from pages.profile_page import ProfilePage
+from pages.register_page import RegisterPage
 import tests
 import tests.test_Register
 
@@ -22,7 +23,7 @@ def browser():
     browser.quit()
 
 def test_my_profile_page_for_normal_user(browser:webdriver):
-    new_account_email=tests.test_Register.test_register_with_all_fields(browser)
+    new_account_email=RegisterPage(browser)
     print(new_account_email)
     login_page = LoginPage(browser)
     login_page.open()
