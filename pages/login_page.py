@@ -7,7 +7,7 @@ class LoginPage:
     def __init__(self, driver):
         self.browser = driver
         #self.url = "https://test.estateagentpower.com/"
-        self.url="http://local.estateagentpower.com/"
+        self.url="http://estateagentpower.test/"
     
     
 
@@ -25,11 +25,6 @@ class LoginPage:
         enter_email.send_keys(Keys.CONTROL + 'a')
         enter_email.send_keys(email)
         self.browser.find_element(*self.password_input).send_keys(password)
-        self.browser.find_element(*self.login_button).click()
-              
-        time.sleep(3)
-        enter_pass=self.browser.find_element(*self.password_input)
-        enter_pass.send_keys(Keys.CONTROL + 'a')
-        time.sleep(3)
-        enter_pass.send_keys(password)        
+        self.browser.find_element(*self.login_button).click()             
+        time.sleep(3)            
         self.browser.execute_script('$("#btnFetch").trigger("click")')  

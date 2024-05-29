@@ -7,7 +7,7 @@ class RegisterPage:
     def __init__(self, driver):
         self.browser = driver
         #self.url = "https://test.estateagentpower.com/"
-        self.url="http://local.estateagentpower.com/"
+        self.url="http://estateagentpower.test/"
         
     
     

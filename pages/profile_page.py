@@ -14,7 +14,7 @@ class ProfilePage:
     def __init__(self, driver):
         self.browser = driver
         #self.url = "https://test.estateagentpower.com/profile"
-        self.url = "http://local.estateagentpower.com/profile"
+        self.url = "http://estateagentpower.test/profile"
     
     
 

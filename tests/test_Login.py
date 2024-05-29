@@ -29,7 +29,7 @@ def test_login_with_valid_credentials(browser: webdriver):
   
    # Wait for the next page to load (adjust the timeout as needed)
    time.sleep(5)   
-   #assert browser.find_element(By.LINK_TEXT, "My Account").is_displayed()
+   assert browser.find_element(By.LINK_TEXT, "My Account").is_displayed()
 
 
 
