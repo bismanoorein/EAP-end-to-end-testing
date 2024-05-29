@@ -1,0 +1,19 @@
+{
+    "loginDetails": {
+      "url": "http://estateagentpower.test/",
+      "useremailField": "bisma.test@gmail.com",
+      "defaultemail": "bisma.test@gmail.com",
+      "defaultPassword": "Test123@"
+      
+    },
+    "accountCreationDetails": {
+      "url": "http://estateagentpower.test/",
+      "usernameField": "newUsername",
+      "passwordField": "newPassword",
+      "emailField": "email",
+      "submitButton": "registerButton",
+      "defaultemail": "bisma.test@gmail.com",
+      "defaultPassword": "Test123@"
+      
+    }
+  }
