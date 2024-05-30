@@ -1,4 +1,5 @@
 #from selenium.webdriver.chrome.webdriver import WebDriver
+import os
 import pytest
 import allure
 import pytest
@@ -25,11 +26,13 @@ def log_on_failure(request):
                       attachment_type=AttachmentType.PNG)
 
 
-@pytest.fixture(scope='session')
-def config():
-    with open('Configurations/config.json', 'r') as file:
-        config = json.load(file)
-    return config
+
+@pytest.fixture(scope="class")
+def test_data():
+    config_dir = os.path.join(os.path.dirname(__file__), '..', 'Configurations')
+    file_path = os.path.join(config_dir, 'test.json')
+    with open(file_path, 'r') as file:
+        return json.load(file)
 
 @pytest.hookimpl(hookwrapper=True, tryfirst=True)
 def pytest_runtest_makereport(item, call):
@@ -39,7 +42,7 @@ def pytest_runtest_makereport(item, call):
     return rep
 
 
-@pytest.fixture()
+@pytest.fixture(scope="class")
 def setup_and_teardown(request):
     driver = ReadConfigurations.read_configuration("basic info","browser")
     global browser

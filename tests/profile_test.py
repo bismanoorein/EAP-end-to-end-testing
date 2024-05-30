@@ -9,19 +9,24 @@ from tests.BaseTest import BaseTest
 
 class TestProfile(BaseTest):
     
-    def test_my_profile_page_for_normal_user(self):
+    def test_my_profile_page_for_normal_user(self,test_data):
         new_account_email=RegisterPage(self.browser)
-        print(new_account_email)
+        
         login_page = LoginPage(self.browser)
-        login_page.open()
-        time.sleep(5)
-        self.browser.execute_script('$("#myModal2").modal("show")')
-        
-        # Enter email and password   
-        
-        #email="bisma.test@gmail.com"
-        #password = "Test123@"
-        auto_password="Auto123@"
+
+        # Login with new account email and auto-generated password
+        login_page.login(test_data['loginDetails'][0]['email_address'], test_data['loginDetails'][0]['password'])
+        time.sleep(3)
+
+        # Initialize ProfilePage with test data
+        profile_page = ProfilePage(self.browser, test_data)
+        time.sleep(2)
+            
+                
+        # Enter profile details using data loaded from JSON
+        profile_page.input_details()      
+        profile_page.select_place_of_birth(profile_page.profile_details.get("nationality", ""))
+        profile_page.upload_files(profile_page.profile_details.get("id_proof", ""), profile_page.profile_details.get("address_proof", ""))
         login_page.login(new_account_email,auto_password)
         time.sleep(3)
 
@@ -30,18 +35,14 @@ class TestProfile(BaseTest):
         profile_page.open()
         
         time.sleep(3)
-        # Enter profile details
-        id_proof="D:\Digitsc\download.jpg"
-        address_proof="D:\Digitsc\download.jpg"
-        country_name="India"
-        state_name="Haryana"
-        city_name="Panipat"
-        flat_num="56"
-        street="ModelTown"
-        zipcode="132103"
+        
         nationality="India"
         profile_page.input_details()      
         profile_page.select_place_of_birth(nationality)
+
+         # Upload ID proof and address proof
+        profile_page.upload_files(test_data['id_proof'], test_data['address_proof'])
+
         profile_page.upload_files(id_proof,address_proof)
         profile_page.verify_phone_number()
         profile_page.accept_cookies()

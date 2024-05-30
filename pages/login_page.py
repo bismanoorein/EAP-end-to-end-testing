@@ -2,13 +2,14 @@ import datetime
 import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
 
 class LoginPage:
     def __init__(self, driver):
         self.browser = driver
-        #self.url = "https://test.estateagentpower.com/"
-        #self.url="http://estateagentpower.test/"
-    
+        
     
 
         # Locators
@@ -16,9 +17,9 @@ class LoginPage:
         self.password_input = (By.ID, "password")
         self.login_button = (By.ID, "btnFetch")
         self.my_acc=(By.LINK_TEXT,"My Account")
+        self.invalid_message=(By.XPATH,"//p[@class='signin-form-errors']")
 
-    def open(self):
-        self.browser.get(self.url)
+     
     
     def login(self, email_address, password):
         self.browser.execute_script('$("#myModal2").modal("show")')
@@ -34,4 +35,5 @@ class LoginPage:
         return self.browser.find_element(*self.my_acc).is_displayed()
 
     def retrieve_validation_error_message(self):
-        return self.retrieve_element_text("Invalid Credentials",self.no_product_message_xpath)
+        return WebDriverWait(self.browser, 10).until(EC.presence_of_element_located((self.invalid_message))).is_displayed()
+        

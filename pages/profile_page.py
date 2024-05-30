@@ -1,7 +1,6 @@
 
 import time
 from selenium.webdriver.support.ui import Select
-from typing import Self
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.action_chains import ActionChains 
 from selenium.common.exceptions import NoSuchElementException
@@ -13,9 +12,8 @@ from selenium.webdriver.support import expected_conditions as EC
 class ProfilePage:
     def __init__(self, driver):
         self.browser = driver
-        #self.url = "https://test.estateagentpower.com/profile"
-        self.url = "http://estateagentpower.test/profile"
-    
+       
+        
     
 
         # Locators
@@ -41,11 +39,8 @@ class ProfilePage:
         self.next_button=(By.ID,"btn-save-next-profile")
         self.cookies=(By.XPATH,"//div[@id='cookie-consent-popup']//div/button[@id='cookie-consent-accept']")
         
-        
-
-    def open(self):
-        self.browser.get(self.url)
-
+    
+  
     def input_details(self):
         #self.browser.find_element(*self.fname).send_keys(fname)
         #self.browser.find_element(*self.lname).send_keys(lname)      
