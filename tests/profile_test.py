@@ -27,7 +27,7 @@ class TestProfile(BaseTest):
         profile_page.input_details()      
         profile_page.select_place_of_birth(profile_page.profile_details.get("nationality", ""))
         profile_page.upload_files(profile_page.profile_details.get("id_proof", ""), profile_page.profile_details.get("address_proof", ""))
-        login_page.login(new_account_email,auto_password)
+        
         time.sleep(3)
 
         profile_page=ProfilePage(self.browser)
