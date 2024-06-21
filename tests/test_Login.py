@@ -6,11 +6,10 @@ from pages.login_page import LoginPage
 from tests.conftest import test_data
 
 
-@pytest.mark.usefixtures("setup_and_teardown", "test_data")      
+#@pytest.mark.usefixtures("setup_and_teardown", "test_data")      
 class TestLogin(BaseTest):
 
-    
-    #@pytest.mark.usefixtures("setup_and_teardown", "test_data")  
+    @pytest.mark.usefixtures("setup_and_teardown", "test_data")  
     def test_successful_login(self, test_data):       
         for test_case in test_data['valid_logindetails']:
             email_address = test_case['email_address']
@@ -21,7 +20,7 @@ class TestLogin(BaseTest):
         login_page.retrieve_success_message
     
     def test_unsuccessful_login(self,test_data):  
-        login_page = LoginPage(self.browser)
+       # login_page = LoginPage(self.browser)
         for test_case in test_data['invalid_logindetails']:
             email_address = test_case['email_address']
             password = test_case['password']

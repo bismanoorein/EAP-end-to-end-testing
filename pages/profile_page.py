@@ -32,15 +32,14 @@ class ProfilePage:
         self.state=(By.ID,"state")
         self.city=(By.ID,"city")
         #self.flat_number=(By.NAME,"flat_no")
-        self.flat_number=(By.ID,"formatted_address_1")
+        self.flat_number=(By.ID,"plotNo")
         self.street=(By.ID,"street")
-        self.pincode=(By.ID,"postcode")
+        self.pincode=(By.ID,"zipcode")
         self.save_button=(By.ID,"btn-save-profile")
         self.next_button=(By.ID,"btn-save-next-profile")
         self.cookies=(By.XPATH,"//div[@id='cookie-consent-popup']//div/button[@id='cookie-consent-accept']")
         
     
-  
     def input_details(self):
         #self.browser.find_element(*self.fname).send_keys(fname)
         #self.browser.find_element(*self.lname).send_keys(lname)      
@@ -89,7 +88,7 @@ class ProfilePage:
          self.browser.find_element(*self.id_proof).send_keys(idproof)
          self.browser.find_element(*self.address_proof).send_keys(addressproof)
 
-    def location_details(self,country_name,state_name,city_name,flat_number,street,pincode):
+    def location_details(self,country_name,state_name,city_name,flat_number,street,zip):
          # Wait for country dropdown to be present and select country by visible text
             select_country = WebDriverWait(self.browser, 10).until(
                 EC.visibility_of_element_located(self.country)
@@ -139,7 +138,7 @@ class ProfilePage:
             pincode_input = WebDriverWait(self.browser, 10).until(
                 EC.presence_of_element_located(self.pincode)
             )
-            pincode_input.send_keys(pincode)
+            pincode_input.send_keys(zip)
 
     '''select_country=self.browser.find_element(*self.country)
              country_dropdown=Select(select_country)
@@ -167,3 +166,10 @@ class ProfilePage:
 
     def go_to_next_page(self):
         self.browser.find_element(*self.next_button).click()     
+
+    def navigates_to_profile(self,url):
+        self.browser.get(url)
+
+    def pop_up_ok(self):
+         self.browser.execute_script('$(".swal-button--confirm").trigger("click")') # Click ok on popup
+         time.sleep(2)     

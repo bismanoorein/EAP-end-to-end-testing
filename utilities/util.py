@@ -44,4 +44,5 @@ def upload_files(path):
     time.sleep(5)
     autoit.control_click(handle, "Button1")
     time.sleep(10)
-    
+
+  

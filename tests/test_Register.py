@@ -19,7 +19,7 @@ class TestRegister(BaseTest):
       signup=RegisterPage(self.browser)
       signup.open()
       signup.signup_form()
-
+      
    
       #asserting that the browser title is correct
       title= self.browser.title
@@ -28,12 +28,13 @@ class TestRegister(BaseTest):
       sucsmsg= self.browser.find_element(By.XPATH,"//p[@class='form-success signUp-success' and @id='signUp-success']")
       textmsg=sucsmsg.text
       
-      # Print the total number of homes displayed
+      
       print("You have registered with EAP succefully:",textmsg)
       
-      # Assert that the total homes element is displayed
+      # Assert
       assert sucsmsg.is_displayed()
-      
+      time.sleep(3)
+       
 
    def test_register_with_empty_fields(self):  
       signup=RegisterPage(self.browser)

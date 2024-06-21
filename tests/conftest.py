@@ -9,13 +9,6 @@ from utilities import ReadConfigurations
 import json
 
 
-'''@pytest.fixture
-def browser():
-    browser = webdriver.Chrome()
-    browser.maximize_window()
-    yield browser
-    browser.quit()'''
-
 
 @pytest.fixture()
 def log_on_failure(request):

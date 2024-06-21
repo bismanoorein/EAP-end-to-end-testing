@@ -1,51 +1,64 @@
 import time
+import pytest
 from selenium.webdriver.common.keys import Keys
 from selenium import webdriver
 from pages.login_page import LoginPage
 from pages.profile_page import ProfilePage
 from pages.register_page import RegisterPage
 from tests.BaseTest import BaseTest
+from tests.conftest import setup_and_teardown
+from tests.test_Login import TestLogin
+from pages.login_page import LoginPage
 
-
-class TestProfile(BaseTest):
+@pytest.mark.usefixtures("setup_and_teardown", "test_data")  
+class TestProfile(BaseTest):    
     
-    def test_my_profile_page_for_normal_user(self,test_data):
-        new_account_email=RegisterPage(self.browser)
-        
+    #pytest.mark.usefixtures("setup_and_teardown", "test_data")  
+    def test_my_profile_page_for_normal_user(self,test_data):   
+        latest_valid_login = test_data['valid_logindetails'][-1]
+        email_address = latest_valid_login['email_address']
+        password = latest_valid_login['password']
+
+        # Perform login
         login_page = LoginPage(self.browser)
+        login_page.login(email_address, password)
+        time.sleep(5)  # Assuming you need a delay for the login process to complete   
+        
+           
+        for test_profile in test_data['profile_details']:
+             url=test_profile['profile_url']
+             profile_page = ProfilePage(self.browser)
+             profile_page.navigates_to_profile(url)
+             id_file=test_profile['id_proof']
+             address_proof_file=test_profile['address_proof']
+             country=test_profile['country_name']
+             state=test_profile['state_name']
+             city=test_profile['city_name']
+             flat=test_profile['flat_num']
+             street=test_profile['street']
+             zip=test_profile['zipcode']
+             nationality=test_profile['nationality']
 
-        # Login with new account email and auto-generated password
-        login_page.login(test_data['loginDetails'][0]['email_address'], test_data['loginDetails'][0]['password'])
-        time.sleep(3)
 
-        # Initialize ProfilePage with test data
-        profile_page = ProfilePage(self.browser, test_data)
-        time.sleep(2)
-            
-                
+                     
         # Enter profile details using data loaded from JSON
-        profile_page.input_details()      
-        profile_page.select_place_of_birth(profile_page.profile_details.get("nationality", ""))
-        profile_page.upload_files(profile_page.profile_details.get("id_proof", ""), profile_page.profile_details.get("address_proof", ""))
-        
-        time.sleep(3)
-
-        profile_page=ProfilePage(self.browser)
-        time.sleep(2)
-        profile_page.open()
-        
         time.sleep(3)
         
-        nationality="India"
-        profile_page.input_details()      
-        profile_page.select_place_of_birth(nationality)
-
-         # Upload ID proof and address proof
-        profile_page.upload_files(test_data['id_proof'], test_data['address_proof'])
-
-        profile_page.upload_files(id_proof,address_proof)
-        profile_page.verify_phone_number()
-        profile_page.accept_cookies()
-        profile_page.location_details(country_name,state_name,city_name,flat_num,street,zipcode)
+        profile_page.input_details()  
+        profile_page.verify_phone_number()    # Enter phone number and verify
+        profile_page.select_place_of_birth(nationality) #Add nationality
+        profile_page.accept_cookies() 
+        profile_page.upload_files(id_file,address_proof_file)  #upload address and Id proof       
+        profile_page.location_details(country,state,city,flat,street,zip)
+        time.sleep(3)  # wait to enter address
         profile_page.save_details()
-        profile_page.go_to_next_page()
+        time.sleep(3)
+        profile_page.pop_up_ok()       
+        profile_page.go_to_next_page()        
+        
+
+
+        
+             
+    
+       

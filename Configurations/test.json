@@ -1,35 +1,40 @@
 {
-  "valid_logindetails": [
-      {
-          "email_address": "bisma.test@gmail.com",
-          "password": "Test123@"
-      },
-      {
-          "email_address": "bisma.test@gmail.com",
-          "password": "Test123@"
-      }
-  ],
-
-  "invalid_logindetails": [
-      {
-          "email_address": "bisma.test@gmail.com",
-          "password": "Tes123@"
-      },
-      {
-          "email_address": "bisma.test+may22@gmail.com",
-          "password": "password456"
-      }
-  ],
-  
-    "profile_details": {
-        "id_proof": "path_to_id_proof_image.jpg",
-        "address_proof": "path_to_address_proof_image.jpg",
-        "country_name": "India",
-        "state_name": "Haryana",
-        "city_name": "Panipat",
-        "flat_num": "56",
-        "street": "ModelTown",
-        "zipcode": "132103",
-        "nationality": "India"
-    }
+    "valid_logindetails": [
+        {
+            "email_address": "bisma.test@gmail.com",
+            "password": "Test123@"
+        },
+        {
+            "email_address": "bisma.test+2024_06_20_19_23_50@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2024_06_21_10_01_43@gmail.com",
+            "password": "Auto123@"
+        }
+    ],
+    "invalid_logindetails": [
+        {
+            "email_address": "bisma.test@gmail.com",
+            "password": "Tes123("
+        },
+        {
+            "email_address": "bisma.test+may22@gmail.com",
+            "password": "password456"
+        }
+    ],
+    "profile_details": [
+        {
+            "profile_url": "https://estateagentpower.test/profile",
+            "id_proof": "C:\\Users\\dell\\VSCode\\idproof.pdf",
+            "address_proof": "C:\\Users\\dell\\VSCode\\addressproof.pdf",
+            "country_name": "India",
+            "state_name": "Haryana",
+            "city_name": "Panipat",
+            "flat_num": "56",
+            "street": "ModelTown",
+            "zipcode": "132103",
+            "nationality": "India"
+        }
+    ]
 }

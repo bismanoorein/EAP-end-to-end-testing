@@ -1,3 +1,4 @@
+import json
 import time
 from selenium.webdriver.common.by import By
 
@@ -39,12 +40,33 @@ class RegisterPage:
         self.browser.find_element(*self.password).send_keys("Auto123@")       
         self.browser.find_element(*self.password_confirm).send_keys("Auto123@")
         self.browser.find_element(*self.terms).click()
-        
-                   
-        #auto_flag= self.browser.get(self.auto)
-        #self.browser.execute_script("arguments[0].setAttribute('value', 'YES')", auto_flag)
-           
+        auto=self.browser.find_element(By.XPATH,"//input[@id='auto']")
+        self.browser.execute_script("arguments[0].setAttribute('value', 'YES')", auto)
+                  
         self.browser.execute_script('$("#sign-up-btn").trigger("click")')
         time.sleep(3)
+         
+
+        new_valid_login =  {
+              'email_address': new_email,
+              'password': 'Auto123@'
+                           }
+         # Load existing data from JSON
+        try:
+            with open('configurations/test.json', 'r') as file:
+                data = json.load(file)
+        except FileNotFoundError:            
+               data = {
+              "valid_logindetails": []
     
+             }
+
+     # Append new login details to respective lists
+        data['valid_logindetails'].append(new_valid_login)
+
+
+        # Write updated data back to JSON
+        with open('configurations/test.json', 'w') as file:
+            json.dump(data, file, indent=4)
+       
     
