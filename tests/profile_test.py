@@ -47,6 +47,7 @@ class TestProfile(BaseTest):
         profile_page.input_details()  
         profile_page.verify_phone_number()    # Enter phone number and verify
         profile_page.select_place_of_birth(nationality) #Add nationality
+        time.sleep(3)
         profile_page.accept_cookies() 
         profile_page.upload_files(id_file,address_proof_file)  #upload address and Id proof       
         profile_page.location_details(country,state,city,flat,street,zip)

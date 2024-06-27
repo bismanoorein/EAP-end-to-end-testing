@@ -159,14 +159,15 @@ class ProfilePage:
          self.browser.find_element(*self.cookies).click()
 
     def save_details(self):
-        self.browser.find_element(*self.save_button).click()
+        #self.browser.find_element(*self.save_button).click() 
+        self.browser.execute_script('$(".btn btn-rounded btn-success mx-1").trigger("click")')
 
     def go_to_next_page(self):
         self.browser.find_element(*self.next_button).click()   
 
     def go_to_next_page(self):
-        self.browser.find_element(*self.next_button).click()     
-
+       # self.browser.find_element(*self.next_button).click()    btn btn-rounded btn-warning float-end mx-1 btn-next 
+        self.browser.execute_script('$(".btn btn-rounded btn-warning float-end mx-1 btn-next").trigger("click")')
     def navigates_to_profile(self,url):
         self.browser.get(url)
 
