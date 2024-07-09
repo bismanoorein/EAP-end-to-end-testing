@@ -7,9 +7,8 @@ from tests.conftest import setup_and_teardown
 
 
 class TEST_FORMS(BaseTest): 
-
-    @pytest.mark.usefixtures("setup_and_teardown")  
-    def test_check_forms(self):
+ @pytest.mark.usefixtures("setup_and_teardown") 
+ def test_check_forms(self):
         browser = self.browser
         try:
             forms = browser.find_elements(By.ID,"resendFform")
@@ -22,7 +21,8 @@ class TEST_FORMS(BaseTest):
         except NoSuchElementException:
             print("No forms found on the page.")
             return False
-
+ 
+    
 
 
    
