@@ -7,21 +7,19 @@ from pages.profile_page import ProfilePage
 from pages.register_page import RegisterPage
 from tests.BaseTest import BaseTest
 from tests.conftest import setup_and_teardown
-from tests.test_Login import TestLogin
 from pages.login_page import LoginPage
 
 @pytest.mark.usefixtures("setup_and_teardown", "test_data")  
 class TestProfile(BaseTest):    
     
-    #pytest.mark.usefixtures("setup_and_teardown", "test_data")  
-    def test_my_profile_page_for_normal_user(self,test_data):   
+     def test_profile_page_for_normal_user(self,test_data):   
         latest_valid_login = test_data['valid_logindetails'][-1]
         email_address = latest_valid_login['email_address']
-        password = latest_valid_login['password']
-
+        password = latest_valid_login['password']      
+       
         # Perform login
-        login_page = LoginPage(self.browser)
-        login_page.login(email_address, password)
+        login = LoginPage(self.browser)
+        login.login(email_address, password)
         time.sleep(5)  # Assuming you need a delay for the login process to complete   
         
            
@@ -38,8 +36,6 @@ class TestProfile(BaseTest):
              street=test_profile['street']
              zip=test_profile['zipcode']
              nationality=test_profile['nationality']
-
-
                      
         # Enter profile details using data loaded from JSON
         time.sleep(3)
