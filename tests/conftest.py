@@ -1,4 +1,3 @@
-#from selenium.webdriver.chrome.webdriver import WebDriver
 import os
 import pytest
 import allure
@@ -26,6 +25,15 @@ def test_data():
     file_path = os.path.join(config_dir, 'test.json')
     with open(file_path, 'r') as file:
         return json.load(file)
+    
+@pytest.fixture(scope="class")
+def prelogin_urls():
+    config_dir = os.path.join(os.path.dirname(__file__), '..', 'Configurations')
+    file_path = os.path.join(config_dir, 'test.json')
+    with open(file_path, 'r') as file:
+        return json.load(file)
+    #json_data = ReadConfigurations.read_json('test.json')
+    #return json_data["prelogin_pages"]  
 
 @pytest.hookimpl(hookwrapper=True, tryfirst=True)
 def pytest_runtest_makereport(item, call):
