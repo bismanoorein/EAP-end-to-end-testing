@@ -1,6 +1,6 @@
 import time
 import pytest
-from tests.BaseTest import BaseTest
+from tests.driverbasetest import BaseTest
 from selenium.webdriver.common.by import By
 from pages.login_page import LoginPage
 from tests.conftest import test_data

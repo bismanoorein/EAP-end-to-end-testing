@@ -4,7 +4,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from pages.add_property import AddPropertyPage
 from pages.login_page import LoginPage
 from pages.profile_page import ProfilePage
-from tests.BaseTest import BaseTest
+from tests.driverbasetest import BaseTest
 
 class TestPostFreeAd(BaseTest):
     def test_add_property_residential(self):

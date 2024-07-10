@@ -9,7 +9,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from pages.login_page import LoginPage
 from pages.register_page import RegisterPage
-from tests.BaseTest import BaseTest
+from tests.driverbasetest import BaseTest
 from utilities.util import generate_email_with_time_stamp
 
 

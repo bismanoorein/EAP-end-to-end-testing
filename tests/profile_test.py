@@ -5,7 +5,7 @@ from selenium import webdriver
 from pages.login_page import LoginPage
 from pages.profile_page import ProfilePage
 from pages.register_page import RegisterPage
-from tests.BaseTest import BaseTest
+from tests.driverbasetest import BaseTest
 from tests.conftest import setup_and_teardown
 from pages.login_page import LoginPage
 

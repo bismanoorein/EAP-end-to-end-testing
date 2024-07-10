@@ -1,20 +1,19 @@
 import pytest
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.common.by import By
-from pages.seopage import  SEO
-from tests import BaseTest
-from tests.BaseTest import BaseTest
+from pages.seopage import  SEOClass
+from tests.driverbasetest import BaseTest
 from tests.conftest import prelogin_urls
 
 
 @pytest.mark.usefixtures("setup_and_teardown","prelogin_urls")
 class TestSEOTask(BaseTest): 
 
-    @pytest.mark.usefixtures("setup_and_teardown","prelogin_urls")
+    #@pytest.mark.usefixtures("setup_and_teardown","prelogin_urls")
     def test_check_titles(self,prelogin_urls):
          filename = 'page_titles.csv'
          for url in prelogin_urls['prelogin_pages']:
-             seo_page = SEO(self.browser)
+             seo_page = SEOClass(self.browser)
              title = seo_page.get_page_title(url)
              print(f"Title: {title}")
              seo_page.save_to_csv('page_titles.csv')
@@ -51,8 +50,7 @@ class TestSEOTask(BaseTest):
             browser = self.browser
             # List to hold report data
             
-            for url in prelogin_urls['prelogin_pages']:
-               get_title = browser.title 
+            for url in prelogin_urls['prelogin_pages']:              
                browser.get(url) 
                # Finding the canonical link element
                try:                

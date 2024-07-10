@@ -9,7 +9,7 @@ from selenium.webdriver.common.keys import Keys
 from pages.search_property_page import Search
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from tests.BaseTest import BaseTest
+from tests.driverbasetest import BaseTest
   
   
 class TestSearch(BaseTest):

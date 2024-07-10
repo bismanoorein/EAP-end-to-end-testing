@@ -6,7 +6,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 import pandas as pd
 
-class SEO:
+class SEOClass:
     def __init__(self, driver):
         self.browser = driver
         self.data = []
