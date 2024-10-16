@@ -44,7 +44,7 @@ class SEOClass:
             for data in self.data:
                 if data['URL'] == url:
                     data['Canonical'] = canonical_url
-                    break
+                    
             return canonical_url
         except NoSuchElementException:
             return "No canonical link found"
