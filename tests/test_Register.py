@@ -17,7 +17,7 @@ from utilities.util import generate_email_with_time_stamp
 class TestRegister(BaseTest):
    def test_register_with_all_fields(self):  
       signup=RegisterPage(self.browser)
-      signup.open()
+      #signup.open()
       signup.signup_form()
       
    
@@ -38,7 +38,7 @@ class TestRegister(BaseTest):
 
    def test_register_with_empty_fields(self):  
       signup=RegisterPage(self.browser)
-      signup.open()        
+      #signup.open()        
       time.sleep(3)
       self.browser.execute_script('$("#myModal3").modal("show")')       
       self.browser.execute_script('$("#sign-up-btn").trigger("click")')

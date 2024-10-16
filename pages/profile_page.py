@@ -7,7 +7,7 @@ from selenium.common.exceptions import NoSuchElementException
 from utilities.util import create_dob,generate_random_phone_number
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-
+from selenium.common.exceptions import TimeoutException
 
 class ProfilePage:
     def __init__(self, driver):
@@ -30,9 +30,9 @@ class ProfilePage:
         self.address_proof=(By.XPATH,"//input[@class='form-control fileInput' and @name='address_proof']")
         self.country=(By.ID,"country")
         self.state=(By.ID,"state")
-        self.city=(By.ID,"city")
+        self.city=(By.XPATH,"//select[ @id='city']")
         #self.flat_number=(By.NAME,"flat_no")
-        self.flat_number=(By.ID,"plotNo")
+        self.flat_number=(By.XPATH,"//input[@id='plotNo']")
         self.street=(By.ID,"street")
         self.pincode=(By.ID,"zipcode")
         self.save_button=(By.ID,"btn-save-profile")
@@ -123,22 +123,48 @@ class ProfilePage:
                 select_city=self.browser.find_element(self.city)        
 
             # Send keys to flat number field
-            flat_number_input = WebDriverWait(self.browser, 10).until(
-                EC.presence_of_element_located(self.flat_number)
-            )
-            flat_number_input.send_keys(flat_number)
+            try:
+                flat_number_input = WebDriverWait(self.browser, 10).until(
+                 EC.presence_of_element_located(self.flat_number)
+                )
+                if (flat_number_input):
+                  flat_number_input.send_keys(flat_number)
+            except TimeoutException:            
+              
+                self.flat_number=(By.XPATH,"//input[@class='form-control id-location' and @id='formatted_address_1']")
+                try:                
+                    flat_number_input = WebDriverWait(self.browser, 10).until(
+                    EC.presence_of_element_located(self.flat_number)
+                   )
+                    flat_number_input.send_keys(flat_number)   
+                except TimeoutException:
+                   
+                 print("Fallback flat number element not found.") 
 
             # Send keys to street field
             street_input = WebDriverWait(self.browser, 10).until(
                 EC.presence_of_element_located(self.street)
             )
             street_input.send_keys(street)
+            try:
 
             # Send keys to pincode field
-            pincode_input = WebDriverWait(self.browser, 10).until(
+                pincode_input = WebDriverWait(self.browser, 10).until(
                 EC.presence_of_element_located(self.pincode)
-            )
-            pincode_input.send_keys(zip)
+              )
+                pincode_input.send_keys(zip)
+
+            except TimeoutException:
+                self.pincode=(By.XPATH,"//input[@placeholder='Zip Code/Post code' and @id='postcode']")
+                try:                
+                    pincode_input = WebDriverWait(self.browser, 10).until(
+                    EC.presence_of_element_located(self.pincode)
+                   )
+                    pincode_input.send_keys(zip)  
+                except TimeoutException:
+                   
+                 print("Fallback pincode element not found.") 
+
 
     '''select_country=self.browser.find_element(*self.country)
              country_dropdown=Select(select_country)

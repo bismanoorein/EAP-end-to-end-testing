@@ -16,7 +16,7 @@ class TestSEOTask(BaseTest):
              seo_page = SEOClass(self.browser)
              title = seo_page.get_page_title(url)
              print(f"Title: {title}")
-             #seo_page.save_to_csv('page_titles.csv')
+             
             
              canonical_link = seo_page.get_canonical_link(url)
              if canonical_link!=url:

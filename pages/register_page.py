@@ -8,7 +8,7 @@ class RegisterPage:
     def __init__(self, driver):
         self.browser = driver
         #self.url = "https://test.estateagentpower.com/"
-        self.url="http://estateagentpower.test/"
+        #self.url="http://estateagentpower.test/"
         
     
     
@@ -30,6 +30,7 @@ class RegisterPage:
     
     # fill the signup form
     def signup_form(self):  
+        time.sleep(3)
         self.browser.execute_script('$("#myModal3").modal("show")')       
         self.browser.find_element(*self.first_name).send_keys("FirstName")      
         self.browser.find_element(*self.last_name).send_keys("LastName")    

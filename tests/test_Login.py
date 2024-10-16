@@ -29,6 +29,16 @@ class TestLogin(BaseTest):
         login_page.login(email_address, password)
         time.sleep(2)
         login_page.retrieve_validation_error_message()
+    
+    def test_login_with_gmail(self):
+        login_page = LoginPage(self.browser)
+        time.sleep(5)       
+        email_address= "sellertest29@gmail.com"    
+            
+        login_page.login_with_gmail(email_address)
+        time.sleep(2)
+        login_page.retrieve_success_message
+        
 
     
 

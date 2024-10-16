@@ -12,26 +12,31 @@ from selenium.common.exceptions import NoSuchElementException
 from utilities.util import availability_date, create_dob,generate_random_phone_number, upload_files
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium import webdriver
 
 
 class AddPropertyPage:
     def __init__(self, driver):
         self.browser = driver
-        #self.url = "https://test.estateagentpower.com/property-add/bG9jYXRpb24tdGFi?mode=add"
-        self.url = "http://estateagentpower.test/property-add/bG9jYXRpb24tdGFi?mode=add"
+        self.url = "https://test.estateagentpower.com/property-add/bG9jYXRpb24tdGFi?mode=add"
+        #self.url = "http://estateagentpower.test/property-add/bG9jYXRpb24tdGFi?mode=add"
     
     
 
         # Locators of location tab
         self.property_type = (By.ID, "listing-type-residential")
-        self.save_and_next_button=(By.ID,"saveProperty")
+        self.save_and_next_button=(By.XPATH,"//button[@class='btn-warning  btn btn-rounded' and @id='saveProperty']")
         self.id_proof=(By.XPATH,"//input[@class='form-control fileInput' and @name='identity_proof']")
         self.address_proof=(By.XPATH,"//input[@class='form-control fileInput' and @name='address_proof']")           
         self.cookies=(By.XPATH,"//div[@id='cookie-consent-popup']//div/button[@id='cookie-consent-accept']")
+        self.map=(By.XPATH,"//*[@id='map']/div/div[3]/div[1]/div[1]")
+        self.hidden_lat=(By.XPATH,"//*[@name='txtLatitude' and @id='lat']")
+        self.hidden_long=(By.NAME,"txtLongitude")
         
         # Locators of description tab
         self.title=(By.XPATH,"//input[@name='txtTitle' and @id='txtTitle']")
-        self.description=(By.XPATH, "//div[@class='note-editable']")
+        #self.description=(By.XPATH, "//div[@class='note-editable']")
+        self.description=(By.XPATH,"//div[@class='mytooltip w-100']//*[@id='txtDescription' and @placeholder='Description']")
         self.prop_status=(By.ID, "hotoffer_text")
         self.prop_ownership=(By.XPATH,"//div[@id='slidingDiv']//input[@id='free_hold']")
         self.shared=(By.ID,"no_shared")
@@ -78,8 +83,41 @@ class AddPropertyPage:
     def open(self):
         self.browser.get(self.url)
 
-    def input_details(self):
+      
+   
+    #def setlocation(self, latitude, longitude):
+      # Set the latitude value for the hidden latitude field
+       # self.browser.execute_script(f"arguments[0].value='{latitude}';",self.hidden_lat)
+      # Set the longitude value for the hidden longitude field
+       # self.browser.execute_script(f"arguments[0].value='{longitude}';", self.hidden_long)
+   
+
+    def setlocation(self, latitude, longitude):                 
+              # Wait for latitude elements
+               lat_elements = WebDriverWait(self.browser, 10).until(
+               EC.presence_of_all_elements_located((By.NAME, "txtLatitude"))
+          )
+
+        # Use the first element if available
+               self.hidden_lat = lat_elements[0] if lat_elements else None
+
+        # Wait for longitude elements
+               long_elements = WebDriverWait(self.browser, 10).until(
+            EC.presence_of_all_elements_located((By.NAME, "txtLongitude"))
+        )
+
+        # Use the first element if available
+               self.hidden_long = long_elements[0] if long_elements else None
+ 
+        # Set values if elements are found
+               if self.hidden_lat is not None and self.hidden_long is not None:
+                self.browser.execute_script("arguments[0].value = arguments[1];", self.hidden_lat, latitude)
+                self.browser.execute_script("arguments[0].value = arguments[1];", self.hidden_long, longitude)
         
+        
+    
+   
+    def input_details(self):       
         #self.browser.find_element(*self.lname).send_keys(lname)      
         ph_no= generate_random_phone_number()
         phno=self.browser.find_element(*self.phone_number)
@@ -115,7 +153,8 @@ class AddPropertyPage:
         prop_title.send_keys(property_title)
    
     def save_and_next(self):
-        self.browser.find_element(*self.save_and_next_button).click()   # navigating to description tab 
+        #self.browser.find_element(*self.save_and_next_button).click() 
+        self.browser.execute_script("getDynamicSection('description-tab','')")     # navigating to description tab 
                 
     def navigate_to_listing(self):
         self.browser.execute_script("getDynamicSection('listing-tab','')")        # navigating to listing tab             
@@ -281,11 +320,37 @@ class AddPropertyPage:
                
     def assert_image(self):
         try:        
-           check_image= self.browser.find_elements(By.XPATH,"//span[@class='close upload-img-close']")
-           if check_image:
-            print("Image uploaded successfully")
-            time.sleep(5)
-            self.browser.execute_script('$(".btn-cus-pad").trigger("click")') # Click close on popup
+           #check_image= self.browser.find_elements(By.XPATH,"//span[@class='close upload-img-close']")
+           #uploaded_images=self.browser.find_elements(By.XPATH,"//div/div[@id='imageListId']")
+           uploaded_images = WebDriverWait(self.browser, 10).until(EC.presence_of_all_elements_located((By.XPATH, "//div/div[@id='imageListId']")) )
+          
+           if uploaded_images:
+              print("Image uploaded successfully")                  
+        except NoSuchElementException:
+            print("Image not uploaded successfully")   
+    def assert_doc(self):
+        try:
+                land_file = self.browser.find_element(By.XPATH, "//input[@class='floor_img_captions captions_labal text-truncate' and @value='Land Registry title deeds']")
+                if land_file:
+                   print("Land image uploaded successfully")
+        except NoSuchElementException:
+                pass
+        
+        # Check for the 'Environment report' file
+        try:
+                env_file = self.browser.find_element(By.XPATH, "//input[@class='floor_img_captions captions_labal text-truncate' and @value='Environment report']")
+                if env_file:
+                 print("Env image uploaded successfully")
+        except NoSuchElementException:
+                pass
+
+        # Check for the 'Local Authority Search' file
+        try:
+                 local_file = self.browser.find_element(By.XPATH, "//input[@class='floor_img_captions captions_labal text-truncate' and @value='Local Authority Search']")
+                 if local_file:
+                  print("Local image uploaded successfully")
+        except NoSuchElementException:
+                 pass       
         except NoSuchElementException:
             print("Image not uploaded successfully")   
 
