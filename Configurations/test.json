@@ -1,12 +1,17 @@
 {
     "valid_logindetails": [
-        {
-            "email_address_user": "bisma.test@gmail.com",
-            "password1": "Test123@",
+          
+            {
+            "email_address": "bisma.test@gmail.com",
+            "password": "Test123@"
+            }  ,
 
-            "email_address_of-agent": "bisma.noorein+agent@digitsc.in",
-            "password2": "Test123@"
-        }
+            {
+            "email_address": "bisma.noorein+agent@digitsc.in",
+            "password": "Test123@"
+            }
+        
+        
     ],
     "invalid_logindetails": [
         {
@@ -29,11 +34,11 @@
         }
     ],
     "prelogin_pages": [
-        "https://estateagentpower.test",
-        "https://estateagentpower.test/blogs",
-        "https://estateagentpower.test/search",
-        "https://estateagentpower.test/valuation-intro",
-        "https://estateagentpower.test/contact-us",
+        "https://test.estateagentpower.com",
+        "https://test.estateagentpower.com/blogs",
+        "https://test.estateagentpower.com/search",
+        "https://test.estateagentpower.com/valuation-intro",
+        "https://test.estateagentpower.com/contact-us",
         "https://test.estateagentpower.com/cookie-policy",
         "https://test.estateagentpower.com/",
         "https://test.estateagentpower.com/valuation-intro",

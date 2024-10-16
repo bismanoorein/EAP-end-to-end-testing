@@ -6,6 +6,7 @@ from allure_commons.types import AttachmentType
 from selenium import webdriver
 from utilities import ReadConfigurations
 import json
+from selenium.webdriver.chrome.options import Options
 
 
 
@@ -56,7 +57,16 @@ def setup_and_teardown(request):
         browser = webdriver.Edge()
     else:
         print("Provide a valid browser name from this list chrome/firefox/edge")
+    
+    #browser.set_window_size(375, 844)
+   
     browser.maximize_window()
+    mobile_emulation = {
+    "deviceName": "iPhone 12 Pro"  # You can choose other device names like 'Pixel 2', 'iPad'
+      }
+
+    chrome_options = Options()
+    chrome_options.add_experimental_option("mobileEmulation", mobile_emulation)
     app_url = ReadConfigurations.read_configuration("basic info","url")
     browser.get(app_url)
     request.cls.browser = browser

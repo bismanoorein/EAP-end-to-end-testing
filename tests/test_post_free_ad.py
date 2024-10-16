@@ -12,8 +12,8 @@ class TestPostFreeAdONEAP(BaseTest):
 
     def test_add_property_for_normal_user(self,test_data):   
         latest_valid_login = test_data['valid_logindetails'][-1]
-        email_address = latest_valid_login['email_address_user']
-        password = latest_valid_login['password1']      
+        email_address = latest_valid_login['email_address']
+        password = latest_valid_login['password']      
        
         # Perform login
         login = LoginPage(self.browser)
