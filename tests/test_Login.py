@@ -18,6 +18,7 @@ class TestLogin(BaseTest):
         time.sleep(5)            
         login_page.login(email_address,password)        
         login_page.retrieve_success_message
+        
     
     def test_unsuccessful_login(self,test_data):  
        # login_page = LoginPage(self.browser)
@@ -39,7 +40,15 @@ class TestLogin(BaseTest):
         time.sleep(2)
         login_page.retrieve_success_message
         
-
+    def test_successful_login_referral(self, test_data):       
+        for test_case in test_data['valid_referral_logindetails']:
+            email_address = test_case['email_address']
+            password = test_case['password']
+        login_page = LoginPage(self.browser)
+        time.sleep(5)            
+        login_page.login_referral(email_address,password)     
+        time.sleep(3)   
+        
     
 
   

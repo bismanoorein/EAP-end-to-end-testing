@@ -4,6 +4,7 @@ import autoit
 from selenium.webdriver.common.action_chains import ActionChains 
 from selenium.common.exceptions import NoSuchElementException
 import time
+from selenium.webdriver.support.ui import Select
 
 def generate_random_phone_number():
     first_digit = str(random.randint(7, 9)) 
@@ -24,6 +25,7 @@ def create_dob():
 
 def generate_email_with_time_stamp():
      time_stamp = datetime.datetime.now().strftime("%Y_%m_%d_%H_%M_%S")
+     
      return "bisma.test+"+time_stamp+"@gmail.com"
 
 
@@ -45,4 +47,10 @@ def upload_files(path):
     autoit.control_click(handle, "Button1")
     time.sleep(10)
 
-  
+def select_method(drop_down,option):
+        try:
+               country_dropdown = Select(drop_down)
+               time.sleep(3)
+               country_dropdown.select_by_visible_text(option)
+        except NoSuchElementException:
+               print("")

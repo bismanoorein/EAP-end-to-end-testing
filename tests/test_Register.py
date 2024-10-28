@@ -2,7 +2,6 @@ from datetime import datetime
 import time
 from selenium.webdriver.chrome.webdriver import WebDriver
 from selenium.webdriver.common.keys import Keys
-import pytest
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -17,9 +16,29 @@ from utilities.util import generate_email_with_time_stamp
 class TestRegister(BaseTest):
    def test_register_with_all_fields(self):  
       signup=RegisterPage(self.browser)
-      #signup.open()
-      signup.signup_form()
+      agent_account=False     
+      signup.signup_form(agent_account)
             
+   
+      #asserting that the browser title is correct
+      title= self.browser.title
+      print(title)
+      time.sleep(5)
+      sucsmsg= self.browser.find_element(By.XPATH,"//p[@class='form-success signUp-success' and @id='signUp-success']")
+      textmsg=sucsmsg.text         
+      
+      print("You have registered with EAP succefully:",textmsg)
+      time.sleep(2)
+      
+      # Assert
+      assert sucsmsg.is_displayed()
+      time.sleep(3)
+       
+   
+   def test_register_as_external_agent(self):  
+      signup=RegisterPage(self.browser)
+      agent_account=True
+      signup.signup_form(agent_account)            
    
       #asserting that the browser title is correct
       title= self.browser.title
@@ -33,12 +52,21 @@ class TestRegister(BaseTest):
       # Assert
       assert sucsmsg.is_displayed()
       time.sleep(3)
-       
+
+   def test_register_as_referral(self):  
+      signup=RegisterPage(self.browser)
+      signup.signup_form_refrral()     
+      time.sleep(5)       
+   
+           
+
+
+
 
    def test_register_with_empty_fields(self):  
-      signup=RegisterPage(self.browser)
-      #signup.open()        
-      time.sleep(3)
+      #signup=RegisterPage(self.browser)
+      #signup.signup_form()     
+      #time.sleep(3)
       self.browser.execute_script('$("#signupModal").modal("show")')       
       self.browser.execute_script('$("#sign-up-btn").trigger("click")')
       assert self.browser.find_element(By.ID, "fname-error").is_displayed
@@ -49,5 +77,16 @@ class TestRegister(BaseTest):
       assert self.browser.find_element(By.ID, "check-error").is_displayed
 
 
+   def test_auser_register_with_empty_field(self):
+      signup_url=self.browser.current_url +"auser/register" 
+      self.browser.get(signup_url)
+      self.browser.execute_script('$("#signupModal").modal("show")')       
+      self.browser.execute_script('$("#sign-up-btn").trigger("click")')
+      assert self.browser.find_element(By.ID, "fname-error").is_displayed
+      assert self.browser.find_element(By.ID, "lname-error").is_displayed
+      assert self.browser.find_element(By.ID, "email-error").is_displayed
+      assert self.browser.find_element(By.ID, "password-error").is_displayed
+      assert self.browser.find_element(By.ID, "password_confirmation-error").is_displayed
+      assert self.browser.find_element(By.ID, "check-error").is_displayed
 
 

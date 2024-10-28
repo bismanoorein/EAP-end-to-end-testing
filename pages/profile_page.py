@@ -35,9 +35,17 @@ class ProfilePage:
         self.flat_number=(By.XPATH,"//input[@id='plotNo']")
         self.street=(By.ID,"street")
         self.pincode=(By.ID,"zipcode")
-        self.save_button=(By.ID,"btn-save-profile")
-        self.next_button=(By.ID,"btn-save-next-profile")
+        self.save_button=(By.XPATH,"//span[@id='btn-save-profile']")
+        self.next_button=(By.XPATH,"//span[@id='btn-save-next-profile']")
         self.cookies=(By.XPATH,"//div[@id='cookie-consent-popup']//div/button[@id='cookie-consent-accept']")
+        self.company_name=(By.XPATH,"//div//input[@id='company_name']")
+        self.company_country=(By.XPATH,"//div//select[@id='company_country']")
+        self.company_address=(By.XPATH,"//div//input[@id='company_address']")
+        self.company_consent=(By.XPATH,"//div//input[@id='consent_for_company']")
+        self.alert_pop_up=(By.XPATH,"//div[@class='modal fade show']")
+        self.close_alert=(By.XPATH,"//div[@id='ProfileIncompleteModal']//div[@class='modal-header']//button[@class='btn-close']")
+
+
         
     
     def input_details(self):
@@ -166,37 +174,81 @@ class ProfilePage:
                  print("Fallback pincode element not found.") 
 
 
-    '''select_country=self.browser.find_element(*self.country)
-             country_dropdown=Select(select_country)
-         country_dropdown.select_by_visible_text(country_name)
-         time.sleep(4)
-         select_state=self.browser.find_element(*self.state)
-         state_dropdown=Select(select_state)
-         state_dropdown.select_by_visible_text(state_name)
-         time.sleep(2)
-         select_city=self.browser.find_element(*self.city)
-         city_dropdown=Select(select_city)
-         city_dropdown.select_by_visible_text(city_name)
-         self.browser.find_element(*self.flat_number).send_keys(flat_number)
-         self.browser.find_element(*self.street).send_keys(street)
-         self.browser.find_element(*self.pincode).send_keys(pincode)'''
- 
+    
     def accept_cookies(self):
          self.browser.find_element(*self.cookies).click()
 
     def save_details(self):
-        #self.browser.find_element(*self.save_button).click() 
-        self.browser.execute_script('$(".btn btn-rounded btn-success mx-1").trigger("click")')
+        self.browser.find_element(*self.save_button).click() 
+        #self.browser.execute_script('$(".btn btn-rounded btn-success mx-1").trigger("click")')
+
+          
 
     def go_to_next_page(self):
-        self.browser.find_element(*self.next_button).click()   
+       self.browser.find_element(*self.next_button).click()   
+       self.browser.execute_script('$(".btn btn-rounded btn-success mx-1").trigger("click")')
 
-    def go_to_next_page(self):
-       # self.browser.find_element(*self.next_button).click()    btn btn-rounded btn-warning float-end mx-1 btn-next 
-        self.browser.execute_script('$(".btn btn-rounded btn-warning float-end mx-1 btn-next").trigger("click")')
+       time.sleep(3)
+       try:
+           self.browser.execute_script('$("btn btn-rounded btn-warning float-end mx-1 btn-next").trigger("click")')
+        
+       except NoSuchElementException:        
+           print("you are on verifcation Tab")
+                 
     def navigates_to_profile(self,url):
         self.browser.get(url)
 
     def pop_up_ok(self):
          self.browser.execute_script('$(".swal-button--confirm").trigger("click")') # Click ok on popup
-         time.sleep(2)     
+         time.sleep(4)   
+         self.browser.refresh()
+         verification_message=self.browser.find_element(By.XPATH,"//div[@id='verification-part']//p[@class='alert alert-warning']") 
+         print(verification_message.text)
+
+    def company_details(self):
+        company= WebDriverWait(self.browser, 10).until(
+                EC.visibility_of_element_located(self.company_name)
+            )
+        company.send_keys('EAP External Agent')
+        
+        # Select company country name from list
+        company_country_name = WebDriverWait(self.browser, 10).until(
+                EC.visibility_of_element_located(self.company_country)
+            )
+        select_country= Select(company_country_name)
+        select_country.select_by_visible_text('India')
+        company_address_field = WebDriverWait(self.browser, 10).until(
+                EC.visibility_of_element_located(self.company_address)
+            )
+        company_address_field.send_keys('India new delhi')
+
+
+        company_chkbox = WebDriverWait(self.browser, 10).until(
+                EC.visibility_of_element_located(self.company_consent)
+            )
+        self.browser.execute_script('arguments[0].click()',company_chkbox )
+
+
+    def handle_pop_up(self):
+        #self.browser.switch_to.window(self.browser.window_handles[-1])
+        alert=self.browser.find_element(*self.alert_pop_up)        
+        if alert:
+            assert alert.is_displayed
+            print(alert.text)
+            dismiss=self.browser.find_element(*self.close_alert)
+            dismiss.click()
+    
+    def initiate_verification(self):
+        try:
+            veri_model=self.browser.find_element(By.XPATH,"//div//h5[@id='initiateVerificationModalLabel']")  
+            if veri_model:
+                select_email=self.browser.find_element(By.XPATH,"//input[@id='flexRadioDefault1' and @value='email']")  
+                self.browser.execute_script('arguments[0].click()',select_email)
+                submit=self.browser.find_element(By.XPATH,"//button[@id='btn-initiate-verification']")
+                submit.click()
+                
+        except NoSuchElementException:
+            print("Verifcation is in progress")      
+
+    def navigate_to_agreement(self):
+        button_agrmnt=self.browser.execute_script("if (!window.__cfRLUnblockHandlers) return false; moveToStep(3)")        

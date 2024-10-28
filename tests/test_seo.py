@@ -1,4 +1,6 @@
+import time
 import pytest
+import requests
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.common.by import By
 from pages.seopage import  SEOClass
@@ -48,8 +50,7 @@ class TestSEOTask(BaseTest):
            
     def test_canonicals(self,prelogin_urls):
             browser=self.browser
-            browser = self.browser
-            # List to hold report data
+                # List to hold report data
             
             for url in prelogin_urls['prelogin_pages']:              
                browser.get(url) 
@@ -63,7 +64,35 @@ class TestSEOTask(BaseTest):
                   # If no canonical link is found, print a message
                     print("No canonical link found")   
             
- 
-    
+    def test_page_load_time(self,prelogin_urls):
+                 start_time=time.time()
 
+                 browser=self.browser
+                 browser.get("https://test.estateagentpower.com/")
+                 
+                 end_time=time.time()             
+                    
+                 page_load_time = end_time-start_time
+
+                    # Print the page load time in your test result
+                 print("Page load time is {page_load_time:.2f} seconds")
+
+                    # You can also include this in your test assertion or report
+                 assert page_load_time < 5, f"Page load time is too high: {page_load_time:.2f} seconds"
+
+    def test_landing_page_properties(self):
+         browser=self.browser
+         # get all href links
+         links=browser.find_elements(By.XPATH,"//*[@class='property-card-img']//a")
+         for link in links:
+            prop_url= link.get_attribute("href")              
+                   
+            try:
+                response = requests.get(prop_url)
+                if response.status_code == 200:
+                    print(f"Link {prop_url} is valid.")
+                else:
+                    print(f"Link {prop_url} returned status code {response.status_code}.")
+            except requests.exceptions.RequestException as e:
+                print(f"Link {prop_url} failed with error: {e}")
 

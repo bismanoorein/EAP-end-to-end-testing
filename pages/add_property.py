@@ -149,8 +149,9 @@ class AddPropertyPage:
         prop_title.click()
         #self.browser.find_element(*self.title).click()
         time.sleep(2)
-        #self.browser.find_element(*self.title).send_keys(property_title)        
+        self.browser.find_element(*self.title).send_keys(property_title)        
         prop_title.send_keys(property_title)
+        
    
     def save_and_next(self):
         #self.browser.find_element(*self.save_and_next_button).click() 
@@ -166,8 +167,17 @@ class AddPropertyPage:
         self.browser.execute_script("getDynamicSection('amenities-tab','')")        # navigating to media tab     
 
     def add_description_tab_details(self):
+        try:
+            agent_box=self.browser.find_element(By.XPATH,"//input[@id='chk_sell_behalf_of_vendor' and @name='chk_sell_behalf_of_vendor']")
+            if agent_box:
+              self.browser.execute_script('arguments[0].click()', agent_box)
+        except NoSuchElementException:
+            print("This user is not an agent") 
+
         self.browser.find_element(*self.description).click()
         time.sleep(2)
+        # self.browser.find_element(*self.description).send_keys("This 1,523 square foot single-family home has 3 bedrooms and 3.0 bathrooms. It is located at 3991 Bleacher Ave, Burbank, California.” Way too short. Only includes basic information.  The property description is repetitive, as it contains data already available to a reader in the property information area.")
+        #time.sleep(2)
         self.browser.find_element(*self.description).send_keys("This 1,523 square foot single-family home has 3 bedrooms and 3.0 bathrooms. It is located at 3991 Bleacher Ave, Burbank, California.” Way too short. Only includes basic information.  The property description is repetitive, as it contains data already available to a reader in the property information area.")
         time.sleep(2)
         select_status=self.browser.find_element(*self.prop_status)

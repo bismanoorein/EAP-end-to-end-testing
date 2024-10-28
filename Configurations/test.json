@@ -9,15 +9,25 @@
             "password": "Test123@"
         },
         {
-            "email_address": "bisma.test+2024_10_16_23_07_03@gmail.com",
+            "email_address": "bisma.noorein+delete@digitsc.in",
+            "password": "Test123@"
+        },
+        {
+            "email_address": "bisma.test+2024_10_25_15_46_55@gmail.com",
             "password": "Auto123@"
         },
         {
-            "email_address": "bisma.test+2024_10_17_12_18_15@gmail.com",
+            "email_address": "bisma.test+2024_10_28_15_09_48@gmail.com",
             "password": "Auto123@"
         },
         {
-            "email_address": "bisma.test+2024_10_17_12_24_02@gmail.com",
+            "email_address": "bisma.test+2024_10_28_19_58_43@gmail.com",
+            "password": "Auto123@"
+        }
+    ],
+    "valid_agent_logindetails": [
+        {
+            "email_address": "bisma.test+2024_10_28_16_49_39@gmail.com",
             "password": "Auto123@"
         }
     ],
@@ -27,9 +37,43 @@
             "password": "Tes123("
         }
     ],
+    "valid_referral_logindetails": [
+        {
+            "email_address": "bisma.test+2024_10_28_11_36_22+agent@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2024_10_28_11_43_07+agent@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2024_10_28_11_43_07+agent@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2024_10_28_11_43_07+agent@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2024_10_28_11_51_09+agent@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2024_10_28_15_10_13+agent@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2024_10_28_16_44_33+agent@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2024_10_28_19_59_09+referral@gmail.com",
+            "password": "Auto123@"
+        }
+    ],
     "profile_details": [
         {
-            "profile_url": "https://estateagentpower.test/profile",
+            "profile_url": "https://test.estateagentpower.com/profile",
             "id_proof": "C:\\Users\\dell\\VSCode\\idproof.pdf",
             "address_proof": "C:\\Users\\dell\\VSCode\\addressproof.pdf",
             "country_name": "India",
@@ -39,6 +83,22 @@
             "street": "ModelTown",
             "zipcode": "132103",
             "nationality": "India"
+        }
+    ],
+    "property_details": [
+        {
+            "title": " This Property Added Through Automation",
+            "description": "A truly one of a kind property, first time on the market.is unique house was rebuilt after the second world war as it was bombed during the blitz! Huge potential to refurbish and renovate throughout, 170 SQ Metres of accommodation over two floors. Superbly located close to transport links and high street shops,restaurants and cafes. Viewing via sole agents Armford Estates.",
+            "asking_price": "5000000",
+            "minimum_price": "4000000",
+            "auto_accept_offer": true,
+            "platforms_listed": false,
+            "structure_type": "Apartment",
+            "bedroom": "5",
+            "bathroom": "6",
+            "amenities": "Others",
+            "yield": 5.5,
+            "commission": 2.5
         }
     ],
     "prelogin_pages": [

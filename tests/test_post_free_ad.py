@@ -3,6 +3,7 @@ import pytest
 from selenium import webdriver
 from selenium.webdriver.support import expected_conditions as EC
 from pages.add_property import AddPropertyPage
+from pages.add_property_using_json import AddPropertyJsonPage
 from pages.login_page import LoginPage
 from pages.profile_page import ProfilePage
 from tests.driverbasetest import BaseTest
@@ -28,26 +29,26 @@ class TestPostFreeAdONEAP(BaseTest):
         add_prop_residential.accept_cookies()
         time.sleep(3)
         
-
         add_prop_residential.prop_type()
+        # Invoke address form json file
+        for address in test_data['profile_details']:
+            country_name=address['country_name']
+            state_name=address['state_name']
+            city_name=address['city_name']
+            flat_num=address['flat_num']
+            street=address['street']
+            zipcode=address['zipcode']
 
-        country_name="India" 
-        state_name="Haryana"
-        city_name="Panipat"
-        flat_num="56"
-        street="ModelTown"
-        zipcode="132103"
         profile_page=ProfilePage(self.browser)
-
         # Location Tab
         profile_page.location_details(country_name,state_name,city_name,flat_num,street,zipcode)
         time.sleep(3) 
-
+         # Save lat and long for the location
         add_prop_residential.setlocation('29.334485587606','76.940034751542')
 
         # navigate to Description Tab
         add_prop_residential.save_and_next()
-        time.sleep(5)
+        time.sleep(5)        
         add_prop_residential.name_title_of_property()
         time.sleep(2)
         add_prop_residential.add_description_tab_details()
@@ -63,8 +64,7 @@ class TestPostFreeAdONEAP(BaseTest):
         time.sleep(3)
         add_prop_residential.media_tab()
         time.sleep(5)
-        #add_prop_residential.check_media_or_doc()
-
+        
         add_prop_residential.assert_image()
         time.sleep(5)
 
@@ -78,16 +78,15 @@ class TestPostFreeAdONEAP(BaseTest):
         add_prop_residential.navigate_to_docs()
         time.sleep(3)
         add_prop_residential.docs_tab_land()
-        #add_prop_residential.check_media_or_doc()
         add_prop_residential.assert_doc()
         time.sleep(5)
         
         add_prop_residential.docs_tab_env()
-        #add_prop_residential.check_media_or_doc()
+    
         add_prop_residential.assert_doc()
         time.sleep(5)
         add_prop_residential.docs_tab_local()
-        #add_prop_residential.check_media_or_doc()
+        
         add_prop_residential.assert_doc()
         time.sleep(5)
         add_prop_residential.navigate_to_package()
@@ -102,19 +101,19 @@ class TestPostFreeAdONEAP(BaseTest):
 
 
 
-    def test_add_property_residential(self):
+    def test_add_property_by_agent(self,test_data):
         login_page = LoginPage(self.browser)
-        login_page.open()
+       
         time.sleep(5)
         self.browser.execute_script('$("#myModal2").modal("show")')
         
         # Enter email and password        
-        email="bisma.test@gmail.com"
+        email="Bisma.Noorein@digitsc.in"
         password = "Test123@"
         login_page.login(email, password)
         time.sleep(5)    
 
-        add_prop_residential= AddPropertyPage(self.browser)
+        add_prop_residential= AddPropertyJsonPage(self.browser)
         add_prop_residential.open()   
 
         time.sleep(5)
@@ -123,69 +122,65 @@ class TestPostFreeAdONEAP(BaseTest):
         time.sleep(2)
 
         add_prop_residential.prop_type()
-
-        country_name="India" 
-        state_name="Haryana"
-        city_name="Panipat"
-        flat_num="56"
-        street="ModelTown"
-        zipcode="132103"
+        # Invoke address form json file
+        for address in test_data['profile_details']:
+            country_name=address['country_name']
+            state_name=address['state_name']
+            city_name=address['city_name']
+            flat_num=address['flat_num']
+            street=address['street']
+            zipcode=address['zipcode']
+            
         profile_page=ProfilePage(self.browser)
 
         # Location Tab
         profile_page.location_details(country_name,state_name,city_name,flat_num,street,zipcode)
         time.sleep(3) 
+        # save lat and long for the location
+        add_prop_residential.setlocation('29.334485587606','76.940034751542')
+        
 
         # navigate to Description Tab
         add_prop_residential.save_and_next()
         time.sleep(5)
-        add_prop_residential.name_title_of_property()
-        time.sleep(2)
-        add_prop_residential.add_description_tab_details()
-        time.sleep(3)    
+        for Property_detail in test_data['property_details']:
+            add_prop_residential.name_title_of_property(Property_detail)
+            time.sleep(2)
+            add_prop_residential.add_description_tab_details(Property_detail)
+            time.sleep(3)    
 
-        # navigate to Listing Tab
-        add_prop_residential.navigate_to_listing()
-        time.sleep(3) 
-        add_prop_residential.listing_tab()
+            # navigate to Listing Tab
+            add_prop_residential.navigate_to_listing()
+            time.sleep(3) 
+            add_prop_residential.listing_tab(Property_detail)
 
-        #navigate to media tab
-        add_prop_residential.navigate_to_media()
-        time.sleep(3)
-        add_prop_residential.media_tab()
-        #add_prop_residential.check_media_or_doc()
-        add_prop_residential.assert_image()
-        time.sleep(5)
-
-        #navigate to amenities tab
-        add_prop_residential.navigate_to_amenities()
-        time.sleep(3)
-        add_prop_residential.amenities_tab()
-        time.sleep(3)
-
-        #navigate to docs tab
-        add_prop_residential.navigate_to_docs()
-        time.sleep(3)
-        add_prop_residential.docs_tab_land()
-        #add_prop_residential.check_media_or_doc()
-        add_prop_residential.assert_doc()
-        time.sleep(5)
+            #navigate to media tab
+            add_prop_residential.navigate_to_media()
+            time.sleep(3)
+            add_prop_residential.media_tab()
         
-        add_prop_residential.docs_tab_env()
-        #add_prop_residential.check_media_or_doc()
-        add_prop_residential.assert_doc()
-        time.sleep(5)
-        add_prop_residential.docs_tab_local()
-        #add_prop_residential.check_media_or_doc()
-        add_prop_residential.assert_image()
-        time.sleep(5)
-        add_prop_residential.navigate_to_package()
-        time.sleep(3)
-        add_prop_residential.package_tab()
-        time.sleep(2)
-        add_prop_residential.navigate_to_preview()
-        time.sleep(5)
-        add_prop_residential.assert_preview_page()
+            add_prop_residential.assert_image()
+            time.sleep(5)
+
+            #navigate to amenities tab
+            add_prop_residential.navigate_to_amenities()
+            time.sleep(5)
+            add_prop_residential.amenities_tab(Property_detail)
+            time.sleep(3)            
+
+            add_prop_residential.navigate_to_yield()
+            time.sleep(2)
+           
+            add_prop_residential.yield_tab(Property_detail)
+            time.sleep(5)
+        
+            add_prop_residential.navigate_to_package()
+            time.sleep(3)
+            add_prop_residential.package_tab(Property_detail)
+            time.sleep(2)
+            add_prop_residential.navigate_to_preview()
+            time.sleep(5)
+            add_prop_residential.assert_preview_page()
         
 
     def test_location_tab_with_valid_fields(self,test_data):
@@ -218,6 +213,7 @@ class TestPostFreeAdONEAP(BaseTest):
         # Location Tab
         profile_page.location_details(country_name,state_name,city_name,flat_num,street,zipcode)
         time.sleep(3) 
+        add_prop_residential.setlocation('29.334485587606','76.940034751542')
 
         # navigate to Description Tab
         add_prop_residential.save_and_next()

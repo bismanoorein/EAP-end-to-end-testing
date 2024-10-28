@@ -1,6 +1,7 @@
 import json
 import time
 from selenium.webdriver.common.by import By
+from selenium.common.exceptions import NoSuchElementException
 
 from utilities.util import generate_email_with_time_stamp
 
@@ -19,17 +20,22 @@ class RegisterPage:
         self.login_button = (By.ID, "btnFetch")
         self.first_name = (By.ID, "fname")
         self.last_name = (By.ID, "lname")
-        self.email = (By.ID, "email2")   
+        self.email = (By.ID, "email2") 
+        self.email_ref=(By.ID,"email")  
         self.password = (By.ID, "new_password")
+        self.password_ref = (By.ID, "password")
         self.password_confirm = (By.ID, "password_confirmation")
+        self.password_confirm_ref = (By.ID, "password_confirmation")
         self.terms =(By.XPATH, "//input[@id='check' and  @class='form-check-input']")
+        self.terms_referral=(By.ID,"check")
         self.auto=(By.XPATH,"//input[@id='auto']")
+        self.agent=(By.XPATH,"//div//input[@id='agent']")
 
     def open(self):
         self.browser.get(self.url)
     
-    # fill the signup form
-    def signup_form(self):  
+    # fill the signup form for uSer and Agent
+    def signup_form(self,agent_account):  
         time.sleep(3)
         #self.browser.execute_script('$("#loginModal").modal("show")')
         self.browser.execute_script('$("#signupModal").modal("show")')       
@@ -42,13 +48,16 @@ class RegisterPage:
         self.browser.find_element(*self.password).send_keys("Auto123@")       
         self.browser.find_element(*self.password_confirm).send_keys("Auto123@")
         self.browser.find_element(*self.terms).click()
+        if agent_account:
+            self.browser.find_element(*self.agent).click()
+            
         auto=self.browser.find_element(By.XPATH,"//input[@id='auto']")
         self.browser.execute_script("arguments[0].setAttribute('value', 'YES')", auto)
                   
         self.browser.execute_script('$("#sign-up-btn").trigger("click")')
         time.sleep(3)
          
-
+        
         new_valid_login =  {
               'email_address': new_email,
               'password': 'Auto123@'
@@ -62,13 +71,101 @@ class RegisterPage:
               "valid_logindetails": []
     
              }
-
+        if agent_account:
      # Append new login details to respective lists
-        data['valid_logindetails'].append(new_valid_login)
-
+           data['valid_agent_logindetails'].append(new_valid_login)
+        else:
+            data['valid_logindetails'].append(new_valid_login)    
 
         # Write updated data back to JSON
         with open('configurations/test.json', 'w') as file:
             json.dump(data, file, indent=4)
        
-    
+    # fill the signup form Referral agent
+    def signup_form_refrral(self):  
+        time.sleep(3)
+        signup_url=self.browser.current_url +"auser/register" 
+        self.browser.get(signup_url)
+            
+
+        #self.browser.execute_script('$("#loginModal").modal("show")')
+        self.browser.execute_script('$("#signupModal").modal("show")')       
+        self.browser.find_element(*self.first_name).send_keys("FirstName")     
+        time.sleep(1) 
+        self.browser.find_element(*self.last_name).send_keys("LastName")    
+                     
+        new_email=generate_email_with_time_stamp()
+        parts = new_email.split('@')    
+                
+        base_email = parts[0]  # The part before '+'
+        # Check if the second part contains numbers
+        new_email = f"{base_email}+referral@gmail.com"
+        time.sleep(1)
+        self.browser.find_element(*self.email_ref).send_keys(new_email)
+
+        self.browser.find_element(*self.password_ref).send_keys("Auto123@")       
+        self.browser.find_element(*self.password_confirm_ref).send_keys("Auto123@")
+        time.sleep(2)
+        
+        self.browser.find_element(*self.terms_referral).click()
+        
+            
+        auto=self.browser.find_element(By.XPATH,"//input[@id='auto']")
+        self.browser.execute_script("arguments[0].setAttribute('value', 'YES')", auto)
+
+
+        max_retries = 3  # Number of retries for captcha failure
+        retries = 0
+        self.browser.execute_script('$("#btn-register").trigger("click")')
+        time.sleep(3)
+        while retries < max_retries:
+         try:
+            sucsmsg = self.browser.find_element(By.XPATH, "//*[@class='alert alert-success']")
+            if sucsmsg.is_displayed():
+                textmsg = sucsmsg.text
+                        # Assert success message is displayed
+                assert sucsmsg.is_displayed()
+                print("Registration successful:", textmsg)                
+
+                          #  Make entry in json file as referral agent
+                new_valid_login =  {
+                            'email_address': new_email,
+                            'password': 'Auto123@'
+                                        }
+                
+                        # Load existing data from JSON
+                try:
+                            with open('configurations/test.json', 'r') as file:
+                                data = json.load(file)
+                except FileNotFoundError:            
+                            data = {
+                            "valid_logindetails": []
+                    
+                            }
+                data['valid_referral_logindetails'].append(new_valid_login)    
+
+                        # Write updated data back to JSON
+                with open('configurations/test.json', 'w') as file:            
+                            json.dump(data, file, indent=4)
+                break        
+                                        
+         except NoSuchElementException:
+                try:
+                   captcha_error = self.browser.find_element(By.XPATH, "//div[@id='error-message']//*[@class='alert alert-danger']")
+                   if captcha_error.is_displayed():
+                        print("Captcha error detected, retrying...")
+                        retries += 1
+                        self.browser.execute_script('$("#btn").trigger("click")')  # Retry clicking the button
+                        time.sleep(3)
+                        continue  # Retry loop
+                except NoSuchElementException:
+                            print("No captcha error detected, ending retries.")
+                            break  # No captcha error found, stop retrying
+        else:
+                   print("Max retries reached, captcha error couldn't be bypassed")             
+                 
+             
+         
+      
+        
+       

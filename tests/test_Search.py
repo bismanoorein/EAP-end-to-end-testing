@@ -16,12 +16,11 @@ class TestSearch(BaseTest):
     
     def test_search_property_in_london(self):
         search_in_london=Search(self.browser)
-        search_in_london.open()
         city_name="London"
         search_in_london.search_city(city_name)
             # Wait for the total homes element to be visible
         total_homes = WebDriverWait(self.browser, 10).until(
-                EC.visibility_of_element_located((By.XPATH, "//span[@id='tatal_homes']"))
+                EC.visibility_of_element_located((By.XPATH, "//div//span[@id='total_homes']"))
             )
             
             # Extract the text of the total homes element

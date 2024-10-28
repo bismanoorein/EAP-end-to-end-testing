@@ -14,11 +14,22 @@ from selenium.webdriver.chrome.options import Options
 def log_on_failure(request):
     yield
     item = request.node
+    test_name = item.name  # Get the name of the test
+
+    # Define the allure results folder for saving screenshots
+    allure_folder = r"C:\Users\dell\VSCode\eap-tests\allure_results"
     if item.rep_call.failed:
         allure.attach(browser.get_screenshot_as_png(), name="failed_test",
                       attachment_type=AttachmentType.PNG)
+        screenshot_path = os.path.join(allure_folder, f"{test_name}_failed.png")
+        browser.save_screenshot(screenshot_path)
     else:
-        allure.attach(browser.get_full_page_screenshot_as_png, name="Pass_test",attachment_type=AttachmentType.PNG)
+        allure.attach(browser.get_screenshot_as_png(), name="Pass_test",attachment_type=AttachmentType.PNG)
+        screenshot_path = os.path.join(allure_folder, f"{test_name}_passed.png")
+        browser.save_screenshot(screenshot_path)
+        allure.attach.file(screenshot_path, name=f"{test_name}_passed", 
+                           attachment_type=AttachmentType.PNG)
+
 
 
 @pytest.fixture(scope="class")
@@ -51,17 +62,17 @@ def setup_and_teardown(request):
     global browser
     browser = None
     if driver.__eq__("chrome"):
-        # Set up mobile emulation for Chrome
-        mobile_emulation = {
-            "deviceName": "iPhone 12 Pro"  # You can choose other device names
-        }
-        chrome_options = Options()
-        chrome_options.add_experimental_option("mobileEmulation", mobile_emulation)
+        # # Set up mobile emulation for Chrome
+        # mobile_emulation = {
+        #     "deviceName": "iPhone 12 Pro"  # You can choose other device names
+        # }
+        # chrome_options = Options()
+        # chrome_options.add_experimental_option("mobileEmulation", mobile_emulation)
 
-        # Pass chrome_options when initializing the Chrome WebDriver
-        browser = webdriver.Chrome(options=chrome_options)
+        # #Pass chrome_options when initializing the Chrome WebDriver
+        # browser = webdriver.Chrome(options=chrome_options)
         
-        #browser = webdriver.Chrome()
+        browser = webdriver.Chrome()
     elif driver.__eq__("firefox"):
         browser = webdriver.Firefox()
     elif driver.__eq__("edge"):
