@@ -19,15 +19,14 @@ class TestRegister(BaseTest):
       signup=RegisterPage(self.browser)
       #signup.open()
       signup.signup_form()
-      
+            
    
       #asserting that the browser title is correct
       title= self.browser.title
       print(title)
       time.sleep(5)
       sucsmsg= self.browser.find_element(By.XPATH,"//p[@class='form-success signUp-success' and @id='signUp-success']")
-      textmsg=sucsmsg.text
-      
+      textmsg=sucsmsg.text         
       
       print("You have registered with EAP succefully:",textmsg)
       
@@ -40,7 +39,7 @@ class TestRegister(BaseTest):
       signup=RegisterPage(self.browser)
       #signup.open()        
       time.sleep(3)
-      self.browser.execute_script('$("#myModal3").modal("show")')       
+      self.browser.execute_script('$("#signupModal").modal("show")')       
       self.browser.execute_script('$("#sign-up-btn").trigger("click")')
       assert self.browser.find_element(By.ID, "fname-error").is_displayed
       assert self.browser.find_element(By.ID, "lname-error").is_displayed

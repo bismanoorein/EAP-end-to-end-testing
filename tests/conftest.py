@@ -17,7 +17,8 @@ def log_on_failure(request):
     if item.rep_call.failed:
         allure.attach(browser.get_screenshot_as_png(), name="failed_test",
                       attachment_type=AttachmentType.PNG)
-
+    else:
+        allure.attach(browser.get_full_page_screenshot_as_png, name="Pass_test",attachment_type=AttachmentType.PNG)
 
 
 @pytest.fixture(scope="class")
@@ -50,7 +51,17 @@ def setup_and_teardown(request):
     global browser
     browser = None
     if driver.__eq__("chrome"):
-        browser = webdriver.Chrome()
+        # Set up mobile emulation for Chrome
+        mobile_emulation = {
+            "deviceName": "iPhone 12 Pro"  # You can choose other device names
+        }
+        chrome_options = Options()
+        chrome_options.add_experimental_option("mobileEmulation", mobile_emulation)
+
+        # Pass chrome_options when initializing the Chrome WebDriver
+        browser = webdriver.Chrome(options=chrome_options)
+        
+        #browser = webdriver.Chrome()
     elif driver.__eq__("firefox"):
         browser = webdriver.Firefox()
     elif driver.__eq__("edge"):
@@ -58,15 +69,8 @@ def setup_and_teardown(request):
     else:
         print("Provide a valid browser name from this list chrome/firefox/edge")
     
-    #browser.set_window_size(375, 844)
-   
-    browser.maximize_window()
-    mobile_emulation = {
-    "deviceName": "iPhone 12 Pro"  # You can choose other device names like 'Pixel 2', 'iPad'
-      }
-
-    chrome_options = Options()
-    chrome_options.add_experimental_option("mobileEmulation", mobile_emulation)
+     
+    browser.maximize_window()   
     app_url = ReadConfigurations.read_configuration("basic info","url")
     browser.get(app_url)
     request.cls.browser = browser
