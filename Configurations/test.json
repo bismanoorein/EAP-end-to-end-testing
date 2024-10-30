@@ -45,6 +45,34 @@
         {
             "email_address": "bisma.test+2024_10_29_19_32_24@gmail.com",
             "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test=gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test@gmail.com",
+            "password": "Auto123@"
         }
     ],
     "invalid_logindetails": [

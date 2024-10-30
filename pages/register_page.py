@@ -35,44 +35,52 @@ class RegisterPage:
         self.browser.get(self.url)
     
     # fill the signup form for uSer and Agent
-    def signup_form(self,agent_account):  
+    def signup_form(self,agent_account,email,password):  
+        # wait to load page
         time.sleep(3)
-        #self.browser.execute_script('$("#loginModal").modal("show")')
-        self.browser.execute_script('$("#signupModal").modal("show")')       
-        self.browser.find_element(*self.first_name).send_keys("FirstName")      
-        self.browser.find_element(*self.last_name).send_keys("LastName")    
-                     
-        new_email=generate_email_with_time_stamp()
-        self.browser.find_element(*self.email).send_keys(new_email)
+        self.browser.execute_script('$("#signupModal").modal("show")')     
 
-        self.browser.find_element(*self.password).send_keys("Auto123@")       
-        self.browser.find_element(*self.password_confirm).send_keys("Auto123@")
+        # enter user firstname and last name  
+        self.browser.find_element(*self.first_name).send_keys("FirstName")      
+        self.browser.find_element(*self.last_name).send_keys("LastName")                    
+        
+        # enter  email ID, password and confirm password
+        self.browser.find_element(*self.email).send_keys(email)
+        self.browser.find_element(*self.password).send_keys(password)       
+        self.browser.find_element(*self.password_confirm).send_keys(password)
+
+         # accept terms and conditions    
         self.browser.find_element(*self.terms).click()
+
+        # check if user is external agent
         if agent_account:
             self.browser.find_element(*self.agent).click()
-            
+
+        # set verification email id flag to 1
         auto=self.browser.find_element(By.XPATH,"//input[@id='auto']")
         self.browser.execute_script("arguments[0].setAttribute('value', 'YES')", auto)
                   
+        # Click signup button to submit form          
         self.browser.execute_script('$("#sign-up-btn").trigger("click")')
+
+        # wait to submit form successfully
         time.sleep(3)
          
-        
+        # add entry in test.json file fow login details
         new_valid_login =  {
-              'email_address': new_email,
-              'password': 'Auto123@'
+                            'email_address': email,
+                            'password': 'Auto123@'
                            }
          # Load existing data from JSON
         try:
             with open('configurations/test.json', 'r') as file:
                 data = json.load(file)
         except FileNotFoundError:            
-               data = {
-              "valid_logindetails": []
-    
-             }
-        if agent_account:
-     # Append new login details to respective lists
+             data = {
+                      "valid_logindetails": []    
+                    }
+        # Append new login details to respective lists of users 
+        if agent_account:        
            data['valid_agent_logindetails'].append(new_valid_login)
         else:
             data['valid_logindetails'].append(new_valid_login)    
@@ -81,8 +89,8 @@ class RegisterPage:
         with open('configurations/test.json', 'w') as file:
             json.dump(data, file, indent=4)
        
-    # fill the signup form Referral agent
-    def signup_form_refrral(self):  
+    #  signup form for Referral agent
+    def signup_form_refrral(self,email,password):  
         time.sleep(3)
         signup_url=self.browser.current_url +"auser/register" 
         self.browser.get(signup_url)
@@ -94,17 +102,12 @@ class RegisterPage:
         time.sleep(1) 
         self.browser.find_element(*self.last_name).send_keys("LastName")    
                      
-        new_email=generate_email_with_time_stamp()
-        parts = new_email.split('@')    
-                
-        base_email = parts[0]  # The part before '+'
-        # Check if the second part contains numbers
-        new_email = f"{base_email}+referral@gmail.com"
+        
         time.sleep(1)
-        self.browser.find_element(*self.email_ref).send_keys(new_email)
+        self.browser.find_element(*self.email_ref).send_keys(email)
 
-        self.browser.find_element(*self.password_ref).send_keys("Auto123@")       
-        self.browser.find_element(*self.password_confirm_ref).send_keys("Auto123@")
+        self.browser.find_element(*self.password_ref).send_keys(password)       
+        self.browser.find_element(*self.password_confirm_ref).send_keys(password)
         time.sleep(2)
         
         self.browser.find_element(*self.terms_referral).click()
@@ -129,7 +132,7 @@ class RegisterPage:
 
                           #  Make entry in json file as referral agent
                 new_valid_login =  {
-                            'email_address': new_email,
+                            'email_address': email,
                             'password': 'Auto123@'
                                         }
                 
