@@ -1,4 +1,5 @@
 
+import json
 import time
 from selenium.webdriver.support.ui import Select
 from selenium.webdriver.common.by import By
@@ -266,9 +267,47 @@ class ProfilePage:
         
 
     def check_tab(self):
-        tab1=  self.browser.find_element(By.XPATH,"//div//button[@id='basic-details-trigger']")  
-        if tab1:
+         #tab1=  self.browser.find_element(By.XPATH,"//div//button[@id='basic-details-trigger']")  
+        tab1=self.browser.find_element(By.XPATH,"//div/p[@class='alert alert-warning' and contains(text(),'identity')]")
+        if tab1 !=-1:
             return tab1.text         
         else:
-         tab2=  self.browser.find_element(By.XPATH,"//h5[@id='initiateVerificationModalLabel']")  
-         return tab2.text
+           tab2= self.browser.find_element(By.XPATH,"//div//button[@id='basic-details-trigger']")
+           return tab2.text
+        
+    def delete_profile(self,password):
+        select_reason=self.browser.find_element(By.XPATH,"//input[@id='radio1']")    
+        self.browser.execute_script('arguments[0].click()', select_reason)   
+        delete_button=  self.browser.find_element(By.XPATH,"//div//button[@class='btn-danger btn check-val']")
+        self.browser.execute_script('arguments[0].click()', delete_button)
+        alert_warning=self.browser.find_element(By.XPATH,"//div//button[@class='swal2-confirm swal2-styled swal2-default-outline']")
+        alert_warning.click()
+
+        del_pswrd_input=self.browser.find_element(By.XPATH,"//div//input[@id='ask_del_pwd']")  
+        del_pswrd_input.send_keys(password)
+        submit_button=self.browser.find_element(By.XPATH,"//div//button[@id='ask_del_pwd_btn']")    
+        self.browser.execute_script('arguments[0].click()', submit_button)
+
+
+    def delete_test_json_user(self, email,agent_account,password):            
+          new_valid_login =  {
+                            'email_address': email,
+                            'password': password
+                             }
+          try:
+              with open('configurations/test.json', 'r') as file:
+                    data = json.load(file)
+          except FileNotFoundError:            
+                data = {
+                        "valid_logindetails": []    
+                        }
+           # Append new login details to respective lists of users 
+          if agent_account:        
+            data['valid_agent_logindetails'].remove(new_valid_login)            
+          else:
+                data['valid_logindetails'].remove(new_valid_login)    
+
+                # Write updated data back to JSON
+                with open('configurations/test.json', 'w') as file:
+                  json.dump(data, file, indent=4)
+       

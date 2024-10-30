@@ -22,6 +22,7 @@ class TestRegister(BaseTest):
       new_email=generate_email_with_time_stamp()  
       password='Auto123@' 
       signup.signup_form(agent_account,new_email,password)
+      signup.append_test_json_file(agent_account,new_email,password)
             
    
       #asserting that the browser title is correct
@@ -44,7 +45,8 @@ class TestRegister(BaseTest):
       agent_account=True
       new_email=generate_email_with_time_stamp()
       password='Auto123@'
-      signup.signup_form(agent_account,new_email,password)            
+      signup.signup_form(agent_account,new_email,password) 
+      signup.append_test_json_file(agent_account,new_email,password)           
    
       #asserting that the browser title is correct
       title= self.browser.title
@@ -70,6 +72,7 @@ class TestRegister(BaseTest):
       new_email = f"{base_email}+referral@gmail.com"
       password='Auto123@'
       signup.signup_form_refrral(new_email,password)    
+      signup.append_test_json_file(new_email,password)    
       time.sleep(5)       
    
            

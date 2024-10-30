@@ -8,7 +8,7 @@ from pages.register_page import RegisterPage
 from tests.driverbasetest import BaseTest
 from tests.conftest import setup_and_teardown
 from pages.login_page import LoginPage
-from selenium.common.exceptions import NoSuchElementException
+from selenium.common.exceptions import ElementNotInteractableException
 @pytest.mark.usefixtures("setup_and_teardown", "test_data")  
 class TestProfile(BaseTest):  
      @pytest.mark.order(8)     
@@ -88,7 +88,8 @@ class TestProfile(BaseTest):
         time.sleep(3)  
           
         tab=profile_page.check_tab()
-        if tab=='1 Basic Details':    
+
+        if tab.find('Basic Details') !=-1:
            profile_page.input_details()  
            profile_page.verify_phone_number()    # Enter phone number and verify
            profile_page.select_place_of_birth(nationality) #Add nationality
@@ -106,23 +107,47 @@ class TestProfile(BaseTest):
            profile_page.save_details()
            time.sleep(3)
            profile_page.pop_up_ok()       
-           profile_page.go_to_next_page()
+           try:
+               profile_page.go_to_next_page()
+           except ElementNotInteractableException:
+               print("You are on next tab")
+
            time.sleep(2)
            profile_page.initiate_verification()    
            profile_page.pop_up_ok() 
            profile_page.navigate_to_agreement()
-        else :
-           tab=='Identity Verification'
-           print(" Basic Details has been submitted by User")
-           profile_page.initiate_verification()
            
+        if tab.find('identity Verification'):
+           print(" Basic Details has been submitted by User")
+           profile_page.initiate_verification()           
            profile_page.navigate_to_agreement()
            window_handles = profile_page.browser.window_handles
            profile_page.browser.switch_to.window(window_handles[1])
 
 
+     def test_delete_user_profile(self,test_data):
+         latest_valid_login = test_data['valid_logindetails'][-1]
+         email_address = latest_valid_login['email_address']
+         password = latest_valid_login['password']          
                
-            
+         # Perform login
+         
+         login = LoginPage(self.browser)
+         login.login(email_address, password)
+         time.sleep(5)  # Assuming you need a delay for the login process to complete 
+         
+         login_confirm=login.retrieve_success_message()
+
+         if login_confirm:
+            browser=self.browser
+            url=browser.current_url
+            profile_url = url + "del/user/profile"
+            delete_profile=ProfilePage(self.browser)
+            delete_profile.navigates_to_profile(profile_url)
+            delete_profile.delete_profile(password)
+            delete_profile.delete_test_json_user(email_address,password)                    
+         else: 
+             print("User Not logged in due to validation error. Please check output")
 
         
        

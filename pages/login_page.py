@@ -28,19 +28,26 @@ class LoginPage:
         self.gmail_id=(By.XPATH,"//div[@class='Xb9hP']//*[@type='email']")
         self.next_button=(By.XPATH,"//*[normalize-space(.)='Next']")
         self.gmail_password=(By.XPATH,"//div[@class='Xb9hP']//*[@type='password']")
+        self.error_msg=(By.XPATH,"//div//p[@class='signin-form-errors']")
 
      
     
     def login(self, email_address, password):
-        time.sleep(3)
+        time.sleep(3)        
         self.browser.execute_script('$("#loginModal").modal("show")')
         enter_email=self.browser.find_element(*self.email_input)
         enter_email.send_keys(Keys.CONTROL + 'a')
         enter_email.send_keys(email_address)
         self.browser.find_element(*self.password_input).send_keys(password)
         self.browser.find_element(*self.login_button).click()             
-        time.sleep(3)            
+        time.sleep(3)                    
         self.browser.execute_script('$("#btnFetch").trigger("click")')  
+        try:
+            self.browser.find_element(*self.my_acc).is_displayed()            
+        except NoSuchElementException:
+            print(" User not Logged in")
+
+
    
     def login_referral(self, email_address, password):
         time.sleep(3)
@@ -68,7 +75,19 @@ class LoginPage:
             print(error_message)
     
     def retrieve_success_message(self):
-        return self.browser.find_element(*self.my_acc).is_displayed()
+          try:
+            # Wait for the element to be present and visible             
+            success_login = self.browser.find_element(*self.my_acc).is_displayed()
+            return success_login
+          except NoSuchElementException:
+                print("NoSuchElementException: Element not found.")
+                self.browser.execute_script('$("#btnFetch").trigger("click")')  
+                login_failed_msg=WebDriverWait(self.browser,10).until(EC.invisibility_of_element(self.error_msg))
+                message=login_failed_msg.text
+                print(message)
+                return False
+                #success_login=self.browser.find_element(*self.my_acc).is_displayed()
+                #return success_login
 
     def retrieve_validation_error_message(self):
         return WebDriverWait(self.browser, 10).until(EC.presence_of_element_located((self.invalid_message))).is_displayed()
