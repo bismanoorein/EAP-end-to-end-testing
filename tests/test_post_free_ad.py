@@ -12,6 +12,7 @@ from tests.driverbasetest import BaseTest
 
 @pytest.mark.usefixtures("setup_and_teardown", "test_data")  
 class TestPostFreeAdONEAP(BaseTest):
+    # Test add property flow for Normal User
     @pytest.mark.order(10)
     def test_add_property_for_normal_user(self,test_data):   
         latest_valid_login = test_data['valid_logindetails'][-1]
@@ -101,7 +102,7 @@ class TestPostFreeAdONEAP(BaseTest):
         
 
 
-
+    # Test add property flow for EXTERNAL AGENT
     @pytest.mark.order(11)
     def test_add_property_by_agent(self,test_data):
         login_page = LoginPage(self.browser)
