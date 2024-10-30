@@ -8,6 +8,7 @@ from utilities.util import create_dob,generate_random_phone_number
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import ElementNotInteractableException
 
 class ProfilePage:
     def __init__(self, driver):
@@ -246,9 +247,28 @@ class ProfilePage:
                 self.browser.execute_script('arguments[0].click()',select_email)
                 submit=self.browser.find_element(By.XPATH,"//button[@id='btn-initiate-verification']")
                 submit.click()
+                time.sleep(3)
+                self.pop_up_ok()
                 
-        except NoSuchElementException:
+        except ElementNotInteractableException:
             print("Verifcation is in progress")      
 
     def navigate_to_agreement(self):
-        button_agrmnt=self.browser.execute_script("if (!window.__cfRLUnblockHandlers) return false; moveToStep(3)")        
+        self.browser.execute_script("if (!window.__cfRLUnblockHandlers) return false; moveToStep(3)")
+        self.browser.execute_script('$("#accept_terms").trigger("click")')
+        clcik_agrmnt=self.browser.find_element(By.XPATH,"//div//a[@id='btn-sign-agreement' and @class='btn btn-success btn-sm']")
+        clcik_agrmnt.click()
+
+                
+
+    def go_to_basic_details_tab(self):
+        self.browser.execute_script("if (!window.__cfRLUnblockHandlers) return false; moveToStep(1)")
+        
+
+    def check_tab(self):
+        tab1=  self.browser.find_element(By.XPATH,"//div//button[@id='basic-details-trigger']")  
+        if tab1:
+            return tab1.text         
+        else:
+         tab2=  self.browser.find_element(By.XPATH,"//h5[@id='initiateVerificationModalLabel']")  
+         return tab2.text

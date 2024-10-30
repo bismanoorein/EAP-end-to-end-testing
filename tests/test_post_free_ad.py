@@ -1,16 +1,18 @@
 import time
+from turtle import bye
 import pytest
 from selenium import webdriver
 from selenium.webdriver.support import expected_conditions as EC
 from pages.add_property import AddPropertyPage
 from pages.add_property_using_json import AddPropertyJsonPage
 from pages.login_page import LoginPage
+from pages.my_properties import MyPropertiesPage
 from pages.profile_page import ProfilePage
 from tests.driverbasetest import BaseTest
 
 @pytest.mark.usefixtures("setup_and_teardown", "test_data")  
 class TestPostFreeAdONEAP(BaseTest):
-
+    @pytest.mark.order(10)
     def test_add_property_for_normal_user(self,test_data):   
         latest_valid_login = test_data['valid_logindetails'][-1]
         email_address = latest_valid_login['email_address']
@@ -100,7 +102,7 @@ class TestPostFreeAdONEAP(BaseTest):
 
 
 
-
+    @pytest.mark.order(11)
     def test_add_property_by_agent(self,test_data):
         login_page = LoginPage(self.browser)
        
@@ -108,7 +110,7 @@ class TestPostFreeAdONEAP(BaseTest):
         self.browser.execute_script('$("#myModal2").modal("show")')
         
         # Enter email and password        
-        email="Bisma.Noorein@digitsc.in"
+        email="Bisma.Noorein+agent@digitsc.in"
         password = "Test123@"
         login_page.login(email, password)
         time.sleep(5)    
@@ -143,6 +145,8 @@ class TestPostFreeAdONEAP(BaseTest):
         # navigate to Description Tab
         add_prop_residential.save_and_next()
         time.sleep(5)
+        add_prop_residential.accept_i_am_agent()
+
         for Property_detail in test_data['property_details']:
             add_prop_residential.name_title_of_property(Property_detail)
             time.sleep(2)
@@ -180,9 +184,16 @@ class TestPostFreeAdONEAP(BaseTest):
             time.sleep(2)
             add_prop_residential.navigate_to_preview()
             time.sleep(5)
-            add_prop_residential.assert_preview_page()
-        
+            preview_msg=add_prop_residential.assert_preview_page()
+            if preview_msg.find('complete profile') !=-1:
+                print("User profile is not complete")
+            else:
+                add_prop_residential.submit_property() 
+                time.sleep(2)
+                add_prop_residential.assert_submit_successfully  
 
+        
+    @pytest.mark.order(12)
     def test_location_tab_with_valid_fields(self,test_data):
         latest_valid_login = test_data['valid_logindetails'][-1]
         email_address = latest_valid_login['email_address']
@@ -219,4 +230,44 @@ class TestPostFreeAdONEAP(BaseTest):
         add_prop_residential.save_and_next()
         time.sleep(5)
         
- 
+    @pytest.mark.order(13)    
+    def test_edit_drafted_property(self,test_data):
+        login_page = LoginPage(self.browser)
+       
+        time.sleep(5)
+        self.browser.execute_script('$("#myModal2").modal("show")')
+        
+        # Enter email and password        
+        email="Bisma.Noorein+agent@digitsc.in"
+        password = "Test123@"
+        login_page.login(email, password)
+        
+        time.sleep(5)  # Assuming you need a delay for the login process to complete   
+        draft_prop=MyPropertiesPage(self.browser)
+        add_prop_residential=AddPropertyJsonPage(self.browser)
+        
+
+        browser=self.browser
+        url=browser.current_url
+        draft_url = url + "properties/draft"
+        draft_prop.navigates_to_draft(draft_url)
+        time.sleep(3)
+        add_prop_residential.navigate_to_yield()
+        for Property_detail in test_data['property_details']:      
+          add_prop_residential.yield_tab(Property_detail)
+          add_prop_residential.navigate_to_package()
+          add_prop_residential.package_tab(Property_detail)
+          add_prop_residential.navigate_to_preview()
+          
+          time.sleep(5)
+          preview_msg=add_prop_residential.assert_preview_page()
+          if preview_msg.find('complete profile') !=-1:
+               print("User profile is not complete")
+          else:
+               add_prop_residential.submit_property() 
+               time.sleep(2)
+               add_prop_residential.assert_submit_successfully  
+
+
+        
+        

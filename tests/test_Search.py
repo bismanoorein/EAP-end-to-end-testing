@@ -13,7 +13,7 @@ from tests.driverbasetest import BaseTest
   
   
 class TestSearch(BaseTest):
-    
+    @pytest.mark.order(14)
     def test_search_property_in_london(self):
         search_in_london=Search(self.browser)
         city_name="London"

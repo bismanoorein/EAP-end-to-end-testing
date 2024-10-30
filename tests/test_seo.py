@@ -10,7 +10,7 @@ from tests.conftest import prelogin_urls
 
 @pytest.mark.usefixtures("setup_and_teardown","prelogin_urls")
 class TestSEOTask(BaseTest): 
-
+    @pytest.mark.order(15)
     #@pytest.mark.usefixtures("setup_and_teardown","prelogin_urls")
     def test_check_titles(self,prelogin_urls):
          filename = 'page_titles.csv'
@@ -29,7 +29,7 @@ class TestSEOTask(BaseTest):
              
              seo_page.check_forms(url)   
          
-
+    @pytest.mark.order(16)
     def test_resendform(self,prelogin_urls):     
          browser = self.browser                              
          for url in prelogin_urls['prelogin_pages']:
@@ -47,7 +47,7 @@ class TestSEOTask(BaseTest):
                    print("No forms found on the page.")               
             except NoSuchElementException:
                print("No forms found on the page.")
-           
+    @pytest.mark.order(17)       
     def test_canonicals(self,prelogin_urls):
             browser=self.browser
                 # List to hold report data
@@ -63,7 +63,7 @@ class TestSEOTask(BaseTest):
                except:
                   # If no canonical link is found, print a message
                     print("No canonical link found")   
-            
+    @pytest.mark.order(18)        
     def test_page_load_time(self,prelogin_urls):
                  start_time=time.time()
 
@@ -79,7 +79,7 @@ class TestSEOTask(BaseTest):
 
                     # You can also include this in your test assertion or report
                  assert page_load_time < 5, f"Page load time is too high: {page_load_time:.2f} seconds"
-
+    @pytest.mark.order(19)
     def test_landing_page_properties(self):
          browser=self.browser
          # get all href links

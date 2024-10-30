@@ -8,10 +8,10 @@ from pages.register_page import RegisterPage
 from tests.driverbasetest import BaseTest
 from tests.conftest import setup_and_teardown
 from pages.login_page import LoginPage
-
+from selenium.common.exceptions import NoSuchElementException
 @pytest.mark.usefixtures("setup_and_teardown", "test_data")  
-class TestProfile(BaseTest):    
-    
+class TestProfile(BaseTest):  
+     @pytest.mark.order(8)     
      def test_profile_page_for_normal_user(self,test_data):   
         latest_valid_login = test_data['valid_logindetails'][-1]
         email_address = latest_valid_login['email_address']
@@ -57,7 +57,7 @@ class TestProfile(BaseTest):
         profile_page.go_to_next_page()        
         
 
-
+     @pytest.mark.order(9)
      def test_profile_page_for_agent_user(self,test_data):   
         latest_valid_login = test_data['valid_agent_logindetails'][-1]
         email_address = latest_valid_login['email_address']
@@ -85,25 +85,44 @@ class TestProfile(BaseTest):
              nationality=test_profile['nationality']
                      
         # Enter profile details using data loaded from JSON
-        time.sleep(3)        
-        profile_page.input_details()  
-        profile_page.verify_phone_number()    # Enter phone number and verify
-        profile_page.select_place_of_birth(nationality) #Add nationality
-        time.sleep(3)
-        profile_page.accept_cookies() 
-        profile_page.upload_files(id_file,address_proof_file)  #upload address and Id proof 
-        time.sleep(2)
-        profile_page.company_details()
-        time.sleep(2)      
-        profile_page.location_details(country,state,city,flat,street,zip)
+        time.sleep(3)  
+          
+        tab=profile_page.check_tab()
+        if tab=='1 Basic Details':    
+           profile_page.input_details()  
+           profile_page.verify_phone_number()    # Enter phone number and verify
+           profile_page.select_place_of_birth(nationality) #Add nationality
+           time.sleep(3)
+           profile_page.accept_cookies() 
+           profile_page.upload_files(id_file,address_proof_file)  #upload address and Id proof 
+           time.sleep(2)
+           profile_page.company_details()
+           time.sleep(2)      
+           profile_page.location_details(country,state,city,flat,street,zip)
+    
+           
+           time.sleep(3)  # wait to enter address
+           
+           profile_page.save_details()
+           time.sleep(3)
+           profile_page.pop_up_ok()       
+           profile_page.go_to_next_page()
+           time.sleep(2)
+           profile_page.initiate_verification()    
+           profile_page.pop_up_ok() 
+           profile_page.navigate_to_agreement()
+        else :
+           tab=='Identity Verification'
+           print(" Basic Details has been submitted by User")
+           profile_page.initiate_verification()
+           
+           profile_page.navigate_to_agreement()
+           window_handles = profile_page.browser.window_handles
+           profile_page.browser.switch_to.window(window_handles[1])
+
+
+               
+            
+
         
-        time.sleep(3)  # wait to enter address
-        profile_page.save_details()
-        time.sleep(3)
-        profile_page.pop_up_ok()       
-        profile_page.go_to_next_page()
-        time.sleep(2)
-        profile_page.initiate_verification()     
-        profile_page.navigate_to_agreement()
-       
        

@@ -1,5 +1,6 @@
 from datetime import datetime
 import time
+import pytest
 from selenium.webdriver.chrome.webdriver import WebDriver
 from selenium.webdriver.common.keys import Keys
 from selenium import webdriver
@@ -14,6 +15,7 @@ from utilities.util import generate_email_with_time_stamp
 
 
 class TestRegister(BaseTest):
+   @pytest.mark.order(1)
    def test_register_with_all_fields(self):  
       signup=RegisterPage(self.browser)
       agent_account=False     
@@ -34,7 +36,7 @@ class TestRegister(BaseTest):
       assert sucsmsg.is_displayed()
       time.sleep(3)
        
-   
+   @pytest.mark.order(2)
    def test_register_as_external_agent(self):  
       signup=RegisterPage(self.browser)
       agent_account=True
@@ -52,7 +54,7 @@ class TestRegister(BaseTest):
       # Assert
       assert sucsmsg.is_displayed()
       time.sleep(3)
-
+   @pytest.mark.order(3)
    def test_register_as_referral(self):  
       signup=RegisterPage(self.browser)
       signup.signup_form_refrral()     
@@ -64,11 +66,9 @@ class TestRegister(BaseTest):
 
 
    def test_register_with_empty_fields(self):  
-      #signup=RegisterPage(self.browser)
-      #signup.signup_form()     
-      #time.sleep(3)
       self.browser.execute_script('$("#signupModal").modal("show")')       
       self.browser.execute_script('$("#sign-up-btn").trigger("click")')
+      time.sleep(3)
       assert self.browser.find_element(By.ID, "fname-error").is_displayed
       assert self.browser.find_element(By.ID, "lname-error").is_displayed
       assert self.browser.find_element(By.ID, "email2-error").is_displayed
@@ -81,7 +81,8 @@ class TestRegister(BaseTest):
       signup_url=self.browser.current_url +"auser/register" 
       self.browser.get(signup_url)
       self.browser.execute_script('$("#signupModal").modal("show")')       
-      self.browser.execute_script('$("#sign-up-btn").trigger("click")')
+      self.browser.execute_script('$("#btn-register").trigger("click")')
+      time.sleep(3)
       assert self.browser.find_element(By.ID, "fname-error").is_displayed
       assert self.browser.find_element(By.ID, "lname-error").is_displayed
       assert self.browser.find_element(By.ID, "email-error").is_displayed

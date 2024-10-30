@@ -12,6 +12,9 @@ from selenium.common.exceptions import NoSuchElementException
 from utilities.util import availability_date, create_dob,generate_random_phone_number, upload_files
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import ElementNotInteractableException
+from selenium.common.exceptions import ElementClickInterceptedException
+from selenium.common.exceptions import TimeoutException
 from selenium import webdriver
 
 
@@ -69,7 +72,7 @@ class AddPropertyJsonPage:
         self.add_amenity_button=(By.XPATH,"//div[@class='input-group mb-3']//button[@id='add_amenities']")
 
         # Locators of yield tab
-        self.yield_box=(By.XPATH,"//input[@class='yield']")
+        self.yield_box=(By.XPATH,"//div//input[@class='yield']")
         self.yield_value_field=(By.XPATH,"//input[@id='yield_value']")
 
         # Locators on docs tab
@@ -83,7 +86,12 @@ class AddPropertyJsonPage:
         self.consent_checkbox=(By.XPATH,"//input[@class='pltfrms_consent' and @id='pltfrms_consent']")
 
         # Locators on preview page
-        self.alert_msg=(By.XPATH,"//div[@class='col-12']//p[@class='alert alert-warning']")
+        self.alert_msg_to_submit_property=(By.XPATH,"//div[@class='col-12']//p[@class='alert alert-warning']")
+        self.alert_msg_to_complete_profile=(By.XPATH,"")
+        self.accept_term_chk=(By.XPATH,"//div/input[@id='accept_terms']")
+        self.submit=(By.CSS_SELECTOR,".btn btn-warning btn-rounded m-2 sticky-button-submit")
+        self.submit_button=(By.XPATH,"//div//button[@id='submit-property-button']")
+        self.submit_popup=(By.XPATH,"//p[contains(text(), 'submitted')]")
 
     def open(self):
         self.browser.get(self.url)
@@ -141,16 +149,17 @@ class AddPropertyJsonPage:
     def accept_cookies(self):
          self.browser.find_element(*self.cookies).click()
 
-    def name_title_of_property(self,property_details):
-        
-        
+    def name_title_of_property(self,property_details):      
         prop_title=WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.title))  
         time.sleep(3)       
         prop_title.click()
         
         time.sleep(2)
+        # Select a random title from the titles array
+        random_title = random.choice(property_details['titles'])
         #self.browser.find_element(*self.title).send_keys(property_details['title'])        
-        prop_title.send_keys(property_details['title'])
+        #prop_title.send_keys(property_details['title'])
+        prop_title.send_keys(random_title)
         
    
     def save_and_next(self):
@@ -164,11 +173,18 @@ class AddPropertyJsonPage:
         self.browser.execute_script("getDynamicSection('media-tab','')")        # navigating to media tab  
 
     def navigate_to_amenities(self):
-        self.browser.execute_script("getDynamicSection('amenities-tab','')")        # navigating to media tab     
+        self.browser.execute_script("getDynamicSection('amenities-tab','')")        # navigating to media tab   
+
+    def accept_i_am_agent(self) :
+         try:
+              agent_chk_box=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.agent_box))
+              self.browser.execute_script('arguments[0].click()', agent_chk_box)  
+         except TimeoutError:
+              print("User is not an agent")         
 
     def add_description_tab_details(self, Property_details):
-        agent_chk_box=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.agent_box))
-        self.browser.execute_script('arguments[0].click()', agent_chk_box)
+        #agent_chk_box=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.agent_box))
+        #self.browser.execute_script('arguments[0].click()', agent_chk_box)
         desc=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.description))
         desc.click()
         desc.send_keys(Property_details['description'])
@@ -206,13 +222,18 @@ class AddPropertyJsonPage:
         self.browser.execute_script('arguments[0].click()', yes_min_offer_button)
        
     def listing_tab(self,property_details): 
-         # Add WebDriverWait with expected conditions
-        select_structure_type = WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.structure_type))
-        time.sleep(3)
-        structure_dropdown = Select(select_structure_type)        
-        structure_dropdown.select_by_value('1')
-
-       
+        try:
+            # Add WebDriverWait with expected conditions
+            select_structure_type = WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.structure_type))
+            time.sleep(3)
+            structure_dropdown = Select(select_structure_type)        
+            structure_dropdown.select_by_value('1')
+        except TimeoutException:
+            select_structure_type = WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.find_element(By.XPATH,"//div//select[@class='form-select valid'  and @id='lstStructureType']"))
+            )
+            time.sleep(3)
+            structure_dropdown = Select(select_structure_type)        
+            structure_dropdown.select_by_value('2')
         # Select bedrooms
         select_bedrooms = WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.bedroom))
         bedroom_dropdown = Select(select_bedrooms)
@@ -278,27 +299,40 @@ class AddPropertyJsonPage:
         except NoSuchElementException:
             print("Image not uploaded successfully")   
 
-    def amenities_tab(self,property_details):    
-        addmore_text =WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.custom_amenities))
-        time.sleep(3)
-        addmore_text.click()
-        type_field=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.input_field_amenity))
-        type_field.send_keys(property_details['amenities'])
-        time.sleep(2)
-        add_button=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.add_amenity_button))
-        add_button.click()
+    def amenities_tab(self,property_details):  
+        try:
         
+            addmore_text =WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.custom_amenities))
+            time.sleep(3)
+            addmore_text.click()
+            check_amenity_popup=self.browser.find_element(By.XPATH,"//div//h5[@id='myModalLabel1']") 
+            if check_amenity_popup:                 
+                type_field=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.input_field_amenity))
+                type_field.send_keys(property_details['amenities'])
+                time.sleep(2)
+                add_button=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.add_amenity_button))
+                add_button.click()
+        except (ElementNotInteractableException, TimeoutException):
+                checkboxes =WebDriverWait(self.browser,10).until(EC.presence_of_all_elements_located(self.amenities_list))
+                time.sleep(3)
+                random_checkbox = random.choice(checkboxes)
+                self.browser.execute_script("arguments[0].checked = true;", random_checkbox)
+                time.sleep(2)
         
     def navigate_to_yield(self):
+        time.sleep(2)
         self.browser.execute_script("getDynamicSection('yield-tab','')")
        
     def yield_tab(self,property_details):   
         checkbox_yield_yes=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.yield_box))
-        checkbox_yield_yes.click()
-        time.sleep(2)
-        yield_val=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.yield_value_field))
-        yield_val.send_keys(property_details['yield'])
-    
+        try:
+            self.browser.execute_script('arguments[0].click()',checkbox_yield_yes)
+            time.sleep(2)
+            yield_val=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.yield_value_field))
+            yield_val.send_keys(Keys.CONTROL+ 'a')
+            yield_val.send_keys(property_details['yield'])
+        except ElementClickInterceptedException:
+             accept_popup=self.browser.find_element(By.XPATH,"")
     def navigate_to_docs(self):
         self.browser.execute_script("getDynamicSection('docs-tab','')")
 
@@ -324,6 +358,25 @@ class AddPropertyJsonPage:
         self.browser.execute_script("getDynamicSection('preview-tab','')")
 
     def assert_preview_page(self):
-        alert=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.alert_msg))
-        assert alert.is_displayed
-        print(alert.text)
+        try:
+            alert=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.alert_msg_to_submit_property))
+            assert alert.is_displayed()
+            print(alert.text)
+            return alert.text
+        except NoSuchElementException:
+             alert=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.alert_msg_to_complete_profile))
+             assert alert.is_displayed()
+             print("User Profile is not complete")
+             return alert.text
+    def submit_property(self):
+         accept_terms=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.accept_term_chk))         
+         self.browser.execute_script('arguments[0].click()', accept_terms) 
+         submit_button=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.submit_button)) 
+         self.browser.execute_script('arguments[0].click()', submit_button)
+         
+    def assert_submit_successfully(self):
+         try:
+            alert=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.submit_popup))
+            assert alert.is_displayed()
+         except NoSuchElementException:
+              print(" Not submitted successfully")     

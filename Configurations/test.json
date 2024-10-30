@@ -23,11 +23,27 @@
         {
             "email_address": "bisma.test+2024_10_28_19_58_43@gmail.com",
             "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2024_10_29_00_10_47@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2024_10_29_19_04_29@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2024_10_29_19_20_58@gmail.com",
+            "password": "Auto123@"
         }
     ],
     "valid_agent_logindetails": [
         {
             "email_address": "bisma.test+2024_10_28_16_49_39@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2024_10_29_19_32_24@gmail.com",
             "password": "Auto123@"
         }
     ],
@@ -69,6 +85,18 @@
         {
             "email_address": "bisma.test+2024_10_28_19_59_09+referral@gmail.com",
             "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2024_10_29_17_57_04+referral@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2024_10_29_19_04_54+referral@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2024_10_29_19_21_24+referral@gmail.com",
+            "password": "Auto123@"
         }
     ],
     "profile_details": [
@@ -87,18 +115,29 @@
     ],
     "property_details": [
         {
-            "title": " This Property Added Through Automation",
-            "description": "A truly one of a kind property, first time on the market.is unique house was rebuilt after the second world war as it was bombed during the blitz! Huge potential to refurbish and renovate throughout, 170 SQ Metres of accommodation over two floors. Superbly located close to transport links and high street shops,restaurants and cafes. Viewing via sole agents Armford Estates.",
-            "asking_price": "5000000",
-            "minimum_price": "4000000",
+            "titles": [
+                "Luxurious Seaside Villa with Private Beach",
+                "Charming Cottage in the Heart of the Countryside",
+                "Modern Apartment in Downtown City Center",
+                "Spacious Family Home with Large Backyard",
+                "Elegant Townhouse Near Historic District",
+                "Cozy Studio Apartment with City Views",
+                "Contemporary Bungalow with Garden Oasis",
+                "Stunning Mountain Retreat with Hiking Trails",
+                "Stylish Loft with Exposed Brick and High Ceilings",
+                "Renovated Historic Home with Original Features"
+            ],
+            "description": "An exquisite penthouse offering panoramic views of the city skyline. This contemporary residence is perfect for urban professionals or families looking for modern living in the heart of the city.An exquisite penthouse offering panoramic views of the city skyline. This contemporary residence is perfect for urban professionals or families looking for modern living in the heart of the city.",
+            "asking_price": "7500000",
+            "minimum_price": "7000000",
             "auto_accept_offer": true,
             "platforms_listed": false,
-            "structure_type": "Apartment",
-            "bedroom": "5",
-            "bathroom": "6",
-            "amenities": "Others",
-            "yield": 5.5,
-            "commission": 2.5
+            "structure_type": "Penthouse",
+            "bedroom": "4",
+            "bathroom": "4",
+            "amenities": "Private Terrace, Gym Access, Swimming Pool",
+            "yield": 6.0,
+            "commission": 3.0
         }
     ],
     "prelogin_pages": [
