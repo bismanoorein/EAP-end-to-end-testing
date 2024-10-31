@@ -126,7 +126,7 @@ class TestProfile(BaseTest):
 
 
      def test_delete_user_profile(self,test_data):
-         latest_valid_login = test_data['valid_logindetails'][-1]
+         latest_valid_login = test_data['valid_agent_logindetails'][-1]
          email_address = latest_valid_login['email_address']
          password = latest_valid_login['password']          
                
