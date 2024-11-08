@@ -67,27 +67,27 @@ class RegisterPage:
         time.sleep(3)
          
         # add entry in test.json file fow login details
-    def append_test_json_file(self, email,agent_account,password):            
-          new_valid_login =  {
+    def append_test_json_file(self, email,password,agent_account):            
+        new_valid_login =  {
                             'email_address': email,
                             'password': password
                              }
-          try:
-              with open('configurations/test.json', 'r') as file:
+        try:
+                with open('configurations/test.json', 'r') as file:                    
                     data = json.load(file)
-          except FileNotFoundError:            
-                data = {
+        except FileNotFoundError:                    
+          data = {
                         "valid_logindetails": []    
                         }
            # Append new login details to respective lists of users 
-          if agent_account:        
+        if agent_account:        
             data['valid_agent_logindetails'].append(new_valid_login)            
-          else:
+        else:
                 data['valid_logindetails'].append(new_valid_login)    
 
                 # Write updated data back to JSON
-                with open('configurations/test.json', 'w') as file:
-                  json.dump(data, file, indent=4)
+        with open('configurations/test.json', 'w') as file:                
+                json.dump(data, file, indent=4)
        
     #  signup form for Referral agent
     def signup_form_refrral(self,email,password):  

@@ -125,10 +125,11 @@ class TestProfile(BaseTest):
            profile_page.browser.switch_to.window(window_handles[1])
 
 
-     def test_delete_user_profile(self,test_data):
+     def test_delete_user_agent_profile(self,test_data):
          latest_valid_login = test_data['valid_agent_logindetails'][-1]
          email_address = latest_valid_login['email_address']
-         password = latest_valid_login['password']          
+         password = latest_valid_login['password'] 
+         agent_account=True         
                
          # Perform login
          
@@ -145,9 +146,18 @@ class TestProfile(BaseTest):
             delete_profile=ProfilePage(self.browser)
             delete_profile.navigates_to_profile(profile_url)
             delete_profile.delete_profile(password)
-            delete_profile.delete_test_json_user(email_address,password)                    
+            time.sleep(2)            
+            delete_profile.delete_test_json_user(email_address,password,agent_account)   
+                             
          else: 
              print("User Not logged in due to validation error. Please check output")
 
         
        
+     def test_delete_data(self,test_data):
+        latest_valid_login = test_data['valid_logindetails'][-1]
+        email_address = latest_valid_login['email_address']
+        password = latest_valid_login['password'] 
+        agent_account=False         
+        delete_profile=ProfilePage(self.browser)
+        delete_profile.delete_test_json_user(email_address,password,agent_account)   

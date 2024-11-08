@@ -141,7 +141,7 @@ class ProfilePage:
                   flat_number_input.send_keys(flat_number)
             except TimeoutException:            
               
-                self.flat_number=(By.XPATH,"//input[@class='form-control id-location' and @id='formatted_address_1']")
+                self.flat_number=(By.XPATH,"//input[@id='formatted_address_1' and @name='address']")
                 try:                
                     flat_number_input = WebDriverWait(self.browser, 10).until(
                     EC.presence_of_element_located(self.flat_number)
@@ -277,20 +277,23 @@ class ProfilePage:
         
     def delete_profile(self,password):
         select_reason=self.browser.find_element(By.XPATH,"//input[@id='radio1']")    
-        self.browser.execute_script('arguments[0].click()', select_reason)   
+        self.browser.execute_script('arguments[0].click()', select_reason) 
+        time.sleep(2)  
         delete_button=  self.browser.find_element(By.XPATH,"//div//button[@class='btn-danger btn check-val']")
         self.browser.execute_script('arguments[0].click()', delete_button)
+        time.sleep(2)
         alert_warning=self.browser.find_element(By.XPATH,"//div//button[@class='swal2-confirm swal2-styled swal2-default-outline']")
         alert_warning.click()
-
+        time.sleep(2)
         del_pswrd_input=self.browser.find_element(By.XPATH,"//div//input[@id='ask_del_pwd']")  
         del_pswrd_input.send_keys(password)
         submit_button=self.browser.find_element(By.XPATH,"//div//button[@id='ask_del_pwd_btn']")    
         self.browser.execute_script('arguments[0].click()', submit_button)
+        time.sleep(3)
 
 
-    def delete_test_json_user(self, email,agent_account,password):            
-          new_valid_login =  {
+    def delete_test_json_user(self, email,password,agent_account):            
+          deleted_user_login =  {
                             'email_address': email,
                             'password': password
                              }
@@ -303,11 +306,11 @@ class ProfilePage:
                         }
            # Append new login details to respective lists of users 
           if agent_account:        
-            data['valid_agent_logindetails'].remove(new_valid_login)            
+            data['valid_agent_logindetails'].remove(deleted_user_login)            
           else:
-                data['valid_logindetails'].remove(new_valid_login)    
+            data['valid_logindetails'].remove(deleted_user_login)   
 
-                # Write updated data back to JSON
-                with open('configurations/test.json', 'w') as file:
+         # Write updated data back to JSON
+          with open('configurations/test.json', 'w') as file:
                   json.dump(data, file, indent=4)
        

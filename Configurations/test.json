@@ -29,26 +29,17 @@
             "password": "Auto123@"
         },
         {
-            "email_address": "bisma.test+2024_10_29_19_20_58@gmail.com",
-            "password": "Auto123@"
+            "email_address": "bisma.noorein@digitsc.in",
+            "password": "Test123@"
         }
     ],
     "valid_agent_logindetails": [
         {
-            "email_address": "bisma.test+2024_10_28_16_49_39@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2024_10_29_19_32_24@gmail.com",
-            "password": "Auto123@"
+            "email_address": false,
+            "password": "bisma.test+2024_11_05_11_23_11@gmail.com"
         }
     ],
-    "invalid_logindetails": [
-        {
-            "email_address": "bisma.test@gmail.com",
-            "password": "Tes123("
-        }
-    ],
+    "invalid_logindetails": [],
     "valid_referral_logindetails": [
         {
             "email_address": "bisma.test+2024_10_28_11_36_22+agent@gmail.com",

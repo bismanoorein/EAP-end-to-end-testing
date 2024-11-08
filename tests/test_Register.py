@@ -16,7 +16,7 @@ from utilities.util import generate_email_with_time_stamp
 
 class TestRegister(BaseTest):
    @pytest.mark.order(1)
-   def test_register_with_all_fields(self):  
+   def test_register_as_user_with_all_fields(self):  
       signup=RegisterPage(self.browser)
       agent_account=False  
       new_email=generate_email_with_time_stamp()  
@@ -46,7 +46,7 @@ class TestRegister(BaseTest):
       new_email=generate_email_with_time_stamp()
       password='Auto123@'
       signup.signup_form(agent_account,new_email,password) 
-      signup.append_test_json_file(agent_account,new_email,password)           
+      signup.append_test_json_file(new_email,password,agent_account)           
    
       #asserting that the browser title is correct
       title= self.browser.title

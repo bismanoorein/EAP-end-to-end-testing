@@ -9,6 +9,9 @@ from typing import Self
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.action_chains import ActionChains 
 from selenium.common.exceptions import NoSuchElementException
+from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import TimeoutException
+
 from utilities.util import availability_date, create_dob,generate_random_phone_number, upload_files
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -36,8 +39,8 @@ class AddPropertyPage:
         # Locators of description tab
         self.title=(By.XPATH,"//input[@name='txtTitle' and @id='txtTitle']")
         #self.description=(By.XPATH, "//div[@class='note-editable']")
-        self.description=(By.XPATH,"//div[@class='mytooltip w-100']//*[@id='txtDescription' and @placeholder='Description']")
-        self.prop_status=(By.ID, "hotoffer_text")
+        self.description=(By.XPATH,"//div//*[@id='txtDescription' and @placeholder='Description']")
+        self.prop_status=(By.XPATH, "//div//select[@id='hotoffer_text' or @id='property_status']")
         self.prop_ownership=(By.XPATH,"//div[@id='slidingDiv']//input[@id='free_hold']")
         self.shared=(By.ID,"no_shared")
         self.asking_price=(By.XPATH, "//input[@id='txtPrice']")
@@ -47,7 +50,7 @@ class AddPropertyPage:
         self.accept_offer_less_than_min_price=(By.ID,"yes_min_offer")
 
         # Locators of listing tab
-        self.structure_type=(By.ID, "lstStructureType")
+        self.structure_type=(By.XPATH, "//div//select[@id='lstStructureType']")
         self.carpet_area=(By.ID, "txtSizeNumber")
         self.completed_yr =(By.ID, "lstYear")
         self.bedroom= (By.ID, "txtBedrooms")
@@ -137,7 +140,12 @@ class AddPropertyPage:
         select_prop = WebDriverWait(self.browser, 10).until(EC.element_to_be_clickable((By.ID, "listing-type-residential")))
         self.browser.execute_script('arguments[0].click()', select_prop)
         # self.browser.find_element(*self.property_type).click()
-         
+
+    def select_prop_type(self,type):
+        select_prop = WebDriverWait(self.browser, 10).until(EC.presence_of_all_elements_located((By.XPATH, "//div[@class='card shadow listing-type-card']")))
+        select_type = Select(select_prop)
+        self.browser.execute_script('arguments[0].click()', select_type.deselect_by_visible_text(type))
+        # self.browser.find_element(*self.property_type).click()     
     def accept_cookies(self):
          self.browser.find_element(*self.cookies).click()
 
@@ -173,7 +181,7 @@ class AddPropertyPage:
               self.browser.execute_script('arguments[0].click()', agent_box)
         except NoSuchElementException:
             print("This user is not an agent") 
-
+        
         self.browser.find_element(*self.description).click()
         time.sleep(2)
         # self.browser.find_element(*self.description).send_keys("This 1,523 square foot single-family home has 3 bedrooms and 3.0 bathrooms. It is located at 3991 Bleacher Ave, Burbank, California.” Way too short. Only includes basic information.  The property description is repetitive, as it contains data already available to a reader in the property information area.")
@@ -255,57 +263,64 @@ class AddPropertyPage:
         current_day = date.today
         current_month = date.strftime('%b')  # 'Jan', 'Feb', etc.
         current_year = date.year
-        #self.browser.find_element(self.availability).click()
-        input_date=WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.availability))         
-        #input_date.send_keys(date)
-        input_date.click()
-
-        # Wait for the month dropdown to be present and select the desired month
-        month_dropdown = WebDriverWait(self.browser, 10).until(
-            EC.presence_of_element_located((By.CLASS_NAME, "ui-datepicker-month"))
-        )
-        month_select = Select(month_dropdown)
-        month_select.select_by_visible_text(current_month)  # Replace 'Jul' with the desired month
-
-        # Wait for the year dropdown to be present and select the desired year
-        '''year_dropdown = WebDriverWait(self.browser, 10).until(
-            EC.presence_of_element_located((By.CLASS_NAME, "ui-datepicker-year"))
-        )
-        year_select = Select(year_dropdown)
-        year_select.select_by_visible_text(current_year)  # Replace '2024' with the desired year'''
-
-        # Select the desired day
-        day = WebDriverWait(self.browser, 10).until(
-            EC.element_to_be_clickable((By.XPATH, "//td[@class=' ui-datepicker-days-cell-over  ui-datepicker-today']"))  # select current day
-        )
-        time.sleep(2)
-        day.click()
-
-
-
-        external_field=WebDriverWait(self.browser,10).until(EC.visibility_of_element_located(self.external_info))
-        external_field.send_keys("Extra information")
-       # Wait for property visit modal button to be clickable and trigger click event
-        visit_modal_button = WebDriverWait(self.browser, 10).until(EC.element_to_be_clickable((By.ID, "btn-property-visit-modal")))
-        self.browser.execute_script('arguments[0].click()', visit_modal_button)
-
-       # Wait for input fields for start time and end time to be present and set values
-        start_time_input = WebDriverWait(self.browser, 10).until(EC.presence_of_element_located((By.CSS_SELECTOR, "input[name^='start_time']"))
-          )
-        self.browser.execute_script('arguments[0].value = "11:00"', start_time_input)
-
-        end_time_input = WebDriverWait(self.browser, 10).until(EC.presence_of_element_located((By.CSS_SELECTOR, "input[name^=\'end_time\']"))
-          )
-        self.browser.execute_script('arguments[0].value = "15:00"', end_time_input)     
+        try:
+           input_date=WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.availability))  
+           if input:                       
         
-        #self.browser.find_element(By.XPATH,"//div[@class='copy-days']//input[@value='SUNDAY']").click()    # mark checkbox sunday for same slot availablity
-        self.browser.execute_script('$("#btn-save-slots").trigger("click")')  # save slots
-      
-        self.browser.execute_script('$(".swal-button--confirm").trigger("click")') # Click ok on popup
-        time.sleep(2)
-        self.browser.execute_script('$(".swal-button--confirm").trigger("click")')
-        #self.browser.find_element(self.close_slot).click()  # close property visit model
-    
+                #self.browser.find_element(self.availability).click()
+            # input_date=WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.availability))         
+                #input_date.send_keys(date)
+                input_date.click()
+
+                # Wait for the month dropdown to be present and select the desired month
+                month_dropdown = WebDriverWait(self.browser, 10).until(
+                    EC.presence_of_element_located((By.CLASS_NAME, "ui-datepicker-month"))
+                )
+                month_select = Select(month_dropdown)
+                month_select.select_by_visible_text(current_month)  # Replace 'Jul' with the desired month
+
+                # Wait for the year dropdown to be present and select the desired year
+                '''year_dropdown = WebDriverWait(self.browser, 10).until(
+                    EC.presence_of_element_located((By.CLASS_NAME, "ui-datepicker-year"))
+                )
+                year_select = Select(year_dropdown)
+                year_select.select_by_visible_text(current_year)  # Replace '2024' with the desired year'''
+
+                # Select the desired day
+                day = WebDriverWait(self.browser, 10).until(
+                    EC.element_to_be_clickable((By.XPATH, "//td[@class=' ui-datepicker-days-cell-over  ui-datepicker-today']"))  # select current day
+                )
+                time.sleep(2)
+                day.click()
+
+                external_field=WebDriverWait(self.browser,10).until(EC.visibility_of_element_located(self.external_info))
+                external_field.send_keys("Extra information")
+            # Wait for property visit modal button to be clickable and trigger click event
+                visit_modal_button = WebDriverWait(self.browser, 10).until(EC.element_to_be_clickable((By.ID, "btn-property-visit-modal")))
+                self.browser.execute_script('arguments[0].click()', visit_modal_button)
+
+            # Wait for input fields for start time and end time to be present and set values
+                start_time_input = WebDriverWait(self.browser, 10).until(EC.presence_of_element_located((By.CSS_SELECTOR, "input[name^='start_time']"))
+                )
+                self.browser.execute_script('arguments[0].value = "11:00"', start_time_input)
+
+                end_time_input = WebDriverWait(self.browser, 10).until(EC.presence_of_element_located((By.CSS_SELECTOR, "input[name^=\'end_time\']"))
+                )
+                self.browser.execute_script('arguments[0].value = "15:00"', end_time_input)     
+                
+                #self.browser.find_element(By.XPATH,"//div[@class='copy-days']//input[@value='SUNDAY']").click()    # mark checkbox sunday for same slot availablity
+                self.browser.execute_script('$("#btn-save-slots").trigger("click")')  # save slots
+            
+                self.browser.execute_script('$(".swal-button--confirm").trigger("click")') # Click ok on popup
+                time.sleep(2)
+                self.browser.execute_script('$(".swal-button--confirm").trigger("click")')
+                #self.browser.find_element(self.close_slot).click()  # close property visit model
+        except TimeoutException:
+                print("This form is for valuation")
+        
+            
+
+         
     def check_media_or_doc(self):
         try:
           id=self.browser.find_element(By.XPATH,"//button[@type='button' and @id='add_file']")    # check if it's media tab or document tab
@@ -443,3 +458,44 @@ class AddPropertyPage:
         alert=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.alert_msg))
         assert alert.is_displayed
         print(alert.text)
+
+    def navigate_to_valuation_form(self):
+        base_url=self.browser.current_url
+        #valuation_page_url=base_url+ 'property-add/valuation/bG9jYXRpb24tdGFi'
+        valuation_page_url=base_url+'valuation-intro'
+        self.browser.get(valuation_page_url)
+
+    def valuation_description(self):
+        try:
+            self.browser.find_element(*self.description).click()
+            time.sleep(2)
+            # self.browser.find_element(*self.description).send_keys("This 1,523 square foot single-family home has 3 bedrooms and 3.0 bathrooms. It is located at 3991 Bleacher Ave, Burbank, California.” Way too short. Only includes basic information.  The property description is repetitive, as it contains data already available to a reader in the property information area.")
+            #time.sleep(2)
+            self.browser.find_element(*self.description).send_keys("An exquisite penthouse offering panoramic views of the city skyline. This contemporary residence is perfect for urban professionals or families looking for modern living in the heart of the city.An exquisite penthouse offering panoramic views of the city skyline. This contemporary residence is perfect for urban professionals or families looking for modern living in the heart of the city.")
+           
+            time.sleep(2)
+            select_status=self.browser.find_element(*self.prop_status)
+            status_dropdown= Select(select_status)
+            status_dropdown.select_by_visible_text("New")             
+            time.sleep(2)
+            self.browser.execute_script('$("#free_hold").trigger("click")')
+            time.sleep(2)
+            self.browser.execute_script('$("#no_shared").trigger("click")')
+        except NoSuchElementException:
+            print("No element found")        
+
+    def free_property_valuation(self):
+        open_free_valuation=self.browser.find_element(By.XPATH,"//div//button[@class='btn btn-warning shadow-sm px-4 mt-3']")
+        name=self.browser.find_element(By.XPATH,"//div//input[@id='username' and @name='username']")
+        email=self.browser.find_element(By.XPATH,"//div//input[@id='EmailId' and @name='email']")
+        submit=self.browser.find_element(By.XPATH,"//div//button[@id='submit_val']")
+        open_free_valuation.click()
+        time.sleep(2)
+        name.click()
+        name.send_keys("Automated Valuation")
+        time.sleep(2)
+        email.click()
+        email.send_keys("sellertest29+automated_valuation@gmail.com")
+        submit.click()
+        time.sleep
+
