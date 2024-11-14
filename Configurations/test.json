@@ -29,60 +29,56 @@
             "password": "Auto123@"
         },
         {
-            "email_address": "bisma.noorein@digitsc.in",
+            "email_address": "bisma.test@gmail.com",
             "password": "Test123@"
         }
     ],
     "valid_agent_logindetails": [
         {
+            "email_address": "bisma.test+2024_11_11_18_02_05@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2024_11_14_14_59_23@gmail.com",
+            "password": "Auto123@"
+        },
+        {
             "email_address": false,
-            "password": "bisma.test+2024_11_05_11_23_11@gmail.com"
+            "password": "bisma.test+2024_11_14_15_10_50@gmail.com"
+        },
+        {
+            "email_address": "bisma.test+2024_11_14_15_14_32@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": false,
+            "password": "bisma.test+2024_11_14_15_20_43@gmail.com"
+        },
+        {
+            "email_address": false,
+            "password": "bisma.test+2024_11_14_15_28_01@gmail.com"
+        },
+        {
+            "email_address": "bisma.test+2024_11_14_15_29_45+Agent@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": false,
+            "password": "bisma.test+2024_11_14_15_40_28@gmail.com"
+        },
+        {
+            "email_address": "bisma.test+2024_11_14_15_41_38+Agent@gmail.com",
+            "password": "Auto123@"
         }
     ],
     "invalid_logindetails": [],
     "valid_referral_logindetails": [
         {
-            "email_address": "bisma.test+2024_10_28_11_36_22+agent@gmail.com",
+            "email_address": "bisma.test+2024_11_14_15_19_20+referral@gmail.com",
             "password": "Auto123@"
         },
         {
-            "email_address": "bisma.test+2024_10_28_11_43_07+agent@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2024_10_28_11_43_07+agent@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2024_10_28_11_43_07+agent@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2024_10_28_11_51_09+agent@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2024_10_28_15_10_13+agent@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2024_10_28_16_44_33+agent@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2024_10_28_19_59_09+referral@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2024_10_29_17_57_04+referral@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2024_10_29_19_04_54+referral@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2024_10_29_19_21_24+referral@gmail.com",
+            "email_address": "bisma.test+2024_11_14_15_21_04+referral@gmail.com",
             "password": "Auto123@"
         }
     ],
@@ -194,4 +190,5 @@
         "https://test.estateagentpower.com/auser/intro",
         "https://test.estateagentpower.com/contact-us"
     ]
+    
 }

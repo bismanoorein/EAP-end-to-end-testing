@@ -21,8 +21,8 @@ from selenium import webdriver
 class AddPropertyJsonPage:
     def __init__(self, driver):
         self.browser = driver
-        self.url = "https://test.estateagentpower.com/property-add/bG9jYXRpb24tdGFi?mode=add"
-        #self.url = "https://staging.estateagentpower.com/property-add/bG9jYXRpb24tdGFi?mode=add"
+        #self.url = "https://test.estateagentpower.com/property-add/bG9jYXRpb24tdGFi?mode=add"
+        self.url = "https://staging.estateagentpower.com/property-add/bG9jYXRpb24tdGFi?mode=add"
         #self.url = "http://estateagentpower.test/property-add/bG9jYXRpb24tdGFi?mode=add"
     
     

@@ -10,18 +10,16 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.common.action_chains import ActionChains 
 from selenium.common.exceptions import NoSuchElementException
 from selenium.common.exceptions import TimeoutException
-from selenium.common.exceptions import TimeoutException
-
-from utilities.util import availability_date, create_dob,generate_random_phone_number, upload_files
+from utilities.util import  create_dob,generate_random_phone_number, upload_files
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium import webdriver
+
 
 
 class AddPropertyPage:
     def __init__(self, driver):
         self.browser = driver
-        self.url = "https://test.estateagentpower.com/property-add/bG9jYXRpb24tdGFi?mode=add"
+        #self.url = "https://test.estateagentpower.com/property-add/bG9jYXRpb24tdGFi?mode=add"
         #self.url = "http://estateagentpower.test/property-add/bG9jYXRpb24tdGFi?mode=add"
     
     
@@ -65,6 +63,9 @@ class AddPropertyPage:
        
         # Locators of Amenities tab  
         self.amenities_list= (By.ID, "amenities_list") 
+        self.submit_button_valuation=(By.XPATH,"//div//button[@id='amenities_submit']")
+        self.swal_msg=(By.XPATH,"//div[@class='swal-modal']//div[@class='swal-text']") 
+        self.okay=(By.XPATH,"//div//button[@class='swal-button swal-button--confirm']")   
 
         # Locators of yield tab
         self.yield_box=(By.XPATH,"//input[@class='yield']")
@@ -83,8 +84,11 @@ class AddPropertyPage:
         # Locators on preview page
         self.alert_msg=(By.XPATH,"//div[@class='col-12']//p[@class='alert alert-warning']")
 
-    def open(self):
-        self.browser.get(self.url)
+    
+    def navigate_to_post_free_add_form(self):
+        base_url=self.browser.current_url
+        add_prop_url=base_url+'property-add/bG9jYXRpb24tdGFi'
+        self.browser.get(add_prop_url)
 
       
    
@@ -461,8 +465,8 @@ class AddPropertyPage:
 
     def navigate_to_valuation_form(self):
         base_url=self.browser.current_url
-        #valuation_page_url=base_url+ 'property-add/valuation/bG9jYXRpb24tdGFi'
-        valuation_page_url=base_url+'valuation-intro'
+        valuation_page_url=base_url+ 'property-add/valuation/bG9jYXRpb24tdGFi'
+        #valuation_page_url=base_url+'valuation-intro'
         self.browser.get(valuation_page_url)
 
     def valuation_description(self):
@@ -499,3 +503,27 @@ class AddPropertyPage:
         submit.click()
         time.sleep
 
+    def media_tab_valuation(self):
+        self.browser.find_element(By.XPATH,"//div//button[@name='property_images']").click()
+        
+        #dropzone= WebDriverWait(self.browser, 10).until(EC.presence_of_element_located((By.XPATH,"//div[@class='dropzone dz-clickable ui-sortable' and @id='myDrop']")))
+        dropzone=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.image_drag_drop_zone))        
+        self.browser.execute_script('arguments[0].click()', dropzone)
+   
+        img_path1 =os.path.abspath(r'C:\\Users\\dell\\VSCode\\property.jpg') # image to be uploaded
+        upload_files(img_path1)
+        time.sleep(5)
+        self.browser.find_element(By.XPATH,"//*[@id='exampleModalCenter']//div//button[@class='btn-close']").click()
+        
+    def submit_valuation(self):
+        submit=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.submit_button_valuation))
+        self.browser.execute_script('arguments[0].click()', submit)
+        time.sleep(2)
+
+    def assert_valuation_form(self):        
+        swal=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.swal_msg))  
+        assert swal.is_displayed
+        print(swal.text)  
+        button_ok=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.okay))  
+        button_ok.click()
+        time.sleep(2)

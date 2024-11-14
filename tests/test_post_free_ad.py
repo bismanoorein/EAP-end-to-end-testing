@@ -25,7 +25,7 @@ class TestPostFreeAdONEAP(BaseTest):
         time.sleep(5)  # Assuming you need a delay for the login process to complete   
 
         add_prop_residential= AddPropertyPage(self.browser)
-        add_prop_residential.open()   
+        add_prop_residential.navigate_to_post_free_add_form()   
 
         time.sleep(5)
 
@@ -111,13 +111,13 @@ class TestPostFreeAdONEAP(BaseTest):
         self.browser.execute_script('$("#myModal2").modal("show")')
         
         # Enter email and password        
-        email="Bisma.Noorein+agent@digitsc.in"
-        password = "Test123@"
+        email="bisma.noorein+agent@digitsc.in"
+        password = "Test123@@"
         login_page.login(email, password)
         time.sleep(5)    
-
+        add_prop=AddPropertyPage(self.browser)
         add_prop_residential= AddPropertyJsonPage(self.browser)
-        add_prop_residential.open()   
+        add_prop.navigate_to_post_free_add_form()   
 
         time.sleep(5)
 
@@ -206,7 +206,7 @@ class TestPostFreeAdONEAP(BaseTest):
         time.sleep(5)  # Assuming you need a delay for the login process to complete   
 
         add_prop_residential= AddPropertyPage(self.browser)
-        add_prop_residential.open() 
+        add_prop_residential.navigate_to_post_free_add_form() 
 
         time.sleep(3)
 
@@ -245,7 +245,7 @@ class TestPostFreeAdONEAP(BaseTest):
         
         time.sleep(5)  # Assuming you need a delay for the login process to complete   
         draft_prop=MyPropertiesPage(self.browser)
-        add_prop_residential=AddPropertyJsonPage(self.browser)
+        add_prop_residential=AddPropertyJsonPage(self.browser)       
         
 
         browser=self.browser

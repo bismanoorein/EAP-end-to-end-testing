@@ -10,9 +10,8 @@ from tests.conftest import prelogin_urls
 
 @pytest.mark.usefixtures("setup_and_teardown","prelogin_urls")
 class TestSEOTask(BaseTest): 
-    @pytest.mark.order(15)
-    #@pytest.mark.usefixtures("setup_and_teardown","prelogin_urls")
-    def test_check_titles(self,prelogin_urls):
+    @pytest.mark.order(15)   
+    def test_check_titles(self,prelogin_urls: time.Any):
          filename = 'page_titles.csv'
          for url in prelogin_urls['prelogin_pages']:
              seo_page = SEOClass(self.browser)
@@ -30,7 +29,7 @@ class TestSEOTask(BaseTest):
              seo_page.check_forms(url)   
          
     @pytest.mark.order(16)
-    def test_resendform(self,prelogin_urls):     
+    def test_resendform(self,prelogin_urls: time.Any):     
          browser = self.browser                              
          for url in prelogin_urls['prelogin_pages']:
             browser.get(url) 
@@ -47,8 +46,9 @@ class TestSEOTask(BaseTest):
                    print("No forms found on the page.")               
             except NoSuchElementException:
                print("No forms found on the page.")
+
     @pytest.mark.order(17)       
-    def test_canonicals(self,prelogin_urls):
+    def test_canonicals(self,prelogin_urls: time.Any):
             browser=self.browser
                 # List to hold report data
             
@@ -62,37 +62,48 @@ class TestSEOTask(BaseTest):
                    print(canonical_link.get_attribute('href'))
                except:
                   # If no canonical link is found, print a message
-                    print("No canonical link found")   
+                    print("No canonical link found")
+
     @pytest.mark.order(18)        
-    def test_page_load_time(self,prelogin_urls):
-                 start_time=time.time()
-
-                 browser=self.browser
-                 browser.get("https://test.estateagentpower.com/")
+    def test_page_load_time(self,prelogin_urls: time.Any):
+            browser=self.browser
+            browser.get("https://test.estateagentpower.com/")
                  
-                 end_time=time.time()             
-                    
-                 page_load_time = end_time-start_time
+              
+            performance_data = browser.execute_script("""
+                    return window.performance.timing; """)
 
-                    # Print the page load time in your test result
-                 print("Page load time is {page_load_time:.2f} seconds")
+                # Calculate page load time
+            page_load_time = performance_data['loadEventEnd'] - performance_data['navigationStart']
 
-                    # You can also include this in your test assertion or report
-                 assert page_load_time < 5, f"Page load time is too high: {page_load_time:.2f} seconds"
+                # Print the page load time
+            print(f"Page load time is {page_load_time / 1000:.2f} seconds")
+
+                # Optionally, assert the page load time
+            assert page_load_time < 5000, f"Page load time is too high: {page_load_time / 1000:.2f} seconds"
+            
+
+
+
+
     @pytest.mark.order(19)
     def test_landing_page_properties(self):
          browser=self.browser
-         # get all href links
+         #self.browser.get('https://test.estateagentpower.com/agency')
+        #  # get all href links
          links=browser.find_elements(By.XPATH,"//*[@class='property-card-img']//a")
          for link in links:
-            prop_url= link.get_attribute("href")              
+          prop_url= link.get_attribute("href") 
+         #prop_url='https://test.estateagentpower.com/agency'           
                    
-            try:
+         try:
                 response = requests.get(prop_url)
+                print(response)
                 if response.status_code == 200:
                     print(f"Link {prop_url} is valid.")
                 else:
                     print(f"Link {prop_url} returned status code {response.status_code}.")
-            except requests.exceptions.RequestException as e:
+         except requests.exceptions.RequestException as e:
                 print(f"Link {prop_url} failed with error: {e}")
 
+         

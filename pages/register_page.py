@@ -2,6 +2,7 @@ import json
 import time
 from selenium.webdriver.common.by import By
 from selenium.common.exceptions import NoSuchElementException
+from selenium.webdriver.common.keys import Keys
 
 from utilities.util import generate_email_with_time_stamp
 
@@ -41,12 +42,17 @@ class RegisterPage:
         self.browser.execute_script('$("#signupModal").modal("show")')     
 
         # enter user firstname and last name  
-        self.browser.find_element(*self.first_name).send_keys("FirstName")      
+        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a')
+        self.browser.find_element(*self.first_name).send_keys("FirstName")    
+        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a')   
         self.browser.find_element(*self.last_name).send_keys("LastName")                    
         
         # enter  email ID, password and confirm password
+        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a') 
         self.browser.find_element(*self.email).send_keys(email)
-        self.browser.find_element(*self.password).send_keys(password)       
+        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a') 
+        self.browser.find_element(*self.password).send_keys(password)  
+        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a')      
         self.browser.find_element(*self.password_confirm).send_keys(password)
 
          # accept terms and conditions    
@@ -67,6 +73,7 @@ class RegisterPage:
         time.sleep(3)
          
         # add entry in test.json file fow login details
+    
     def append_test_json_file(self, email,password,agent_account):            
         new_valid_login =  {
                             'email_address': email,
@@ -83,30 +90,37 @@ class RegisterPage:
         if agent_account:        
             data['valid_agent_logindetails'].append(new_valid_login)            
         else:
-                data['valid_logindetails'].append(new_valid_login)    
+            data['valid_logindetails'].append(new_valid_login)    
 
                 # Write updated data back to JSON
         with open('configurations/test.json', 'w') as file:                
                 json.dump(data, file, indent=4)
-       
-    #  signup form for Referral agent
-    def signup_form_refrral(self,email,password):  
-        time.sleep(3)
-        signup_url=self.browser.current_url +"auser/register" 
-        self.browser.get(signup_url)
-            
 
+     #  signup form for Referral agent
+    
+    
+    def go_to_referral_page(self):
+        signup_url=self.browser.current_url +"auser/register" 
+        self.browser.get(signup_url) 
+        time.sleep(3) 
+
+    #  signup form for Referral agent
+    def signup_form_refrral(self,email,password):                
         #self.browser.execute_script('$("#loginModal").modal("show")')
-        self.browser.execute_script('$("#signupModal").modal("show")')       
+        #self.browser.execute_script('$("#signupModal").modal("show")') 
+        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a')       
         self.browser.find_element(*self.first_name).send_keys("FirstName")     
         time.sleep(1) 
+        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a') 
         self.browser.find_element(*self.last_name).send_keys("LastName")    
                      
         
         time.sleep(1)
+        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a') 
         self.browser.find_element(*self.email_ref).send_keys(email)
-
-        self.browser.find_element(*self.password_ref).send_keys(password)       
+        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a') 
+        self.browser.find_element(*self.password_ref).send_keys(password) 
+        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a')       
         self.browser.find_element(*self.password_confirm_ref).send_keys(password)
         time.sleep(2)
         
@@ -129,28 +143,28 @@ class RegisterPage:
                         # Assert success message is displayed
                 assert sucsmsg.is_displayed()
                 print("Registration successful:", textmsg)                
-
+                if textmsg:
                           #  Make entry in json file as referral agent
-                new_valid_login =  {
-                            'email_address': email,
-                            'password': 'Auto123@'
-                                        }
-                
-                        # Load existing data from JSON
-                try:
-                            with open('configurations/test.json', 'r') as file:
-                                data = json.load(file)
-                except FileNotFoundError:            
-                            data = {
-                            "valid_logindetails": []
+                    new_valid_login =  {
+                                'email_address': email,
+                                'password': 'Auto123@'
+                                            }
                     
-                            }
-                data['valid_referral_logindetails'].append(new_valid_login)    
+                            # Load existing data from JSON
+                    try:
+                                with open('configurations/test.json', 'r') as file:
+                                    data = json.load(file)
+                    except FileNotFoundError:            
+                                data = {
+                                "valid_logindetails": []
+                        
+                                }
+                    data['valid_referral_logindetails'].append(new_valid_login)    
 
-                        # Write updated data back to JSON
-                with open('configurations/test.json', 'w') as file:            
-                            json.dump(data, file, indent=4)
-                break        
+                            # Write updated data back to JSON
+                    with open('configurations/test.json', 'w') as file:            
+                                json.dump(data, file, indent=4)
+                    break        
                                         
          except NoSuchElementException:
                 try:
