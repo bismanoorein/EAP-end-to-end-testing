@@ -1,3 +1,5 @@
+import json
+import os
 import time
 import pytest
 import requests
@@ -10,8 +12,8 @@ from tests.conftest import prelogin_urls
 
 @pytest.mark.usefixtures("setup_and_teardown","prelogin_urls")
 class TestSEOTask(BaseTest): 
-    @pytest.mark.order(15)   
-    def test_check_titles(self,prelogin_urls: time.Any):
+    
+    def test_check_titles(self,prelogin_urls):
          filename = 'page_titles.csv'
          for url in prelogin_urls['prelogin_pages']:
              seo_page = SEOClass(self.browser)
@@ -28,8 +30,8 @@ class TestSEOTask(BaseTest):
              
              seo_page.check_forms(url)   
          
-    @pytest.mark.order(16)
-    def test_resendform(self,prelogin_urls: time.Any):     
+  
+    def test_resendform(self,prelogin_urls):     
          browser = self.browser                              
          for url in prelogin_urls['prelogin_pages']:
             browser.get(url) 
@@ -47,8 +49,8 @@ class TestSEOTask(BaseTest):
             except NoSuchElementException:
                print("No forms found on the page.")
 
-    @pytest.mark.order(17)       
-    def test_canonicals(self,prelogin_urls: time.Any):
+         
+    def test_canonicals(self,prelogin_urls):
             browser=self.browser
                 # List to hold report data
             
@@ -64,11 +66,10 @@ class TestSEOTask(BaseTest):
                   # If no canonical link is found, print a message
                     print("No canonical link found")
 
-    @pytest.mark.order(18)        
-    def test_page_load_time(self,prelogin_urls: time.Any):
+          
+    def test_page_load_time(self):
             browser=self.browser
-            browser.get("https://test.estateagentpower.com/")
-                 
+            browser.get("https://test.estateagentpower.com/")               
               
             performance_data = browser.execute_script("""
                     return window.performance.timing; """)
@@ -86,7 +87,6 @@ class TestSEOTask(BaseTest):
 
 
 
-    @pytest.mark.order(19)
     def test_landing_page_properties(self):
          browser=self.browser
          #self.browser.get('https://test.estateagentpower.com/agency')
@@ -106,4 +106,58 @@ class TestSEOTask(BaseTest):
          except requests.exceptions.RequestException as e:
                 print(f"Link {prop_url} failed with error: {e}")
 
-         
+    def test_reponse_of_pages(self,test_data) :
+         output_file=os.path.abspath('C:\\Users\\dell\\VSCode\\response_url.txt')
+         for link in test_data['urls']:
+          self.browser.get(link)                     
+          try:
+                response = requests.get(link)
+                print(response)
+
+                #if response.status_code == 200:
+                    #print(f"Link {link} is valid.")
+                #else:
+                print(f"Link {link} returned status code {response.status_code}.")
+                response_with_url=[]
+                response_with_url.append(response.status_code)
+                with open(output_file, 'w') as file:                         
+                     for url in response_with_url:                       
+                       file.write(str(url) + '\n')  # Write each URL on a new line
+
+          except requests.exceptions.RequestException as e:
+                print(f"Link {link} failed with error: {e}")
+
+    def test_convert_url(self):
+        try:
+            file=os.path.abspath('C:\\Users\\dell\\VSCode\\eap-tests\\url.txt')
+
+            with open(file, 'r') as file:
+               lines = file.readlines()  # Read the file line by line
+            
+
+            urls = []
+
+            # Iterate through the lines and filter URLs
+            for line in lines:
+                line = line.strip()  # Remove leading/trailing whitespace and newline chars
+                if line.startswith("https://"):  # Check if the line is a URL
+                    urls.append(line)
+
+                # Add double quotes to each URL and convert to JSON format (optional)
+                urls_json = json.dumps(urls, indent=4)
+                
+                # Print the formatted output for verification
+                print(urls_json)
+
+                # Write the cleaned URLs to a new JSON file
+                with open("cleaned_urls.json", "w") as json_file:
+                    json_file.write(urls_json)
+
+                print("URLs have been processed and saved to 'cleaned_urls.json'.")
+
+        except FileNotFoundError:
+                    print(f"File not found: ")
+        except Exception as e:
+                    print(f"An error occurred: {e}")
+
+        

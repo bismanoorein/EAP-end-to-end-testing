@@ -57,5 +57,3 @@ def select_method(drop_down,option):
                print("")
 
 
-
-                      
