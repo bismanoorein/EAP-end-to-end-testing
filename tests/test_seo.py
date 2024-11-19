@@ -93,8 +93,7 @@ class TestSEOTask(BaseTest):
         #  # get all href links
          links=browser.find_elements(By.XPATH,"//*[@class='property-card-img']//a")
          for link in links:
-          prop_url= link.get_attribute("href") 
-         #prop_url='https://test.estateagentpower.com/agency'           
+          prop_url= link.get_attribute("href")                
                    
          try:
                 response = requests.get(prop_url)
@@ -107,26 +106,27 @@ class TestSEOTask(BaseTest):
                 print(f"Link {prop_url} failed with error: {e}")
 
     def test_reponse_of_pages(self,test_data) :
-         output_file=os.path.abspath('C:\\Users\\dell\\VSCode\\response_url.txt')
-         for link in test_data['urls']:
-          self.browser.get(link)                     
-          try:
-                response = requests.get(link)
-                print(response)
-
-                #if response.status_code == 200:
-                    #print(f"Link {link} is valid.")
-                #else:
-                print(f"Link {link} returned status code {response.status_code}.")
-                response_with_url=[]
-                response_with_url.append(response.status_code)
-                with open(output_file, 'w') as file:                         
-                     for url in response_with_url:                       
-                       file.write(str(url) + '\n')  # Write each URL on a new line
-
-          except requests.exceptions.RequestException as e:
+         output_file=os.path.abspath('C:\\Users\\dell\\VSCode\\eap-tests\\response_url.txt')
+         response_with_url = []
+         for link in test_data['urls_list3']:            
+                                          
+            try:
+                self.browser.get(link) 
+                time.sleep(1)
+                response = requests.get(link)         
+                print(f"Link {link} returned status code {response.status_code}.")             
+                response_with_url.append((link, response.status_code))                                               
+            except requests.exceptions.RequestException as e:
                 print(f"Link {link} failed with error: {e}")
 
+                # write into file the links with respective response code
+         with open(output_file, 'w') as file:   
+            for url, status in response_with_url:
+             formatted_output = f"{url} returned status code {status}"
+             print(formatted_output)  # Debug print
+             file.write(formatted_output + '\n')  # Write to file  
+             print("URLs have been processed and saved to 'response_url.txt'.") 
+  
     def test_convert_url(self):
         try:
             file=os.path.abspath('C:\\Users\\dell\\VSCode\\eap-tests\\url.txt')
