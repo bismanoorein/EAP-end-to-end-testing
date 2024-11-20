@@ -36,7 +36,7 @@ class RegisterPage:
         self.browser.get(self.url)
     
     # fill the signup form for uSer and Agent
-    def signup_form(self,agent_account,email,password):  
+    def signup_form(self,email,password,agent_account):  
         # wait to load page
         time.sleep(3)
         self.browser.execute_script('$("#signupModal").modal("show")')     
@@ -80,14 +80,14 @@ class RegisterPage:
                             'password': password
                              }
         try:
-                with open('configurations/test.json', 'r') as file:                    
+         with open('configurations/test.json', 'r') as file:                    
                     data = json.load(file)
         except FileNotFoundError:                    
-          data = {
+         data = {
                         "valid_logindetails": []    
                         }
            # Append new login details to respective lists of users 
-        if agent_account:        
+        if agent_account==True:        
             data['valid_agent_logindetails'].append(new_valid_login)            
         else:
             data['valid_logindetails'].append(new_valid_login)    
@@ -100,12 +100,17 @@ class RegisterPage:
     
     
     def go_to_referral_page(self):
-        signup_url=self.browser.current_url +"auser/register" 
-        self.browser.get(signup_url) 
-        time.sleep(3) 
+        current_url = self.browser.current_url
+        target_url = current_url.rstrip('/') + "/auser/register"
+
+        if current_url != target_url:
+         self.browser.get(target_url)
+         time.sleep(3)  # Replace with WebDriver wait if possible
+        else:
+         print("Already on the target URL. Skipping navigation.")  
 
     #  signup form for Referral agent
-    def signup_form_refrral(self,email,password):                
+    def signup_form_referral(self,email,password):                
         #self.browser.execute_script('$("#loginModal").modal("show")')
         #self.browser.execute_script('$("#signupModal").modal("show")') 
         self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a')       

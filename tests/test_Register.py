@@ -10,7 +10,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from pages.login_page import LoginPage
 from pages.register_page import RegisterPage
 from tests.driverbasetest import BaseTest
-from utilities.util import generate_email_with_time_stamp
+from utilities.util import generate_email_with_time_stamp, generate_password
 from selenium.common.exceptions import NoSuchElementException
 
 
@@ -21,9 +21,9 @@ class TestRegister(BaseTest):
       signup=RegisterPage(self.browser)
       agent_account=False  
       new_email=generate_email_with_time_stamp()  
-      password='Auto123@' 
-      signup.signup_form(agent_account,new_email,password)
-      signup.append_test_json_file(agent_account,new_email,password)            
+      password= generate_password(8)
+      signup.signup_form(new_email,password,agent_account)
+      signup.append_test_json_file(new_email,password,agent_account)            
    
       #asserting that the browser title is correct
       title= self.browser.title
@@ -63,7 +63,7 @@ class TestRegister(BaseTest):
       agent_account=True
       email='bisma.test=gmail.com'
       password="Auto123@"
-      signup.signup_form(agent_account,email,password)            
+      signup.signup_form(email,password,agent_account,)            
    
       time.sleep(5)
       validation_msg= self.browser.find_element(By.XPATH,"//*[@id='email2-error']")             
@@ -75,7 +75,7 @@ class TestRegister(BaseTest):
       password='Test12@'
       signup=RegisterPage(self.browser)
       agent_account=True
-      signup.signup_form(agent_account,email,password)  
+      signup.signup_form(email,password,agent_account)  
                  
    
       time.sleep(5)
@@ -88,7 +88,7 @@ class TestRegister(BaseTest):
       password='1234t#est'
       signup=RegisterPage(self.browser)
       agent_account=True
-      signup.signup_form(agent_account,email,password)  
+      signup.signup_form(email,password,agent_account)  
                  
    
       time.sleep(5)
@@ -105,8 +105,8 @@ class TestRegister(BaseTest):
                 
       base_email = parts[0]  
       new_email = f"{base_email}+Agent@gmail.com"
-      password='Auto123@'
-      signup.signup_form(agent_account,new_email,password) 
+      password=generate_password(10)
+      signup.signup_form(new_email,password,agent_account) 
       signup.append_test_json_file(new_email,password,agent_account)           
    
       #asserting that the browser title is correct
@@ -127,7 +127,7 @@ class TestRegister(BaseTest):
       agent_account=True
       email='bisma.test@gmail.com'
       password='Auto123@'
-      signup.signup_form(agent_account,email,password)            
+      signup.signup_form(email,password,agent_account)            
    
       time.sleep(5)
       validation_msg= self.browser.find_element(By.XPATH,"//span[contains(text(), 'already')]")
@@ -152,14 +152,14 @@ class TestRegister(BaseTest):
    
    def test_register_as_referral(self):  
       signup=RegisterPage(self.browser)
+      signup.go_to_referral_page()
       new_email=generate_email_with_time_stamp()
       parts = new_email.split('@')    
                 
       base_email = parts[0]  # The part before '+'
         # Check if the second part contains numbers
       new_email = f"{base_email}+referral@gmail.com"
-      password='Auto123@'
-      signup.go_to_referral_page()
-      signup.signup_form_refrral(new_email,password)            
+      password='Auto123@'      
+      signup.signup_form_referral(new_email,password)            
       time.sleep(2)       
       

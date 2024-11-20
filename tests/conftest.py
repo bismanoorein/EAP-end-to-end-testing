@@ -63,14 +63,14 @@ def setup_and_teardown(request):
     browser = None
     if driver.__eq__("chrome"):
         # # Set up mobile emulation for Chrome
-        # mobile_emulation = {
-        #     "deviceName": "iPhone 12 Pro"  # You can choose other device names
-        # }
-        # chrome_options = Options()
-        # chrome_options.add_experimental_option("mobileEmulation", mobile_emulation)
+        mobile_emulation = {
+             "deviceName": "iPhone 12 Pro"  # You can choose other device names
+        }
+        chrome_options = Options()
+        chrome_options.add_experimental_option("mobileEmulation", mobile_emulation)
 
-        # #Pass chrome_options when initializing the Chrome WebDriver
-        # browser = webdriver.Chrome(options=chrome_options)
+         #Pass chrome_options when initializing the Chrome WebDriver
+        #browser = webdriver.Chrome(options=chrome_options)
         
         browser = webdriver.Chrome()
     elif driver.__eq__("firefox"):
@@ -81,7 +81,7 @@ def setup_and_teardown(request):
         print("Provide a valid browser name from this list chrome/firefox/edge")
     
      
-    browser.maximize_window()   
+    #browser.maximize_window()   
     app_url = ReadConfigurations.read_configuration("basic info","url")
     browser.get(app_url)
     request.cls.browser = browser

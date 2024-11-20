@@ -1,6 +1,7 @@
 import datetime
 import json
 import random
+import string
 import autoit
 from selenium.webdriver.common.action_chains import ActionChains 
 from selenium.common.exceptions import NoSuchElementException
@@ -57,3 +58,23 @@ def select_method(drop_down,option):
                print("")
 
 
+def generate_password(length=8):
+    if length < 4:
+        raise ValueError("Password length must be at least 4 to include all character types.")
+
+    # Ensuring at least one of each required character type
+    upper = random.choice(string.ascii_uppercase)
+    lower = random.choice(string.ascii_lowercase)
+    digit = random.choice(string.digits)
+    special = random.choice(string.punctuation)
+
+    # Filling the rest of the password length with random characters
+    remaining = random.choices(string.ascii_letters, k=length - 4)
+    
+    # Combining all characters and shuffling to avoid predictable patterns
+    password_list = list(upper + lower + digit + special + ''.join(remaining))
+    random.shuffle(password_list)
+    return ''.join(password_list)
+
+    # Generate the password
+print(generate_password(8))
