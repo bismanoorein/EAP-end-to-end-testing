@@ -103,7 +103,7 @@ class TestRegister(BaseTest):
       new_email=generate_email_with_time_stamp()
       parts = new_email.split('@')    
                 
-      base_email = parts[0]  
+      base_email = parts[0] 
       new_email = f"{base_email}+Agent@gmail.com"
       password=generate_password(10)
       signup.signup_form(new_email,password,agent_account) 
@@ -150,7 +150,8 @@ class TestRegister(BaseTest):
       assert self.browser.find_element(By.ID, "check-error").is_displayed
 
    
-   def test_register_as_referral(self):  
+   def test_register_as_referral(self):
+      self.browser.refresh()  
       signup=RegisterPage(self.browser)
       signup.go_to_referral_page()
       new_email=generate_email_with_time_stamp()

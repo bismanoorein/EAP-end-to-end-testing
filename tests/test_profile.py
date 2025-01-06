@@ -5,6 +5,7 @@ from selenium import webdriver
 from pages.login_page import LoginPage
 from pages.profile_page import ProfilePage
 from pages.register_page import RegisterPage
+from pages.sign_agreement import SIGNAGREEMENTPAGE
 from tests.driverbasetest import BaseTest
 from tests.conftest import setup_and_teardown
 from pages.login_page import LoginPage
@@ -90,11 +91,12 @@ class TestProfile(BaseTest):
         tab=profile_page.check_tab()
 
         if tab.find('Basic Details') !=-1:
+           profile_page.accept_cookies() 
            profile_page.input_details()  
            profile_page.verify_phone_number()    # Enter phone number and verify
            profile_page.select_place_of_birth(nationality) #Add nationality
            time.sleep(3)
-           profile_page.accept_cookies() 
+          
            profile_page.upload_files(id_file,address_proof_file)  #upload address and Id proof 
            time.sleep(2)
            profile_page.company_details()
@@ -123,6 +125,8 @@ class TestProfile(BaseTest):
            profile_page.navigate_to_agreement()
            window_handles = profile_page.browser.window_handles
            profile_page.browser.switch_to.window(window_handles[1])
+           sign_agreement=SIGNAGREEMENTPAGE(self)
+           sign_agreement.sign_agrmnt()
 
 
      def test_delete_user_agent_profile(self,test_data):

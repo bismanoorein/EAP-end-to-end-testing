@@ -1,4 +1,3 @@
-
 import datetime
 import os
 import random
@@ -13,6 +12,8 @@ from selenium.common.exceptions import TimeoutException
 from utilities.util import  create_dob,generate_random_phone_number, upload_files
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import ElementNotInteractableException
+from selenium.webdriver.common.keys import Keys
 
 
 
@@ -29,7 +30,7 @@ class AddPropertyPage:
         self.save_and_next_button=(By.XPATH,"//button[@class='btn-warning  btn btn-rounded' and @id='saveProperty']")
         self.id_proof=(By.XPATH,"//input[@class='form-control fileInput' and @name='identity_proof']")
         self.address_proof=(By.XPATH,"//input[@class='form-control fileInput' and @name='address_proof']")           
-        self.cookies=(By.XPATH,"//div[@id='cookie-consent-popup']//div/button[@id='cookie-consent-accept']")
+        self.cookies=(By.XPATH,"//div/button[@id='cookie-consent-accept']")
         self.map=(By.XPATH,"//*[@id='map']/div/div[3]/div[1]/div[1]")
         self.hidden_lat=(By.XPATH,"//*[@name='txtLatitude' and @id='lat']")
         self.hidden_long=(By.NAME,"txtLongitude")
@@ -53,7 +54,10 @@ class AddPropertyPage:
         self.completed_yr =(By.ID, "lstYear")
         self.bedroom= (By.ID, "txtBedrooms")
         self.bathroom=(By.ID, "txtBathrooms")
-        self.availability=(By.XPATH, "//input[@name='txtAvailableDate' ]")  
+        self.availability=(By.XPATH, "//div//input[@name='txtAvailableDate'  and @placeholder='dd-mm-yyyy']")
+        self.availability1=(By.XPATH, "//div[@class='input-group']//input[@name='txtAvailableDate']")  
+        self.date_css=(By.CSS_SELECTOR, ".date-input")  
+        self.availability2=(By.XPATH,"//div//input[@class='form-control form-control-2 w-100 allowFutureDate date-input input active']")
         self.external_info=(By.ID,"txtExternalConstruction")        
         self.close_slot=(By.CSS_SELECTOR,"#slotsModal .btn-close")
 
@@ -83,6 +87,15 @@ class AddPropertyPage:
 
         # Locators on preview page
         self.alert_msg=(By.XPATH,"//div[@class='col-12']//p[@class='alert alert-warning']")
+        self.terms_condn=(By.XPATH,"//div//input[@id='accept_terms']")
+        self.sign_agrmnt=(By.XPATH,"//div//button[@id='btn-sign-agreement']")
+
+        # Locators on My Properties Page
+        self.view=(By.XPATH,"//div//a[@class='btn btn-primary btn-rounded btn-sm'][1]")
+
+        # lOcators of Valuation
+        self.valuation=(By.XPATH,"//div[@class='col-md-12']//button[@data-bs-target='#propertyEvaluation']")
+        self.ok_button=(By.XPATH,"")
 
     
     def navigate_to_post_free_add_form(self):
@@ -90,14 +103,7 @@ class AddPropertyPage:
         add_prop_url=base_url+'property-add/bG9jYXRpb24tdGFi'
         self.browser.get(add_prop_url)
 
-      
-   
-    #def setlocation(self, latitude, longitude):
-      # Set the latitude value for the hidden latitude field
-       # self.browser.execute_script(f"arguments[0].value='{latitude}';",self.hidden_lat)
-      # Set the longitude value for the hidden longitude field
-       # self.browser.execute_script(f"arguments[0].value='{longitude}';", self.hidden_long)
-   
+         
 
     def setlocation(self, latitude, longitude):                 
               # Wait for latitude elements
@@ -120,10 +126,8 @@ class AddPropertyPage:
                if self.hidden_lat is not None and self.hidden_long is not None:
                 self.browser.execute_script("arguments[0].value = arguments[1];", self.hidden_lat, latitude)
                 self.browser.execute_script("arguments[0].value = arguments[1];", self.hidden_long, longitude)
-        
-        
+              
     
-   
     def input_details(self):       
         #self.browser.find_element(*self.lname).send_keys(lname)      
         ph_no= generate_random_phone_number()
@@ -165,12 +169,16 @@ class AddPropertyPage:
         prop_title.send_keys(property_title)
         
    
-    def save_and_next(self):
+    def navigate_to_description(self):
         #self.browser.find_element(*self.save_and_next_button).click() 
         self.browser.execute_script("getDynamicSection('description-tab','')")     # navigating to description tab 
                 
     def navigate_to_listing(self):
-        self.browser.execute_script("getDynamicSection('listing-tab','')")        # navigating to listing tab             
+        try:
+          self.browser.execute_script("document.getElementById('saveProperty').click(); ")   
+        except Exception as e:
+          print(e)
+          self.browser.execute_script("getDynamicSection('listing-tab','tab')")      # navigating to listing tab             
    
     def navigate_to_media(self):
         self.browser.execute_script("getDynamicSection('media-tab','')")        # navigating to media tab  
@@ -266,39 +274,15 @@ class AddPropertyPage:
         #current_date = datetime.now()
         current_day = date.today
         current_month = date.strftime('%b')  # 'Jan', 'Feb', etc.
-        current_year = date.year
+        format_date= datetime.date.strftime(date,"%d-%m-%Y") 
         try:
-           input_date=WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.availability))  
-           if input:                       
-        
-                #self.browser.find_element(self.availability).click()
-            # input_date=WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.availability))         
-                #input_date.send_keys(date)
-                input_date.click()
-
-                # Wait for the month dropdown to be present and select the desired month
-                month_dropdown = WebDriverWait(self.browser, 10).until(
-                    EC.presence_of_element_located((By.CLASS_NAME, "ui-datepicker-month"))
-                )
-                month_select = Select(month_dropdown)
-                month_select.select_by_visible_text(current_month)  # Replace 'Jul' with the desired month
-
-                # Wait for the year dropdown to be present and select the desired year
-                '''year_dropdown = WebDriverWait(self.browser, 10).until(
-                    EC.presence_of_element_located((By.CLASS_NAME, "ui-datepicker-year"))
-                )
-                year_select = Select(year_dropdown)
-                year_select.select_by_visible_text(current_year)  # Replace '2024' with the desired year'''
-
-                # Select the desired day
-                day = WebDriverWait(self.browser, 10).until(
-                    EC.element_to_be_clickable((By.XPATH, "//td[@class=' ui-datepicker-days-cell-over  ui-datepicker-today']"))  # select current day
-                )
-                time.sleep(2)
-                day.click()
-
+           input_date=WebDriverWait(self.browser, 10).until(EC.presence_of_element_located(self.availability1))  
+           print(input_date)            
+           if input_date:                              
+                self.browser.execute_script("$('.date-input').val(arguments[0]);",format_date)
                 external_field=WebDriverWait(self.browser,10).until(EC.visibility_of_element_located(self.external_info))
                 external_field.send_keys("Extra information")
+            
             # Wait for property visit modal button to be clickable and trigger click event
                 visit_modal_button = WebDriverWait(self.browser, 10).until(EC.element_to_be_clickable((By.ID, "btn-property-visit-modal")))
                 self.browser.execute_script('arguments[0].click()', visit_modal_button)
@@ -318,13 +302,17 @@ class AddPropertyPage:
                 self.browser.execute_script('$(".swal-button--confirm").trigger("click")') # Click ok on popup
                 time.sleep(2)
                 self.browser.execute_script('$(".swal-button--confirm").trigger("click")')
-                #self.browser.find_element(self.close_slot).click()  # close property visit model
+                #self.browser.find_element(self.close_slot).click()  # close property visit model       
+        except Exception as e:
+                print(f"Error: {e}")
+                blocking_elements = self.browser.find_elements(By.XPATH, "//*")
+                for element in blocking_elements:
+                    if element.is_displayed():
+                        print(element.get_attribute("outerHTML"))
         except TimeoutException:
                 print("This form is for valuation")
         
-            
-
-         
+                     
     def check_media_or_doc(self):
         try:
           id=self.browser.find_element(By.XPATH,"//button[@type='button' and @id='add_file']")    # check if it's media tab or document tab
@@ -471,11 +459,13 @@ class AddPropertyPage:
 
     def valuation_description(self):
         try:
-            self.browser.find_element(*self.description).click()
+            description=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.description))
+            description.click()
+            description.send_keys("An exquisite penthouse offering panoramic views of the city skyline. This contemporary residence is perfect for urban professionals or families looking for modern living in the heart of the city.An exquisite penthouse offering panoramic views of the city skyline. This contemporary residence is perfect for urban professionals or families looking for modern living in the heart of the city.")
             time.sleep(2)
             # self.browser.find_element(*self.description).send_keys("This 1,523 square foot single-family home has 3 bedrooms and 3.0 bathrooms. It is located at 3991 Bleacher Ave, Burbank, California.” Way too short. Only includes basic information.  The property description is repetitive, as it contains data already available to a reader in the property information area.")
             #time.sleep(2)
-            self.browser.find_element(*self.description).send_keys("An exquisite penthouse offering panoramic views of the city skyline. This contemporary residence is perfect for urban professionals or families looking for modern living in the heart of the city.An exquisite penthouse offering panoramic views of the city skyline. This contemporary residence is perfect for urban professionals or families looking for modern living in the heart of the city.")
+            #self.browser.find_element(*self.description).send_keys("An exquisite penthouse offering panoramic views of the city skyline. This contemporary residence is perfect for urban professionals or families looking for modern living in the heart of the city.An exquisite penthouse offering panoramic views of the city skyline. This contemporary residence is perfect for urban professionals or families looking for modern living in the heart of the city.")
            
             time.sleep(2)
             select_status=self.browser.find_element(*self.prop_status)
@@ -489,19 +479,22 @@ class AddPropertyPage:
             print("No element found")        
 
     def free_property_valuation(self):
-        open_free_valuation=self.browser.find_element(By.XPATH,"//div//button[@class='btn btn-warning shadow-sm px-4 mt-3']")
-        name=self.browser.find_element(By.XPATH,"//div//input[@id='username' and @name='username']")
-        email=self.browser.find_element(By.XPATH,"//div//input[@id='EmailId' and @name='email']")
-        submit=self.browser.find_element(By.XPATH,"//div//button[@id='submit_val']")
+        open_free_valuation=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.valuation))
         open_free_valuation.click()
-        time.sleep(2)
+        time.sleep(3)
+        name=self.browser.find_element(By.XPATH,"//div//input[@id='username' and @name='username']")
         name.click()
         name.send_keys("Automated Valuation")
         time.sleep(2)
+        email=self.browser.find_element(By.XPATH,"//div//input[@id='EmailId' and @name='email']")
         email.click()
-        email.send_keys("sellertest29+automated_valuation@gmail.com")
+        email.send_keys("sellertest29+automated_valuation@gmail.com")        
+        time.sleep(2)
+        submit=self.browser.find_element(By.XPATH,"//div//button[@id='submit_val']")
         submit.click()
-        time.sleep
+        time.sleep(2)
+       
+        
 
     def media_tab_valuation(self):
         self.browser.find_element(By.XPATH,"//div//button[@name='property_images']").click()
@@ -518,6 +511,8 @@ class AddPropertyPage:
     def submit_valuation(self):
         submit=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.submit_button_valuation))
         self.browser.execute_script('arguments[0].click()', submit)
+        ok=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.ok_button))
+        self.browser.execute_script('arguments[0].click()', ok)
         time.sleep(2)
 
     def assert_valuation_form(self):        
@@ -527,3 +522,26 @@ class AddPropertyPage:
         button_ok=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.okay))  
         button_ok.click()
         time.sleep(2)
+
+    def  action_on_preview(self):
+        accept_terms=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.terms_condn))
+        self.browser.execute_script('arguments[0].click()',accept_terms)
+        time.sleep(1)
+        sign_agrmnt_btn=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.sign_agrmnt))
+        self.browser.execute_script('arguments[0].click()',sign_agrmnt_btn)
+        time.sleep(3)
+        self.browser.switch_to.window
+        # Get the handles of both tabs
+        tabs = self.browser.window_handles
+
+        # Switch to the second tab
+        self.browser.switch_to.window(tabs[1])
+
+        # Perform actions in the second tab
+        print("Switched to second tab:", self.browser.title)
+
+    def my_prop_view_button(self):
+        view_button=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.view))
+        view_button.click()
+
+        

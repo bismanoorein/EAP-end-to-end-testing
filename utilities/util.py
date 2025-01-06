@@ -22,7 +22,7 @@ def create_dob():
     print(current_minutes)
     dob=datetime.date.today()
     dob = dob.replace(year=dt.year - 20)   
-    format_date=datetime.date.strftime(dob,"%d%m%Y")
+    format_date=datetime.date.strftime(dob,"%d-%m-%Y")
     return format_date
 
 def generate_email_with_time_stamp():
@@ -33,7 +33,7 @@ def generate_email_with_time_stamp():
 
 def availability_date():
     dt=datetime.datetime.now()
-    format_date= datetime.date.strftime(dt,"%d%m%Y")    
+    format_date= datetime.date.strftime(dt,"%d-%m%-Y")    
     # Get the current date and time with timezone information
     current_time = datetime.now(datetime.timezone.utc)    
     return format_date,current_time

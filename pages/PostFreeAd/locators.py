@@ -1,0 +1,97 @@
+from selenium.webdriver.common.by import By
+
+class AddPropertyLocators:
+        
+
+        # Locators of location tab
+        property_type = (By.ID, "listing-type-residential")
+        save_and_next_button=(By.XPATH,"//button[@class='btn-warning  btn btn-rounded' and @id='saveProperty']")
+        id_proof=(By.XPATH,"//input[@class='form-control fileInput' and @name='identity_proof']")
+        address_proof=(By.XPATH,"//input[@class='form-control fileInput' and @name='address_proof']")           
+        cookies=(By.XPATH,"//div/button[@id='cookie-consent-accept']")
+        map=(By.XPATH,"//*[@id='map']/div/div[3]/div[1]/div[1]")
+        hidden_lat=(By.XPATH,"//*[@name='txtLatitude' and @id='lat']")
+        hidden_long=(By.NAME,"txtLongitude")
+        country=(By.ID,"country")
+        state=(By.ID,"state")
+        city=(By.XPATH,"//select[ @id='city']")
+        #self.flat_number=(By.NAME,"flat_no")
+        flat_number=(By.XPATH,"//input[@id='formatted_address_1' and @name='address']")
+        street=(By.ID,"street")
+        pincode=(By.XPATH,"//input[@placeholder='Zip Code/Post code' and @id='postcode']")
+        latitude=(By.NAME, "txtLatitude")
+        longitude=(By.NAME, "txtLongitude")
+        success_message_location = (By.CSS_SELECTOR, "h5.text-warning")
+        
+        # Locators of description tab
+        success_message_description = (By.CSS_SELECTOR, "h5.text-warning")
+        title=(By.XPATH,"//input[@name='txtTitle' and @id='txtTitle']")
+        #description=(By.XPATH, "//div[@class='note-editable']")
+        description=(By.XPATH,"//div//*[@id='txtDescription' and @placeholder='Description']")
+        prop_status=(By.XPATH, "//div//select[@id='hotoffer_text' or @id='property_status']")
+        prop_ownership=(By.XPATH,"//div[@id='slidingDiv']//input[@id='free_hold']")
+        shared=(By.ID,"no_shared")
+        asking_price=(By.XPATH, "//input[@id='txtPrice']")
+        minimum_price=(By.ID, "txtMinimumOfferPrice")
+        exclusive_prop=(By.XPATH,"//div[@id='pltfrms_listed_div']//input[@id='pltfrms_listed_no']")
+        accpet_offer_greaterthan_minimum_price=(By.ID,"auto_accept_offer")
+        accept_offer_less_than_min_price=(By.ID,"yes_min_offer")
+        agent=(By.XPATH,"//input[@id='chk_sell_behalf_of_vendor' and @name='chk_sell_behalf_of_vendor']")
+
+        # Locators of listing tab
+        structure_type=(By.XPATH, "//div//select[@id='lstStructureType']")
+        carpet_area=(By.ID, "txtSizeNumber")
+        completed_yr =(By.ID, "lstYear")
+        bedroom= (By.ID, "txtBedrooms")
+        bathroom=(By.ID, "txtBathrooms")
+        availability=(By.XPATH, "//div//input[@name='txtAvailableDate'  and @placeholder='dd-mm-yyyy']")
+        availability1=(By.XPATH, "//div[@class='input-group']//input[@name='txtAvailableDate']")  
+        date_css=(By.CSS_SELECTOR, ".date-input")  
+        availability2=(By.XPATH,"//div//input[@class='form-control form-control-2 w-100 allowFutureDate date-input input active']")
+        external_info=(By.ID,"txtExternalConstruction")        
+        close_slot=(By.CSS_SELECTOR,"#slotsModal .btn-close")
+        visit_modal=(By.ID, "btn-property-visit-modal")
+        start_time=(By.CSS_SELECTOR, "input[name^='start_time']")
+        end_time=(By.CSS_SELECTOR, "input[name^=\'end_time\']")
+
+        # Locators of Media tab
+        image_drag_drop_zone=(By.XPATH,"//div[@class='dropzone dz-clickable ui-sortable' and @id='myDrop']")
+        uploaded_images_check=(By.XPATH, "//div/div[@id='imageListId']")
+       
+       
+        # Locators of Amenities tab  
+        amenities_list= (By.ID, "amenities_list") 
+        submit_button_valuation=(By.XPATH,"//div//button[@id='amenities_submit']")
+        swal_msg=(By.XPATH,"//div[@class='swal-modal']//div[@class='swal-text']") 
+        okay=(By.XPATH,"//div//button[@class='swal-button swal-button--confirm']")   
+
+        # Locators of yield tab
+        yield_box=(By.XPATH,"//input[@class='yield']")
+        yield_value_field=(By.XPATH,"//input[@id='current_prop']")
+        current_prop_field=(By.ID,"current_prop")
+        monthly_rent_field=(By.ID,"monthly_rent")
+        button_calculate=(By.ID,"calculateYield")
+        gross_yield_display=(By.ID,"gross_yield")
+        
+
+
+        # Locators on docs tab
+        upload_land_registry=(By.XPATH,"//span[@class='btn btn-primary upload_document' and @data-type='MQ==']")
+        doc_zone=(By.ID, 'myuploadDocuments')
+        upload_env=(By.XPATH,"//span[@class='btn btn-primary upload_document' and @data-type='Mw==']")
+        upload_local=(By.XPATH,"//span[@class='btn btn-primary upload_document' and @data-type='NQ==']")
+        land_doc_check=(By.XPATH, "//input[@class='floor_img_captions captions_labal text-truncate' and @value='Land Registry title deeds']")
+        env_doc_check=(By.XPATH, "//input[@class='floor_img_captions captions_labal text-truncate' and @value='Environment report']")
+        local_doc_check=(By.XPATH, "//input[@class='floor_img_captions captions_labal text-truncate' and @value='Local Authority Search']")
+
+        # Locators on EAP Package tab
+        percentage=(By.XPATH,"//input[@id='percent_sign']")
+        consent_checkbox=(By.XPATH,"//span[@class='label-text']")
+
+        # Locators on preview page
+        alert_msg=(By.XPATH,"//div[@class='col-12']//p[@class='alert alert-warning']")
+        terms_condn=(By.XPATH,"//div//input[@id='accept_terms']")
+        sign_agrmnt=(By.XPATH,"//div//button[@id='btn-sign-agreement']")
+
+        # Locators on My Properties Page
+        view=(By.XPATH,"//div//a[@class='btn btn-primary btn-rounded btn-sm'][1]")

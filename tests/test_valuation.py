@@ -1,6 +1,6 @@
 import time
 import pytest
-from pages.add_property import AddPropertyPage
+from pages.PostFreeAd.add_property import AddPropertyPage
 from pages.login_page import LoginPage
 from pages.profile_page import ProfilePage
 from tests.driverbasetest import BaseTest
@@ -43,7 +43,7 @@ class TestValuation(BaseTest):
         print(email_address,password)
 
         # navigate to Description Tab
-        add_valuation.save_and_next()
+        add_valuation.navigate_to_description()
         time.sleep(5)        
                
         add_valuation.valuation_description()
@@ -73,13 +73,16 @@ class TestValuation(BaseTest):
 
 
    # Test valuation with NON registered account
-    def test_valuation_with_non_registered_account(self,test_data):                 
+    def test_valuation_with_non_registered_account(self,test_data):               
        
         # Perform login
         add_valuation= AddPropertyPage(self.browser)  
         add_valuation.navigate_to_valuation_form()
+        time.sleep(3)
+        add_valuation.accept_cookies()
         add_valuation.free_property_valuation()      
-        time.sleep(2)  # Assuming you need a delay for the login process to complete           
+        time.sleep(2)  # Assuming you need a delay for the login process to complete  
+        # add_valuation.accept_cookies()         
              
         # Invoke address form json file
         for address in test_data['profile_details']:
@@ -94,18 +97,17 @@ class TestValuation(BaseTest):
         # Location Tab
         profile_page.location_details(country_name,state_name,city_name,flat_num,street,zipcode)
         time.sleep(3) 
-        add_valuation.accept_cookies()
+        
          # Save lat and long for the location
         add_valuation.setlocation('29.334485587606','76.940034751542')
 
         # navigate to Description Tab
-        add_valuation.save_and_next()
+        add_valuation.navigate_to_description()
+        time.sleep(3)
+        add_valuation.valuation_description()
         time.sleep(5)        
                
-        add_valuation.valuation_description()
-        time.sleep(3)    
-
-        # navigate to Listing Tab
+               # navigate to Listing Tab
         add_valuation.navigate_to_listing()
         time.sleep(3) 
         add_valuation.listing_tab()

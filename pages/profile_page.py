@@ -26,7 +26,7 @@ class ProfilePage:
         self.otp_field=(By.ID, "otp")
         self.submit_otp=(By.ID, "submit_otp_button")
         self.otp_success_confirm=(By.XPATH,"//div[@class='swal-modal']//button[@class='swal-button swal-button--confirm' ]")
-        self.dob=(By.ID,"date_of_birth")
+        self.dob=(By.XPATH,"//div//*[@class='form-control date-input id-input flatpickr-input' and @placeholder='dd-mm-yyyy']")
         self.birth_place=(By.ID,"place_of_birth")
         self.id_proof=(By.XPATH,"//input[@class='form-control fileInput' and @name='identity_proof']")
         self.address_proof=(By.XPATH,"//input[@class='form-control fileInput' and @name='address_proof']")
@@ -59,9 +59,19 @@ class ProfilePage:
         phno.clear()
         phno.send_keys(ph_no)
         date_of_birth=create_dob()
+        
         dob=self.browser.find_element(*self.dob)
-        dob.clear()
-        dob.send_keys(date_of_birth)
+        print(dob)
+        self.browser.execute_script('arguments[0].value = "2006-05-13"', dob)
+        #self.browser.execute_script('$(".dob-input").val(arguments[0]);',date_of_birth)  
+        self.browser.execute_script("$('.date-input').val(arguments[0]);",date_of_birth)
+        # date_input = self.browser.find_element(By.ID, "date_of_birth")
+        # self.browser.execute_script('arguments[0].value = "2006-05-13"', date_input)       
+        # self.browser.execute_script('$("#date_of_birth").val("1989-05-05");')
+        # self.browser.execute_script('$(".flatpickr-input").trigger("click");')
+        # action= ActionChains(self)
+        # action.click(dob).send_keys(date_of_birth)
+        # date_input.send_keys(date_of_birth)
         
       
         
@@ -116,10 +126,12 @@ class ProfilePage:
             )
             try: 
                state_dropdown = Select(select_state)
+               #WebDriverWait(self.browser,10).until(EC.element_attribute_to_include(state_dropdown, state_name))
+
                time.sleep(5)
                state_dropdown.select_by_visible_text(state_name)
             except NoSuchElementException:
-               select_state=self.browser.find_element(self.state)        
+               select_state=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.state))        
 
             # Wait for city dropdown to be present and select city by visible text
             select_city = WebDriverWait(self.browser, 10).until(
@@ -127,6 +139,7 @@ class ProfilePage:
             )
             try:
                 city_dropdown = Select(select_city)
+                #WebDriverWait(self.browser,10).until(EC.text_to_be_present_in_element(city_dropdown, city_name))
                 time.sleep(5)
                 city_dropdown.select_by_visible_text(city_name)
             except NoSuchElementException:
@@ -248,7 +261,7 @@ class ProfilePage:
                 self.browser.execute_script('arguments[0].click()',select_email)
                 submit=self.browser.find_element(By.XPATH,"//button[@id='btn-initiate-verification']")
                 submit.click()
-                time.sleep(3)
+                time.sleep(6)
                 self.pop_up_ok()
                 
         except ElementNotInteractableException:
@@ -267,11 +280,12 @@ class ProfilePage:
         
 
     def check_tab(self):
-         #tab1=  self.browser.find_element(By.XPATH,"//div//button[@id='basic-details-trigger']")  
-        tab1=self.browser.find_element(By.XPATH,"//div/p[@class='alert alert-warning' and contains(text(),'identity')]")
-        if tab1 !=-1:
+        tab1=  self.browser.find_element(By.XPATH,"//button//span[@class='bs-stepper-label' and contains(text(),'Basic')]")  
+        #tab1=self.browser.find_element(By.XPATH,"//div/p[@class='alert alert-warning' and contains(text(),'identity')]")
+        try: 
+            print(tab1.text)
             return tab1.text         
-        else:
+        except NoSuchElementException:
            tab2= self.browser.find_element(By.XPATH,"//div//button[@id='basic-details-trigger']")
            return tab2.text
         

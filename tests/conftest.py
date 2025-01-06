@@ -63,14 +63,23 @@ def setup_and_teardown(request):
     browser = None
     if driver.__eq__("chrome"):
         # # Set up mobile emulation for Chrome
-        mobile_emulation = {
-             "deviceName": "iPhone 12 Pro"  # You can choose other device names
-        }
-        chrome_options = Options()
-        chrome_options.add_experimental_option("mobileEmulation", mobile_emulation)
+    #     mobile_emulation = {
+    #          #"deviceName": "iPhone 12 Pro"  # You can choose other device names
+    #          "deviceMetrics": {
+    #                 "width": 390,          # Width of iPhone 12 Pro screen
+    #                 "height": 844,         # Height of iPhone 12 Pro screen
+    #                 "pixelRatio": 3.0      # Pixel ratio for iPhone 12 Pro
+    #                           },
+    # "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 14_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148 Safari/604.1"
+    #     }
+    #     chrome_options = Options()
+    #     # Set Chrome zoom level to 50%
+    #     chrome_options.add_argument("--force-device-scale-factor=0.5")
+    #     chrome_options.add_experimental_option("mobileEmulation", mobile_emulation)
 
          #Pass chrome_options when initializing the Chrome WebDriver
-        #browser = webdriver.Chrome(options=chrome_options)
+        #chrome_options = Options()
+        # browser = webdriver.Chrome(options=chrome_options)
         
         browser = webdriver.Chrome()
     elif driver.__eq__("firefox"):
@@ -81,7 +90,7 @@ def setup_and_teardown(request):
         print("Provide a valid browser name from this list chrome/firefox/edge")
     
      
-    #browser.maximize_window()   
+    browser.maximize_window()   
     app_url = ReadConfigurations.read_configuration("basic info","url")
     browser.get(app_url)
     request.cls.browser = browser
