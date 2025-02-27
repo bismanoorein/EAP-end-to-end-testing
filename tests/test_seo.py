@@ -5,6 +5,7 @@ import pytest
 import requests
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.common.by import By
+from pages.PostFreeAd.add_property import AddPropertyPage
 from pages.seopage import  SEOClass
 from tests.driverbasetest import BaseTest
 from tests.conftest import prelogin_urls
@@ -108,7 +109,7 @@ class TestSEOTask(BaseTest):
     def test_reponse_of_pages(self,test_data) :
          output_file=os.path.abspath('C:\\Users\\dell\\VSCode\\eap-tests\\response_url.txt')
          response_with_url = []
-         for link in test_data['urls_list4']:           
+         for link in test_data['urls_list2']:           
             try:
                 self.browser.get(link) 
                 time.sleep(1)
@@ -153,4 +154,12 @@ class TestSEOTask(BaseTest):
         except Exception as e:
                     print(f"An error occurred: {e}")
 
-        
+    def test_all_properties_titles_on_eap(self):
+        browser=self.browser
+        browser.get("https:/test.estateagentpower.com/search")
+        seo=SEOClass(self.browser)
+        seo.all_properties_page()
+
+
+
+            

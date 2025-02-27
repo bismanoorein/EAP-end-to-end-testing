@@ -1,3 +1,4 @@
+import time
 from pages.basepage import BasePage
 from pages.PostFreeAd.locators import AddPropertyLocators
 
@@ -5,6 +6,36 @@ class Location(BasePage):
     def __init__(self, browser):
         super().__init__(browser)
         self.locators = AddPropertyLocators()
+        
+        
+
+    def is_loaded(self):
+        """Verify Location Tab is loaded."""
+        return self.wait_for_element(self.locators.success_message_location)
+
+    def fill_location_details(self, profile_details):
+        """Fill location details from test data."""
+        for address in profile_details:
+            country_name=address['country_name']
+            state_name=address['state_name']
+            city_name=address['city_name']
+            flat_num=address['flat_num']
+            street=address['street']
+            zipcode=address['zipcode']
+            self.set_country(country_name)
+            time.sleep(2)  
+            self.set_state(state_name)
+            time.sleep(2)  
+            self.set_city(city_name)
+            time.sleep(2)  
+            self.set_flatnum(flat_num)
+            time.sleep(2)  
+            self.set_street(street)
+            time.sleep(2)  
+            self.set_zipcode(zipcode)
+            time.sleep(2)  
+
+    
 
     def set_country(self,country_name):
          # Wait for country dropdown to be present and select country by visible text
@@ -35,7 +66,7 @@ class Location(BasePage):
     def set_zipcode(self,zip):  
          self.type(self.locators.pincode,zip)
     
-    def setlocation(self, latitude, longitude):                 
+    def set_map_location(self, latitude, longitude):                 
               # Wait for latitude elements
                lat_elements = self.wait_for_elements(self.locators.latitude)
              

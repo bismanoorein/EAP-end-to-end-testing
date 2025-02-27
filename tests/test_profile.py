@@ -162,6 +162,12 @@ class TestProfile(BaseTest):
         latest_valid_login = test_data['valid_logindetails'][-1]
         email_address = latest_valid_login['email_address']
         password = latest_valid_login['password'] 
-        agent_account=False         
+        agent_account=False       
+        login = LoginPage(self.browser)
+        login.login(email_address, password)
+        time.sleep(5)  
         delete_profile=ProfilePage(self.browser)
+        
+        delete_profile.delete_profile(password)
         delete_profile.delete_test_json_user(email_address,password,agent_account)   
+        

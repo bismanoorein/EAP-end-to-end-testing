@@ -10,6 +10,7 @@ from tests.conftest import test_data
 class TestLogin(BaseTest):
     @pytest.mark.order(4)
     @pytest.mark.usefixtures("setup_and_teardown", "test_data")  
+   
     def test_successful_login(self, test_data):       
         for test_case in test_data['valid_logindetails']:
             email_address = test_case['email_address']

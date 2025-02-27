@@ -4,12 +4,13 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import NoSuchElementException
+from selenium.common.exceptions import NoSuchElementException,ElementClickInterceptedException
 
 
 class LoginPage:
     def __init__(self, driver):
         self.browser = driver
+        self.wait = WebDriverWait(self.browser, 10)
         
     
 
@@ -18,7 +19,7 @@ class LoginPage:
         self.email_input_ref = (By.ID, "email")
         self.password_input = (By.ID, "password")
         self.password_input_ref = (By.ID, "password")
-        self.login_button = (By.ID, "btnFetch")
+        self.login_button = (By.XPATH, "//div[@id='addloginbtn']//button[@type='button']")
         self.login_button_ref = (By.ID, "btn-login")
         self.my_acc=(By.LINK_TEXT,"My Account")
         self.invalid_message=(By.XPATH,"//p[@class='signin-form-errors']")
@@ -39,13 +40,17 @@ class LoginPage:
         enter_email.send_keys(Keys.CONTROL + 'a')
         enter_email.send_keys(email_address)
         self.browser.find_element(*self.password_input).send_keys(password)
+        # time.sleep(2)
         self.browser.find_element(*self.login_button).click()             
         time.sleep(3)                    
         self.browser.execute_script('$("#btnFetch").trigger("click")')  
         try:
-            self.browser.find_element(*self.my_acc).is_displayed()            
+            self.browser.find_element(*self.my_acc).is_displayed()  
+            time.sleep(2)          
         except NoSuchElementException:
             print(" User not Logged in")
+        except ElementClickInterceptedException:
+            print(" User has notified by pop-up")    
 
 
    
@@ -98,7 +103,7 @@ class LoginPage:
         gmail.click()
         self.browser.find_element(*self.gmail_id).send_keys(email_address)
         self.browser.find_element(*self.next_button).click()
-        self.browser.find_element(*self.gmail_password).send_keys("Automation@29")
+        self.browser.find_element(*self.gmail_password).send_keys("Automation")
 
 
 

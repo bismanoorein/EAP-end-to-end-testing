@@ -1,10 +1,13 @@
 import os
+import time
 from selenium.webdriver.common.by import By
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 import pandas as pd
+
+from pages.PostFreeAd.add_property import AddPropertyPage
 
 class SEOClass:
     def __init__(self, driver):
@@ -56,4 +59,23 @@ class SEOClass:
         else:
             df.to_csv(filename, mode='a', header=False, index=False)
         print(f"Data saved to {filename}")
+         
+
+    def all_properties_page(self):
+        add_prop=AddPropertyPage(self.browser) 
+        add_prop.accept_cookies() 
+        time.sleep(2)             
+        next_arrow=WebDriverWait(self.browser,10).until(EC.presence_of_all_elements_located((By.XPATH,"//div[@class='col-12 inner-page latest-properties']/div[2]/div[2]/nav/nav/ul/li[contains(@class,'page-item')]/a[(not(contains(@rel,'next')))]")))
+        count=len(next_arrow)
+        print(count)
+        time.sleep(2)
+                 
+        property_links=WebDriverWait(self.browser,10).until(EC.presence_of_all_elements_located((By.XPATH,"//div[@class='col-12 inner-page latest-properties']/div/div/div/div[2]/h4/a")))
+        for link in property_links:
+            title=link.text
+            print(title)            
+        #self.browser.execute_script('$(".page-link").trigger("click")')
+        if next_arrow:                             
+           next_arrow[-1].click()
+           self.browser.execute_script('$(".page-link").trigger("click")')
          

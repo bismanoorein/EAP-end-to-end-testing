@@ -26,16 +26,15 @@ def create_dob():
     return format_date
 
 def generate_email_with_time_stamp():
-     time_stamp = datetime.datetime.now().strftime("%Y_%m_%d_%H_%M_%S")
-     
+     time_stamp = datetime.datetime.now().strftime("%Y_%m_%d_%H_%M_%S")     
      return "bisma.test+"+time_stamp+"@gmail.com"
 
 
 def availability_date():
     dt=datetime.datetime.now()
-    format_date= datetime.date.strftime(dt,"%d-%m%-Y")    
+    format_date= datetime.date.strftime(dt,"%d-%m-%Y")    
     # Get the current date and time with timezone information
-    current_time = datetime.now(datetime.timezone.utc)    
+    current_time = datetime.datetime.now(datetime.timezone.utc)   
     return format_date,current_time
 
 

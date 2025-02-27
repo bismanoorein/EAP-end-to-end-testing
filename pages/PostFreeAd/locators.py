@@ -4,6 +4,7 @@ class AddPropertyLocators:
         
 
         # Locators of location tab
+        cookies=(By.XPATH,"//div/button[@id='cookie-consent-accept']")
         property_type = (By.ID, "listing-type-residential")
         save_and_next_button=(By.XPATH,"//button[@class='btn-warning  btn btn-rounded' and @id='saveProperty']")
         id_proof=(By.XPATH,"//input[@class='form-control fileInput' and @name='identity_proof']")
@@ -15,7 +16,7 @@ class AddPropertyLocators:
         country=(By.ID,"country")
         state=(By.ID,"state")
         city=(By.XPATH,"//select[ @id='city']")
-        #self.flat_number=(By.NAME,"flat_no")
+        #flat_number=(By.NAME,"flat_no")
         flat_number=(By.XPATH,"//input[@id='formatted_address_1' and @name='address']")
         street=(By.ID,"street")
         pincode=(By.XPATH,"//input[@placeholder='Zip Code/Post code' and @id='postcode']")
@@ -25,6 +26,7 @@ class AddPropertyLocators:
         
         # Locators of description tab
         success_message_description = (By.CSS_SELECTOR, "h5.text-warning")
+        
         title=(By.XPATH,"//input[@name='txtTitle' and @id='txtTitle']")
         #description=(By.XPATH, "//div[@class='note-editable']")
         description=(By.XPATH,"//div//*[@id='txtDescription' and @placeholder='Description']")
@@ -39,6 +41,7 @@ class AddPropertyLocators:
         agent=(By.XPATH,"//input[@id='chk_sell_behalf_of_vendor' and @name='chk_sell_behalf_of_vendor']")
 
         # Locators of listing tab
+        success_message_listing = (By.CSS_SELECTOR, "h5.text-warning")
         structure_type=(By.XPATH, "//div//select[@id='lstStructureType']")
         carpet_area=(By.ID, "txtSizeNumber")
         completed_yr =(By.ID, "lstYear")
@@ -55,18 +58,22 @@ class AddPropertyLocators:
         end_time=(By.CSS_SELECTOR, "input[name^=\'end_time\']")
 
         # Locators of Media tab
+        success_message_media = (By.CSS_SELECTOR, "h5.text-warning")
         image_drag_drop_zone=(By.XPATH,"//div[@class='dropzone dz-clickable ui-sortable' and @id='myDrop']")
         uploaded_images_check=(By.XPATH, "//div/div[@id='imageListId']")
        
        
         # Locators of Amenities tab  
+        success_message_amenities = (By.CSS_SELECTOR, "h5.text-warning")
         amenities_list= (By.ID, "amenities_list") 
         submit_button_valuation=(By.XPATH,"//div//button[@id='amenities_submit']")
         swal_msg=(By.XPATH,"//div[@class='swal-modal']//div[@class='swal-text']") 
         okay=(By.XPATH,"//div//button[@class='swal-button swal-button--confirm']")   
 
         # Locators of yield tab
-        yield_box=(By.XPATH,"//input[@class='yield']")
+        success_message_yield = (By.CSS_SELECTOR, "h4.text-warning")
+        yield_yes=(By.XPATH,"//div//input[@class='yield']")
+        yield_box=(By.XPATH,"//div//input[@id='yield_value']")
         yield_value_field=(By.XPATH,"//input[@id='current_prop']")
         current_prop_field=(By.ID,"current_prop")
         monthly_rent_field=(By.ID,"monthly_rent")
@@ -76,6 +83,7 @@ class AddPropertyLocators:
 
 
         # Locators on docs tab
+        success_message_docs = (By.CSS_SELECTOR, "h5.text-warning")
         upload_land_registry=(By.XPATH,"//span[@class='btn btn-primary upload_document' and @data-type='MQ==']")
         doc_zone=(By.ID, 'myuploadDocuments')
         upload_env=(By.XPATH,"//span[@class='btn btn-primary upload_document' and @data-type='Mw==']")
@@ -85,13 +93,37 @@ class AddPropertyLocators:
         local_doc_check=(By.XPATH, "//input[@class='floor_img_captions captions_labal text-truncate' and @value='Local Authority Search']")
 
         # Locators on EAP Package tab
+        success_message_eap_package = (By.CSS_SELECTOR, "h4.text-warning")
         percentage=(By.XPATH,"//input[@id='percent_sign']")
         consent_checkbox=(By.XPATH,"//span[@class='label-text']")
 
         # Locators on preview page
-        alert_msg=(By.XPATH,"//div[@class='col-12']//p[@class='alert alert-warning']")
+        success_message_preview = (By.XPATH, "//div[@class='col-sm-12 col-md-12 pt-2']//h4")
+        alert_msg=(By.XPATH,"")
         terms_condn=(By.XPATH,"//div//input[@id='accept_terms']")
         sign_agrmnt=(By.XPATH,"//div//button[@id='btn-sign-agreement']")
+        alert_msg_to_submit_property=(By.XPATH,"//div[@class='col-12']//p[@class='alert alert-warning']")
+        alert_msg_to_complete_profile=(By.XPATH,"")
+        accept_term_chk=(By.XPATH,"//div/input[@id='accept_terms']")
+        submit=(By.CSS_SELECTOR,".btn btn-warning btn-rounded m-2 sticky-button-submit")
+        submit_button=(By.XPATH,"//div//button[@id='submit-property-button']")
+        submit_popup=(By.XPATH,"//p[contains(text(), 'submitted')]")
 
         # Locators on My Properties Page
         view=(By.XPATH,"//div//a[@class='btn btn-primary btn-rounded btn-sm'][1]")
+
+
+        # Locators of Valuation 
+        success_message_valuation_description = (By.CSS_SELECTOR, "h4.blue-color")
+        success_message_valuation_listing = (By.CSS_SELECTOR, "h4.blue-color mb-1")
+        success_message_valuation_media = (By.CSS_SELECTOR, "h4.blue-color mtooltip")
+
+        valuation_media_upload=(By.XPATH,"//div//button[@name='property_images']")
+        
+        valuation=(By.XPATH,"//div[@class='col-md-12']//button[@data-bs-target='#propertyEvaluation']")
+        name=(By.XPATH,"//div//input[@id='username' and @name='username']")
+           
+        email=(By.XPATH,"//div//input[@id='EmailId' and @name='email']")
+          
+        submit=(By.XPATH,"//div//button[@id='submit_val']")
+       

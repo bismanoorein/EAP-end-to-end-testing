@@ -1,3 +1,4 @@
+import datetime
 import json
 import time
 from selenium.webdriver.common.by import By
@@ -43,9 +44,11 @@ class RegisterPage:
 
         # enter user firstname and last name  
         self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a')
-        self.browser.find_element(*self.first_name).send_keys("FirstName")    
-        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a')   
-        self.browser.find_element(*self.last_name).send_keys("LastName")                    
+        self.browser.find_element(*self.first_name).send_keys("EAPUSER")    
+        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a') 
+        dt=datetime.datetime.now()
+        lastname=dt.strftime("%B")
+        self.browser.find_element(*self.last_name).send_keys(lastname)                    
         
         # enter  email ID, password and confirm password
         self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a') 
@@ -73,6 +76,13 @@ class RegisterPage:
         time.sleep(3)
          
         # add entry in test.json file fow login details
+
+    def assert_signup(self):
+       sucsmsg= self.browser.find_element(By.XPATH,"//p[@class='form-success signUp-success' and @id='signUp-success']")
+       textmsg=sucsmsg.text    
+       print("You have registered with EAP succefully:",textmsg)
+       time.sleep(2)   
+       assert sucsmsg.is_displayed()    
     
     def append_test_json_file(self, email,password,agent_account):            
         new_valid_login =  {
@@ -104,8 +114,8 @@ class RegisterPage:
         target_url = current_url.rstrip('/') + "/auser/register"
 
         if current_url != target_url:
-         self.browser.get(target_url)
-         time.sleep(3)  # Replace with WebDriver wait if possible
+          self.browser.get(current_url)
+          time.sleep(3)  # Replace with WebDriver wait if possible
         else:
          print("Already on the target URL. Skipping navigation.")  
 

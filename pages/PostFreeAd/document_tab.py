@@ -3,6 +3,7 @@ import time
 from pages.PostFreeAd.locators import AddPropertyLocators
 from pages.basepage import BasePage
 from utilities.util import upload_files
+from selenium.webdriver.support.ui import WebDriverWait
 
 
 
@@ -11,6 +12,18 @@ class Documents(BasePage):
         def __init__(self, driver):
             super().__init__(driver)
             self.locators = AddPropertyLocators()
+            self.wait=WebDriverWait(self.browser, 10)
+
+        def is_loaded(self):
+         """Verify Description Tab is loaded."""
+         return self.wait_for_element(self.locators.success_message_docs)
+        
+        def upload_required_documents(self):
+            self.docs_tab_land()           
+            self.docs_tab_env()
+            self.docs_tab_local()
+            time.sleep(2)
+            self.assert_doc()
 
         def docs_tab_land(self):
              # upload land regitry doc

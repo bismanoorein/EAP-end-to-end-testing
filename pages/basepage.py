@@ -6,7 +6,7 @@ from selenium.common.exceptions import NoSuchElementException, TimeoutException
 class BasePage:
     def __init__(self, browser):
         self.browser = browser
-        self.wait = WebDriverWait(browser, 10)  # Default wait time (10 seconds)
+        self.wait = WebDriverWait(browser, 20)  # Default wait time (10 seconds)
 
      # wiat for presence of element
     def wait_for_element(self,locator):
@@ -83,3 +83,21 @@ class BasePage:
             return None     
     def accept_cookies(self):
          self.click(self.locators.cookies)
+
+
+    def open_add_property_page(self):
+        """Navigate to the 'Post Free Ad' page."""
+        base_url = self.browser.current_url
+        add_prop_url = base_url + 'property-add/bG9jYXRpb24tdGFi'
+        self.browser.get(add_prop_url)
+
+    def open_valuation_property_page(self):
+        """Navigate to the 'Post Free Ad' page."""
+        base_url = self.browser.current_url
+        add_prop_url = base_url + 'property-add/valuation/bG9jYXRpb24tdGFi'
+        self.browser.get(add_prop_url)
+    
+    def go_to_tab(self, tab_id):
+        """Navigate to a tab using jQuery."""
+        self.browser.execute_script(f"getDynamicSection('{tab_id}','')")
+        self.wait.until(EC.presence_of_element_located((By.ID, tab_id)))

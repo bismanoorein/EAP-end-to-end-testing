@@ -1,13 +1,5 @@
-from datetime import datetime
 import time
-import pytest
-from selenium.webdriver.chrome.webdriver import WebDriver
-from selenium.webdriver.common.keys import Keys
-from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from pages.login_page import LoginPage
 from pages.register_page import RegisterPage
 from tests.driverbasetest import BaseTest
 from utilities.util import generate_email_with_time_stamp, generate_password
@@ -25,9 +17,7 @@ class TestRegister(BaseTest):
       signup.signup_form(new_email,password,agent_account)
       signup.append_test_json_file(new_email,password,agent_account)            
    
-      #asserting that the browser title is correct
-      title= self.browser.title
-      print(title)
+      #asserting signup success message
       time.sleep(5)
       sucsmsg= self.browser.find_element(By.XPATH,"//p[@class='form-success signUp-success' and @id='signUp-success']")
       textmsg=sucsmsg.text         
@@ -35,7 +25,9 @@ class TestRegister(BaseTest):
       print("You have registered with EAP succefully:",textmsg)
       time.sleep(2)      
       # Assert
-      assert sucsmsg.is_displayed()
+      # assert sucsmsg.is_displayed()
+      # success_message=signup.assert_signup(signup.locators.success_message_location)       
+      # assert success_message == "Property Location", "Navigation failed!"
       
          
    

@@ -44,6 +44,16 @@ class MyPropertiesPage:
         # Click on the first 'href' link (edit button)
         edit_first.click()
         
+    def navigates_to_required_tab(self,url):
+        self.browser.get(url)
+        time.sleep(2)
+        pending_steps=self.browser.find_element(By.XPATH,"//div//a[@class='btn btn-link text-danger my-2']")
+        pending_steps-pending_steps.text
+        print(pending_steps)
+        self.browser.get(url)
+        time.sleep(2) 
+        edit=WebDriverWait(self.browser,10).until(EC.presence_of_all_elements_located(self.edit_button))
+        print(edit)    
         
 
         

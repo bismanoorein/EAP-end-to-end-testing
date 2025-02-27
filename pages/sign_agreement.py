@@ -30,7 +30,7 @@ class SIGNAGREEMENTPAGE:
         self.sign_apply=(By.XPATH,"//div[@class='modal dc-signature-panel type show']//button[@class='btn btn-primary apply']")
 
 
-    def sign_agrmnt(self):        
+    def sign_agremnt(self):        
         agrmnt=WebDriverWait(self.browser,10).until(EC.presence_of_element_located(self.Continue_agrmnt))
         agrmnt.click()
        

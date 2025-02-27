@@ -1,12 +1,44 @@
 import datetime
 from pages.basepage import BasePage
 from pages.PostFreeAd.locators import AddPropertyLocators
-from utilities.util import availability_date
+from selenium.webdriver.support.ui import WebDriverWait
+
 
 class Listing(BasePage):
      def __init__(self, driver):
         super().__init__(driver)
         self.locators = AddPropertyLocators()
+        self.wait = WebDriverWait(self.browser, 10)
+
+     def is_loaded(self):
+        """Verify listing Tab is loaded."""
+        return self.wait_for_element(self.locators.success_message_listing)
+     
+     def is_val_listing_loaded(self):
+        """Verify Listing Tab is loaded."""
+        return self.wait_for_element(self.locators.success_message_valuation_listing)
+
+     def fill_listing_details(self):
+        """Fill in the self details."""
+        self.select_structure("House")   # structure type is House
+        self.enter_carpet_area()
+        self.select_construction_year()
+        self.select_bedroom()
+        self.select_bathroom()
+        self.enter_availability_date()
+        self.add_external_info()        
+        self.set_visit_property_slot()
+
+     def fill_listing_valuation_details(self):
+        """Fill in the self details."""
+        self.select_structure("House")   # structure type is House
+        self.enter_carpet_area()
+        self.select_construction_year()
+        self.select_bedroom()
+        self.select_bathroom()
+        
+        
+        
 
      def select_structure(self, value_type): 
          # Add WebDriverWait with expected conditions
@@ -14,6 +46,7 @@ class Listing(BasePage):
         
      def enter_carpet_area(self)  :
         self.type(self.locators.carpet_area,1000)
+       
 
      def select_construction_year(self)  :
         self.select_from_dropdown(self.locators.completed_yr,'2020')   
@@ -26,13 +59,13 @@ class Listing(BasePage):
 
        
        # Select Availability handover date
-     def enter_availability_date(self):
-        date = availability_date()
-        format_date= datetime.date.strftime(date,"%d-%m-%Y") 
-        input_date=self.try_action(self.wait_for_element(self.locators.availability1))
-        print(input_date)            
-        if input_date:                              
-          self.browser.execute_script("$('.date-input').val(arguments[0]);",format_date)
+     def enter_availability_date(self):   
+         date=datetime.datetime.now()      
+         format_date = datetime.date.strftime(date,"%Y-%m-%d")
+         input_date=self.wait_for_element(self.locators.availability1)
+         print(input_date)            
+         if input_date:                              
+           self.browser.execute_script("$('.date-input').val(arguments[0]);",format_date)
          
      def add_external_info(self):          
          self.type(self.locators.external_info,"Extra information")
@@ -56,4 +89,6 @@ class Listing(BasePage):
          self.wait_for_jquery_to_complete()
          self.browser.execute_script('$(".swal-button--confirm").trigger("click")')
          #self.browser.find_element(self.close_slot).click()  # close property visit model       
-         
+      
+      
+           
