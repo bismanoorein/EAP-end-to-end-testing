@@ -56,6 +56,10 @@ class AddPropertyLocators:
         visit_modal=(By.ID, "btn-property-visit-modal")
         start_time=(By.CSS_SELECTOR, "input[name^='start_time']")
         end_time=(By.CSS_SELECTOR, "input[name^=\'end_time\']")
+        ongoing_rental_yes=(By.XPATH,"//div//input[@type='radio' and @id='yes_rental_agreement']")
+        continue_rental=(By.XPATH,"//div//input[@type='radio' and @id='yes_continue_rental_agreement']")
+        monthly_rent=(By.XPATH,"//div//input[@type='text' and @id='txtTenantRent']")
+        annual_rent_increment=(By.XPATH,"//div//input[@type='text' and @id='annual_rent_increment']")
 
         # Locators of Media tab
         success_message_media = (By.CSS_SELECTOR, "h5.text-warning")

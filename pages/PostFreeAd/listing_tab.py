@@ -1,4 +1,5 @@
 import datetime
+import time
 from pages.basepage import BasePage
 from pages.PostFreeAd.locators import AddPropertyLocators
 from selenium.webdriver.support.ui import WebDriverWait
@@ -26,7 +27,9 @@ class Listing(BasePage):
         self.select_bedroom()
         self.select_bathroom()
         self.enter_availability_date()
-        self.add_external_info()        
+        self.add_external_info() 
+        time.sleep(2)
+        self.rental_info()       
         self.set_visit_property_slot()
 
      def fill_listing_valuation_details(self):
@@ -69,6 +72,17 @@ class Listing(BasePage):
          
      def add_external_info(self):          
          self.type(self.locators.external_info,"Extra information")
+
+     def rental_info(self):
+         ongoing_rental_chkbox=self.wait_for_element_to_be_clickable(self.locators.ongoing_rental_yes)
+         self.browser.execute_script('arguments[0].click()', ongoing_rental_chkbox)
+         continue_yes=self.wait_for_element_to_be_clickable(self.locators.continue_rental)
+         self.browser.execute_script('arguments[0].click()',continue_yes )
+         self.wait_for_element(self.locators.monthly_rent)
+         self.type(self.locators.monthly_rent,15699)
+         self.wait_for_element(self.locators.annual_rent_increment)       
+         self.type(self.locators.annual_rent_increment,8)
+        
 
      def set_visit_property_slot(self):                   
            # Wait for property visit modal button to be clickable and trigger click event

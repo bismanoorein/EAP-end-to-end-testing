@@ -4,10 +4,13 @@
         {
             "email_address": "bisma.test+eapfeb@gmail.com",
             "password": "Fibq2'Fn"
+        },
+        {
+            "email_address": "bisma.test+2025_02_27_20_59_24@gmail.com",
+            "password": "Auto123@"
         }
     ],
     "valid_agent_logindetails": [
-        
         {
             "email_address": "bisma.test+2025_01_31_16_09_23+Agent@gmail.com",
             "password": "s#uF5gHXNp"
@@ -15,6 +18,10 @@
         {
             "email_address": "bisma.test+2025_02_13_16_59_49+Agent@gmail.com",
             "password": "7lKzf\\QipH"
+        },
+        {
+            "email_address": "bisma.test+2025_02_27_21_06_27+Agent@gmail.com",
+            "password": "Auto123@"
         }
     ],
     "invalid_logindetails": [],
@@ -48,6 +55,7 @@
             "password": "Auto123@"
         }
     ],
+
     "profile_details": [
         {
             "profile_url": "https://estateagentpower.com/profile",
@@ -62,6 +70,8 @@
             "nationality": "India"
         }
     ],
+
+
     "property_details": [
         {
             "titles": [

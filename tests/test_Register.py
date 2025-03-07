@@ -13,7 +13,8 @@ class TestRegister(BaseTest):
       signup=RegisterPage(self.browser)
       agent_account=False  
       new_email=generate_email_with_time_stamp()  
-      password= generate_password(8)
+      # password= generate_password(8)
+      password= "Auto123@"
       signup.signup_form(new_email,password,agent_account)
       signup.append_test_json_file(new_email,password,agent_account)            
    
@@ -97,7 +98,8 @@ class TestRegister(BaseTest):
                 
       base_email = parts[0] 
       new_email = f"{base_email}+Agent@gmail.com"
-      password=generate_password(10)
+      #password=generate_password(10)
+      password="Auto123@"
       signup.signup_form(new_email,password,agent_account) 
       signup.append_test_json_file(new_email,password,agent_account)           
    

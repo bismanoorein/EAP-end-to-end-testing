@@ -59,8 +59,7 @@ class  Test_Add_Prop(BaseTest):
         # Navigate to Listing Tab
         description.go_to_tab("listing-tab")
         listing = Listing(self.browser)
-        assert listing.is_loaded(), "Failed to load Listing Tab!"
-        
+        assert listing.is_loaded(), "Failed to load Listing Tab!"        
         listing.fill_listing_details()
 
         # Navigate to Media Tab
