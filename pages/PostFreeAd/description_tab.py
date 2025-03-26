@@ -18,7 +18,10 @@ class Description(BasePage):
     def is_val_description_loaded(self):
         """Verify Description Tab is loaded."""
         return self.wait_for_element(self.locators.success_message_valuation_description)
-
+   
+    def save_tab_details(self):
+        self.click(self.locators.submit_button_tosavetab)
+    
     def fill_property_description(self, property_details):
         """Fill in property self details."""
         random_title = random.choice(property_details['titles'])
@@ -33,6 +36,8 @@ class Description(BasePage):
         self.accept_less_than_min_offer()
         time.sleep(2)
         return random_title
+    
+    
     
     def fill_property_valuation_description(self, property_details):
         """Fill in property self details."""       

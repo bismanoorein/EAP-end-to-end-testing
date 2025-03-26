@@ -59,29 +59,25 @@ def pytest_runtest_makereport(item, call):
 @pytest.fixture(scope="class")
 def setup_and_teardown(request):
     driver = ReadConfigurations.read_configuration("basic info","browser")
+    device = ReadConfigurations.read_configuration("basic info","device")
     global browser
     browser = None
     if driver.__eq__("chrome"):
         # # Set up mobile emulation for Chrome
-    #     mobile_emulation = {
-    #          #"deviceName": "iPhone 12 Pro"  # You can choose other device names
-    #          "deviceMetrics": {
-    #                 "width": 390,          # Width of iPhone 12 Pro screen
-    #                 "height": 844,         # Height of iPhone 12 Pro screen
-    #                 "pixelRatio": 3.0      # Pixel ratio for iPhone 12 Pro
-    #                           },
-    # "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 14_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148 Safari/604.1"
-    #     }
-    #     chrome_options = Options()
-    #     # Set Chrome zoom level to 50%
-    #     chrome_options.add_argument("--force-device-scale-factor=0.5")
-    #     chrome_options.add_experimental_option("mobileEmulation", mobile_emulation)
-
-         #Pass chrome_options when initializing the Chrome WebDriver
-        #chrome_options = Options()
-        # browser = webdriver.Chrome(options=chrome_options)
-        
-        browser = webdriver.Chrome()
+        if device.__eq__("mobile"):
+           mobile_emulation = {
+                "deviceName": "iPhone 12 Pro",  # You can choose other device names    
+   
+            }
+           chrome_options = Options()
+           # Set Chrome zoom level to 50%
+           chrome_options.add_argument("--force-device-scale-factor=0.8")
+           chrome_options.add_experimental_option("mobileEmulation", mobile_emulation)
+          # Pass chrome_options when initializing the Chrome WebDriver
+          # chrome_options = Options()
+           browser = webdriver.Chrome(options=chrome_options)
+        else:
+           browser = webdriver.Chrome()
     elif driver.__eq__("firefox"):
         browser = webdriver.Firefox()
     elif driver.__eq__("edge"):

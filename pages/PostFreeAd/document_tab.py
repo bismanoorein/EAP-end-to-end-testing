@@ -5,9 +5,6 @@ from pages.basepage import BasePage
 from utilities.util import upload_files
 from selenium.webdriver.support.ui import WebDriverWait
 
-
-
-
 class Documents(BasePage):
         def __init__(self, driver):
             super().__init__(driver)

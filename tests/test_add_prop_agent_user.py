@@ -22,7 +22,7 @@ from selenium.webdriver.support import expected_conditions as EC
 class  Test_Add_Prop(BaseTest):    
   
      # Test Agent property Flow
-    def test_add_property_residential_for_AGENT(self,test_data):         
+    def test_add_property_residential_for_AGENT(self,test_data):       
         
         wait = WebDriverWait(self.browser, 10)   
          # Login
@@ -46,7 +46,7 @@ class  Test_Add_Prop(BaseTest):
         location=Location(self.browser)
         assert location.is_loaded(), "Failed to load Location Tab!"
         location.accept_cookies() 
-        location.fill_location_details(test_data['profile_details'])
+        location.fill_location_details(test_data['profile_details'][-1])
         location.set_map_location('29.334485587606', '76.940034751542')
 
         # Navigate to Description Tab

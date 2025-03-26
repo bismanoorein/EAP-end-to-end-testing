@@ -22,6 +22,8 @@ class LoginPage:
         self.login_button = (By.XPATH, "//div[@id='addloginbtn']//button[@type='button']")
         self.login_button_ref = (By.ID, "btn-login")
         self.my_acc=(By.LINK_TEXT,"My Account")
+        self.my_name=(By.XPATH,"//div//h2[@class='text-warning']")
+        self.my_popup=(By.XPATH,"//div//h5[@class='modal-title text-warning']")
         self.invalid_message=(By.XPATH,"//p[@class='signin-form-errors']")
         self.gmail_icon=(By.XPATH,"//a[@href='https://test.estateagentpower.com/login/google']")
         self.input_email_field=(By.ID,"identifierId")
@@ -81,9 +83,13 @@ class LoginPage:
     
     def retrieve_success_message(self):
           try:
-            # Wait for the element to be present and visible             
+            # Wait for the element to be present and visible                         
             success_login = self.browser.find_element(*self.my_acc).is_displayed()
-            return success_login
+            if success_login:
+                return success_login
+            else:
+                success_login_mobile=self.browser.find_element(*self.my_popup).is_displayed()
+                return success_login_mobile
           except NoSuchElementException:
                 print("NoSuchElementException: Element not found.")
                 self.browser.execute_script('$("#btnFetch").trigger("click")')  
@@ -91,8 +97,7 @@ class LoginPage:
                 message=login_failed_msg.text
                 print(message)
                 return False
-                #success_login=self.browser.find_element(*self.my_acc).is_displayed()
-                #return success_login
+               
 
     def retrieve_validation_error_message(self):
         return WebDriverWait(self.browser, 10).until(EC.presence_of_element_located((self.invalid_message))).is_displayed()

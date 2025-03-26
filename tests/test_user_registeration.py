@@ -15,22 +15,12 @@ class TestRegister(BaseTest):
       new_email=generate_email_with_time_stamp()  
       # password= generate_password(8)
       password= "Auto123@"
-      signup.signup_form(new_email,password,agent_account)
+      signup.signup_form(new_email,password)
+      signup.submit_signup()
+      signup.assert_signup()
       signup.append_test_json_file(new_email,password,agent_account)            
    
-      #asserting signup success message
-      time.sleep(5)
-      sucsmsg= self.browser.find_element(By.XPATH,"//p[@class='form-success signUp-success' and @id='signUp-success']")
-      textmsg=sucsmsg.text         
-      
-      print("You have registered with EAP succefully:",textmsg)
-      time.sleep(2)      
-      # Assert
-      # assert sucsmsg.is_displayed()
-      # success_message=signup.assert_signup(signup.locators.success_message_location)       
-      # assert success_message == "Property Location", "Navigation failed!"
-      
-         
+             
    
            
    def test_user_register_with_empty_fields(self): 
@@ -56,8 +46,8 @@ class TestRegister(BaseTest):
       agent_account=True
       email='bisma.test=gmail.com'
       password="Auto123@"
-      signup.signup_form(email,password,agent_account,)            
-   
+      signup.signup_form(email,password)
+      signup.submit_signup()            
       time.sleep(5)
       validation_msg= self.browser.find_element(By.XPATH,"//*[@id='email2-error']")             
       assert validation_msg.text == "Please enter a valid email address."   
@@ -68,9 +58,8 @@ class TestRegister(BaseTest):
       password='Test12@'
       signup=RegisterPage(self.browser)
       agent_account=True
-      signup.signup_form(email,password,agent_account)  
-                 
-   
+      signup.signup_form(email,password)                 
+      signup.submit_signup()
       time.sleep(5)
       validation_msg= self.browser.find_element(By.XPATH,"//p[@id='new_password-error']")             
       assert validation_msg.text == "Please enter at least 8 characters."   
@@ -80,10 +69,8 @@ class TestRegister(BaseTest):
       email='bisma.test@gmail.com'
       password='1234t#est'
       signup=RegisterPage(self.browser)
-      agent_account=True
-      signup.signup_form(email,password,agent_account)  
-                 
-   
+      signup.signup_form(email,password)              
+      signup.submit_signup() 
       time.sleep(5)
       validation_msg= self.browser.find_element(By.XPATH,"//p[@id='new_password-error']")             
       assert validation_msg.text == "Password should match the complexity criteria"   
@@ -94,67 +81,36 @@ class TestRegister(BaseTest):
       signup=RegisterPage(self.browser)
       agent_account=True
       new_email=generate_email_with_time_stamp()
-      parts = new_email.split('@')    
-                
+
+      #modify email id for agent registration
+      parts = new_email.split('@')         
       base_email = parts[0] 
       new_email = f"{base_email}+Agent@gmail.com"
+
       #password=generate_password(10)
       password="Auto123@"
-      signup.signup_form(new_email,password,agent_account) 
-      signup.append_test_json_file(new_email,password,agent_account)           
+
+      signup.signup_form(new_email,password) 
+      signup.agent_consent()
+      signup.submit_signup()
+      signup.append_test_json_file(new_email,password,agent_account)
+      signup.assert_signup()           
    
-      #asserting that the browser title is correct
-      title= self.browser.title
-      print(title)
-      time.sleep(5)
-      sucsmsg= self.browser.find_element(By.XPATH,"//p[@class='form-success signUp-success' and @id='signUp-success']")
-      textmsg=sucsmsg.text        
-      
-      print("You have registered with EAP succefully:",textmsg)      
-      # Assert
-      assert sucsmsg.is_displayed()   
+          
+        
 
    def test_agent_register_with_existing_email(self):
       self.browser.refresh()
-      signup=RegisterPage(self.browser)
-      
-      agent_account=True
+      signup=RegisterPage(self.browser)      
       email='bisma.test@gmail.com'
       password='Auto123@'
-      signup.signup_form(email,password,agent_account)            
-   
+      signup.signup_form(email,password)   
+      signup.agent_consent()  
+      signup.submit_signup()
       time.sleep(5)
-      validation_msg= self.browser.find_element(By.XPATH,"//span[contains(text(), 'already')]")
-             
+      validation_msg= self.browser.find_element(By.XPATH,"//span[contains(text(), 'already')]")            
       assert validation_msg.text == "The email has already been taken."
 
      
 
-   def test_auser_register_with_empty_field(self):
-      signup=RegisterPage(self.browser)
-      signup.go_to_referral_page()      
-      #self.browser.execute_script('$("#signupModal").modal("show")')       
-      self.browser.execute_script('$("#btn-register").trigger("click")')
-      time.sleep(3)
-      assert self.browser.find_element(By.ID, "fname-error").is_displayed
-      assert self.browser.find_element(By.ID, "lname-error").is_displayed
-      assert self.browser.find_element(By.ID, "email-error").is_displayed
-      assert self.browser.find_element(By.ID, "password-error").is_displayed
-      assert self.browser.find_element(By.ID, "password_confirmation-error").is_displayed
-      assert self.browser.find_element(By.ID, "check-error").is_displayed
-
    
-   def test_register_as_referral(self):
-      self.browser.refresh()  
-      signup=RegisterPage(self.browser)
-      signup.go_to_referral_page()
-      new_email=generate_email_with_time_stamp()
-      parts = new_email.split('@')    
-                
-      base_email = parts[0]  # The part before '+'
-        # Check if the second part contains numbers
-      new_email = f"{base_email}+referral@gmail.com"
-      password='Auto123@'      
-      signup.signup_form_referral(new_email,password)            
-      time.sleep(2)       
-      

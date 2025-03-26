@@ -4,17 +4,17 @@ import time
 from selenium.webdriver.common.by import By
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.common.keys import Keys
-
+from pages.basepage import BasePage
 from utilities.util import generate_email_with_time_stamp
+from selenium.webdriver.support.ui import WebDriverWait
 
-class RegisterPage:
+class RegisterPage(BasePage):
     def __init__(self, driver):
+        super().__init__(driver)
+        self.wait=WebDriverWait(self.browser, 10)
         self.browser = driver
-        #self.url = "https://test.estateagentpower.com/"
-        #self.url="http://estateagentpower.test/"
-        
-    
-    
+           
+       
 
   # Locators
         self.email_input = (By.ID, "email_login")
@@ -33,50 +33,63 @@ class RegisterPage:
         self.auto=(By.XPATH,"//input[@id='auto']")
         self.agent=(By.XPATH,"//div//input[@id='agent']")
 
-    def open(self):
-        self.browser.get(self.url)
-    
-    # fill the signup form for uSer and Agent
-    def signup_form(self,email,password,agent_account):  
+        
+    # fill the signup form for uSer and Agent      
+    def signup_form(self,new_email,password):  
         # wait to load page
         time.sleep(3)
-        self.browser.execute_script('$("#signupModal").modal("show")')     
-
+        #self.browser.execute_script('$("#signupModal").modal("show")')    
+        self.run_jquery('$("#signupModal").modal("show")') 
+        self.enter_firstname()
+        self.enter_lastname()
+        self.enter_email(new_email)
+        self.enter_password(password)
+        self.accept_tnc()
+        self.set_flag()
+        
         # enter user firstname and last name  
-        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a')
-        self.browser.find_element(*self.first_name).send_keys("EAPUSER")    
-        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a') 
+    def enter_firstname(self):    
+        self.type(self.first_name,Keys.CONTROL+'a')
+        self.type(self.first_name,'EAPUSER')  
+    
+    def enter_lastname(self):      
+        self.type(self.last_name,Keys.CONTROL+'a')         
         dt=datetime.datetime.now()
         lastname=dt.strftime("%B")
-        self.browser.find_element(*self.last_name).send_keys(lastname)                    
-        
+        self.type(self.last_name,lastname)                 
+
+    def enter_email(self,email):    
         # enter  email ID, password and confirm password
-        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a') 
-        self.browser.find_element(*self.email).send_keys(email)
-        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a') 
-        self.browser.find_element(*self.password).send_keys(password)  
-        self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a')      
-        self.browser.find_element(*self.password_confirm).send_keys(password)
+        self.type(self.email,Keys.CONTROL+'a')
+        self.type(self.email,email)
 
+    def enter_password(self,password):    
+        self.type(self.password,Keys.CONTROL+'a')
+        self.type(self.password,password) 
+        self.type(self.password_confirm,password)
+
+       
+    def accept_tnc(self):
          # accept terms and conditions    
-        self.browser.find_element(*self.terms).click()
+        self.click(self.terms)
 
+    def agent_consent(self):
         # check if user is external agent
-        if agent_account:
-            self.browser.find_element(*self.agent).click()
-
+        self.click(self.agent)
+    
+    def set_flag(self): 
         # set verification email id flag to 1
         auto=self.browser.find_element(By.XPATH,"//input[@id='auto']")
         self.browser.execute_script("arguments[0].setAttribute('value', 'YES')", auto)
-                  
-        # Click signup button to submit form          
-        self.browser.execute_script('$("#sign-up-btn").trigger("click")')
 
+                 
+        # Click signup button to submit form    
+    def submit_signup(self):      
+        self.run_jquery('$("#sign-up-btn").trigger("click")')
         # wait to submit form successfully
         time.sleep(3)
          
-        # add entry in test.json file fow login details
-
+    # add entry in test.json file fow login details
     def assert_signup(self):
        sucsmsg= self.browser.find_element(By.XPATH,"//p[@class='form-success signUp-success' and @id='signUp-success']")
        textmsg=sucsmsg.text    
@@ -109,20 +122,19 @@ class RegisterPage:
      #  signup form for Referral agent
     
     
-    def go_to_referral_page(self):
-        current_url = self.browser.current_url
-        target_url = current_url.rstrip('/') + "/auser/register"
+    # def go_to_referral_page(self):
+    #     current_url = self.browser.current_url
+    #     breakpoint()
+    #     target_url = current_url.rstrip('/') + "/auser/register"
 
-        if current_url != target_url:
-          self.browser.get(current_url)
-          time.sleep(3)  # Replace with WebDriver wait if possible
-        else:
-         print("Already on the target URL. Skipping navigation.")  
+    #     if current_url != target_url:
+    #       self.browser.get(target_url)
+    #       time.sleep(3)  # Replace with WebDriver wait if possible
+    #     else:
+    #      print("Already on the target URL. Skipping navigation.")  
 
     #  signup form for Referral agent
     def signup_form_referral(self,email,password):                
-        #self.browser.execute_script('$("#loginModal").modal("show")')
-        #self.browser.execute_script('$("#signupModal").modal("show")') 
         self.browser.find_element(*self.first_name).send_keys(Keys.CONTROL+'a')       
         self.browser.find_element(*self.first_name).send_keys("FirstName")     
         time.sleep(1) 

@@ -1,19 +1,12 @@
-import datetime
-import os
-import random
-import select
+
 import time
-import autoit
-from selenium.webdriver.support.ui import Select
-from typing import Self
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.action_chains import ActionChains 
 from selenium.common.exceptions import NoSuchElementException
-from pages.PostFreeAd.add_property import AddPropertyPage
 from utilities.util import availability_date, create_dob,generate_random_phone_number, upload_files
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium import webdriver
+
 
 
 class MyPropertiesPage:

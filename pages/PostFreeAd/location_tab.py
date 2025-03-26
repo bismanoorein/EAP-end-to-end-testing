@@ -12,30 +12,38 @@ class Location(BasePage):
     def is_loaded(self):
         """Verify Location Tab is loaded."""
         return self.wait_for_element(self.locators.success_message_location)
+    
+    def select_property_type(self):
+        self.wait_for_element(self.locators.property_type)
+        self.click(self.locators.property_type)  # select proeprty type residential
+        
+    def save_property_type(self):
+        self.click(self.locators.next_button)            
+        
 
     def fill_location_details(self, profile_details):
-        """Fill location details from test data."""
-        for address in profile_details:
-            country_name=address['country_name']
-            state_name=address['state_name']
-            city_name=address['city_name']
-            flat_num=address['flat_num']
-            street=address['street']
-            zipcode=address['zipcode']
-            self.set_country(country_name)
-            time.sleep(2)  
-            self.set_state(state_name)
-            time.sleep(2)  
-            self.set_city(city_name)
-            time.sleep(2)  
-            self.set_flatnum(flat_num)
-            time.sleep(2)  
-            self.set_street(street)
-            time.sleep(2)  
-            self.set_zipcode(zipcode)
-            time.sleep(2)  
-
-    
+        
+        """Fill location details from test data."""     
+        country_name=profile_details['country_name']
+        state_name=profile_details['state_name']
+        city_name=profile_details['city_name']
+        flat_num=profile_details['flat_num']
+        street=profile_details['street']
+        zipcode=profile_details['zipcode']
+        self.set_country(country_name)
+        time.sleep(2)  
+        self.wait_for_element(self.locators.state)
+        self.set_state(state_name)
+        time.sleep(2)  
+        self.wait_for_element(self.locators.city)
+        self.set_city(city_name)
+        time.sleep(2)     
+        self.set_flatnum(flat_num)  
+        time.sleep(2)  
+        self.set_pincode(zipcode)
+        time.sleep(2)  
+        self.set_street(street)      
+        time.sleep(2)  
 
     def set_country(self,country_name):
          # Wait for country dropdown to be present and select country by visible text
@@ -57,14 +65,18 @@ class Location(BasePage):
             # Send keys to flat number field
     def set_flatnum(self,flat_number):         
          self.type(self.locators.flat_number,flat_number)
-           
-
+    
+    
             # Send keys to street field
     def set_street(self,street):         
          self.type(self.locators.street,street)
     
-    def set_zipcode(self,zip):  
+    def set_pincode(self,zip):  
          self.type(self.locators.pincode,zip)
+    
+    def set_lat_long_mobile(self, latitude, longitude): 
+         self.type(self.locators.lat_mob,latitude) 
+         self.type(self.locators.long_mob,longitude)          
     
     def set_map_location(self, latitude, longitude):                 
               # Wait for latitude elements
@@ -97,6 +109,12 @@ class Location(BasePage):
          select_prop_residential = self.wait_for_element(self.locators.property_type)
          self.browser.execute_script('arguments[0].click()', select_prop_residential)
 
-    def accept_cookies(self):
-         self.click(self.locators.cookies)
+    def accept_cookies(self,device):
+         if device=='mobile':
+            self.click(self.locators.mob_cookies)
+         else:
+            self.click(self.locators.cookies)
+               
+
+        
          

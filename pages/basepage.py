@@ -2,6 +2,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import NoSuchElementException, TimeoutException
+from selenium.webdriver.common.action_chains import ActionChains
 
 class BasePage:
     def __init__(self, browser):
@@ -51,6 +52,11 @@ class BasePage:
     # Navigate to a specific URL
     def go_to_url(self, url):
         self.browser.get(url)
+    
+    def scroll_to(self,locator):
+        element=self.wait_for_element(locator)
+        actions = ActionChains(self)
+        actions.scroll_by_amount(element)
 
     def try_action(self, action, *args, **kwargs):
         """
@@ -81,9 +87,7 @@ class BasePage:
         except TimeoutException:
             print("Confirmation message not found within the timeout period.")
             return None     
-    def accept_cookies(self):
-         self.click(self.locators.cookies)
-
+    
 
     def open_add_property_page(self):
         """Navigate to the 'Post Free Ad' page."""
@@ -101,3 +105,5 @@ class BasePage:
         """Navigate to a tab using jQuery."""
         self.browser.execute_script(f"getDynamicSection('{tab_id}','')")
         self.wait.until(EC.presence_of_element_located((By.ID, tab_id)))
+
+    

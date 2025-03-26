@@ -6,7 +6,11 @@
             "password": "Fibq2'Fn"
         },
         {
-            "email_address": "bisma.test+2025_02_27_20_59_24@gmail.com",
+            "email_address": "bisma.test+2025_03_25_13_49_20@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2025_03_26_11_34_21@gmail.com",
             "password": "Auto123@"
         }
     ],
@@ -21,6 +25,14 @@
         },
         {
             "email_address": "bisma.test+2025_02_27_21_06_27+Agent@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2025_03_25_13_50_32+Agent@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2025_03_26_11_40_13+Agent@gmail.com",
             "password": "Auto123@"
         }
     ],
@@ -55,7 +67,6 @@
             "password": "Auto123@"
         }
     ],
-
     "profile_details": [
         {
             "profile_url": "https://estateagentpower.com/profile",
@@ -68,10 +79,20 @@
             "street": "ModelTown",
             "zipcode": "132103",
             "nationality": "India"
+        },
+        {
+            "profile_url": "https://estateagentpower.com/profile",
+            "id_proof": "C:\\Users\\dell\\VSCode\\idproof.pdf",
+            "address_proof": "C:\\Users\\dell\\VSCode\\addressproof.pdf",
+            "country_name": "United States",
+            "state_name": "California",
+            "city_name": "California City",
+            "flat_num": "56",
+            "street": " Dr Yorba Linda",
+            "zipcode": "91316",
+            "nationality": "United States"
         }
     ],
-
-
     "property_details": [
         {
             "titles": [

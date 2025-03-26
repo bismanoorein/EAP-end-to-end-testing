@@ -5,9 +5,12 @@ from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-import pandas as pd
 
-from pages.PostFreeAd.add_property import AddPropertyPage
+from pages.PostFreeAd.location_tab import Location
+from pages.basepage import BasePage
+
+
+
 
 class SEOClass:
     def __init__(self, driver):
@@ -51,19 +54,12 @@ class SEOClass:
             return canonical_url
         except NoSuchElementException:
             return "No canonical link found"
-        
-    def save_to_csv(self, filename):
-        df = pd.DataFrame(self.data)
-        if not os.path.isfile(filename):
-            df.to_csv(filename, index=False)
-        else:
-            df.to_csv(filename, mode='a', header=False, index=False)
-        print(f"Data saved to {filename}")
+    
          
 
-    def all_properties_page(self):
-        add_prop=AddPropertyPage(self.browser) 
-        add_prop.accept_cookies() 
+    def all_properties_page(self): 
+        cookies=Location(self.browser)     
+        cookies.accept_cookies() 
         time.sleep(2)             
         next_arrow=WebDriverWait(self.browser,10).until(EC.presence_of_all_elements_located((By.XPATH,"//div[@class='col-12 inner-page latest-properties']/div[2]/div[2]/nav/nav/ul/li[contains(@class,'page-item')]/a[(not(contains(@rel,'next')))]")))
         count=len(next_arrow)
