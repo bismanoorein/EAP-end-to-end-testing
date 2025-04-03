@@ -13,9 +13,7 @@ class Location(BasePage):
         """Verify Location Tab is loaded."""
         return self.wait_for_element(self.locators_mob.success_message_location)
     
-#     def select_property_type(self):
-#         self.wait_for_element(self.locators_mob.property_type)
-#         self.click(self.locators_mob.property_type)  # select proeprty type residential
+
         
     def save_property_type(self,property_type):
         self.prop_type(property_type)

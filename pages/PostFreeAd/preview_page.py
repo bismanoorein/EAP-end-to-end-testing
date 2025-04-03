@@ -42,6 +42,7 @@ class PreviewPage(BasePage):
          self.browser.execute_script('arguments[0].click()', accept_terms) 
          submit_button=self.wait_for_element_to_be_clickable(self.locators.submit_button)
          self.browser.execute_script('arguments[0].click()', submit_button)
+         time.sleep(2)
          
    
          

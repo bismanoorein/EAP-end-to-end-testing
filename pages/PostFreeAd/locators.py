@@ -108,15 +108,15 @@ class AddPropertyLocators:
         consent_checkbox=(By.XPATH,"//span[@class='label-text']")
 
         # Locators on preview page
-        success_message_preview = (By.XPATH, "//div[@class='col-sm-12 col-md-12 pt-2']//h4")
-        alert_msg=(By.XPATH,"")
+        success_message_preview = (By.XPATH, "//div//p[@class='alert alert-info']")
+        
         terms_condn=(By.XPATH,"//div//input[@id='accept_terms']")
         sign_agrmnt=(By.XPATH,"//div//button[@id='btn-sign-agreement']")
         alert_msg_to_submit_property=(By.XPATH,"//div[@class='col-12']//p[@class='alert alert-warning']")
         alert_msg_to_complete_profile=(By.XPATH,"")
         accept_term_chk=(By.XPATH,"//div/input[@id='accept_terms']")
         submit=(By.CSS_SELECTOR,".btn btn-warning btn-rounded m-2 sticky-button-submit")
-        submit_button=(By.XPATH,"//div//button[@id='submit-property-button']")
+        submit_button=(By.XPATH,"//div//button[@type='submit' and @id='submit-property-button']")
         submit_popup=(By.XPATH,"//p[contains(text(), 'submitted')]")
 
         # Locators on My Properties Page
@@ -131,9 +131,7 @@ class AddPropertyLocators:
         valuation_media_upload=(By.XPATH,"//div//button[@name='property_images']")
         
         valuation=(By.XPATH,"//div[@class='col-md-12']//button[@data-bs-target='#propertyEvaluation']")
-        name=(By.XPATH,"//div//input[@id='username' and @name='username']")
-           
-        email=(By.XPATH,"//div//input[@id='EmailId' and @name='email']")
-          
+        name=(By.XPATH,"//div//input[@id='username' and @name='username']")           
+        email=(By.XPATH,"//div//input[@id='EmailId' and @name='email']")          
         submit=(By.XPATH,"//div//button[@id='submit_val']")
        

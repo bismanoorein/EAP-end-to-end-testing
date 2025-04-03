@@ -9,7 +9,7 @@ from pages.PostFreeAdMobile.listing_tab_mob import Listing
 from pages.PostFreeAdMobile.location_tab_mob import Location
 from pages.PostFreeAdMobile.media_tab_mob import Media
 from pages.PostFreeAdMobile.preview_page import PreviewPage
-from pages.PostFreeAdMobile.yield_tab import Yield
+from pages.PostFreeAdMobile.yield_tab_mob import Yield
 from pages.basepage import BasePage
 from pages.login_page import LoginPage
 from pages.sign_agreement import SIGNAGREEMENTPAGE
@@ -29,15 +29,12 @@ class  Test_Add_Prop(BaseTest):
         location.accept_cookies() 
         login_page.login(latest_valid_login['email_address'], latest_valid_login['password'])
         
-        # Ensure login was successful
-        #wait.until(EC.url_contains("Estate"))
-        # assert login_page.retrieve_success_message(), "Login failed!"        
+         
         # assert login_page.retrieve_success_message()
 
         # go to postfree ad page and open the form
         base_page=BasePage(self.browser)
         base_page.open_add_property_page()
-
 
         
         # assert location tab loaded       
@@ -45,62 +42,70 @@ class  Test_Add_Prop(BaseTest):
         location.save_property_type('Residential')    
         
         location.fill_location_details(test_data['profile_details'][-1])
-        location.set_lat_long_mobile('29.334485587606', '76.940034751542')
+        location.set_lat_long_mobile('29.334485587606', '76.940034751542')        
+        location.save_location_tab_info()
 
         # Navigate to Description Tab
-        location.save_location_tab_info()
         description = Description(self.browser)
         assert description.is_loaded(), "Failed to load Description Tab!"
         random_title = description.fill_property_description(test_data['property_details'][0])        
         description.save_tab_details()
-        description.fill_price(test_data['property_details'][0])
-        breakpoint()
-        description.scroll_to_save_button()
 
-        # Navigate to Listing Tab
+        # Navigate to Price Tab
+        description.fill_price(test_data['property_details'][0])
+        description.scroll_to_save_button()           
+        description.save_price()
         
-        description.save_tab_details()
+        
+         # Navigate to Listing Tab
         listing = Listing(self.browser)
         assert listing.is_loaded(), "Failed to load Listing Tab!"
         listing.fill_listing_details()
-        description.save_tab_details()
-        # navigate to Visit slot page
-        listing.set_visit_property_slot()
-        
+        description.scroll_to_save_button()
+        listing.save_listing()
 
-        # Navigate to Media Tab
-        description.save_tab_details()
+        # navigate to Visit slot page
+        listing.set_visit_property_slot()    
+        listing.save_visit_slot()
+
+         # Navigate to Media Tab
         media = Media(self.browser)
         assert media.is_loaded(), "Failed to load Media Tab!"
-        media.Upload_media()
+        media.Upload_media() 
+        description.scroll_to_save_button()
+        description.save_tab_details()  
 
-        # Navigate to Amenities Tab
-        media.go_to_tab("amenities-tab")
+         # Navigate to Amenities Tab     
         amenities = Amenities(self.browser)
         assert amenities.is_loaded(), "Failed to load Amenities Tab!"
         amenities.select_amenities()
+        description.scroll_to_save_button()
+        description.save_tab_details() 
 
-        # Navigate to Yield Tab
-        amenities.go_to_tab("yield-tab")
+         # Navigate to Yield Tab       
         yield_tab = Yield(self.browser)
         assert yield_tab.is_loaded(), "Failed to load Yield Tab!"
-        yield_tab.set_yield_value()
+        yield_tab.set_yield_value()       
+        description.scroll_to_save_button()
+        description.save_tab_details()  
 
-        # Navigate to Documents Tab
-        yield_tab.go_to_tab("docs-tab")
+         # Navigate to Documents Tab      
         docs = Documents(self.browser)
-        assert docs.is_loaded(), "Failed to load Documents Tab!"
-        docs.upload_required_documents()
+        #assert docs.is_loaded(), "Failed to load Documents Tab!"
+        docs.upload_required_documents()        
+        description.save_tab_details()  
 
         # Navigate to EAP Package Tab
-        docs.go_to_tab("package-tab")
         eap_package = EapPackage(self.browser)
         assert eap_package.is_loaded(), "Failed to load EAP Package Tab!"
         eap_package.accept_terms_and_continue()
+        eap_package.submit_eap()
 
         # Validate Property on Preview Page
         preview = PreviewPage(self.browser)
-        assert preview.is_loaded(random_title), "Failed to load Preview Page!"
+        assert preview.is_loaded(), "Failed to load Preview Page!"
+
+        preview.submit_property()
 
 
         

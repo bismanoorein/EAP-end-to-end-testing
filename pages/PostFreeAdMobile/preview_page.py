@@ -9,9 +9,10 @@ class PreviewPage(BasePage):
     def __init__(self, driver):
         super().__init__(driver)
         self.locators = AddPropertyLocators()
-    def is_loaded(self,title):
-          """Verify preview page  is loaded."""
-          return self.wait_for_element(self.locators.success_message_preview)
+    
+    def is_loaded(self):
+        """Verify preview page  is loaded."""
+        return self.wait_for_element(self.locators.success_message_preview)
 
     def requires_profile_completion(self):
         success_message=self.wait_for_element(self.locators.success_message_preview)

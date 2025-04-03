@@ -15,9 +15,14 @@ class Listing(BasePage):
         """Verify listing Tab is loaded."""
         return self.wait_for_element(self.locators_mob.success_message_listing)
      
-   #   def is_val_listing_loaded(self):
-   #      """Verify Listing Tab is loaded."""
-   #      return self.wait_for_element(self.locators_mob.success_message_valuation_listing)
+     def save_listing(self):
+        save_listing=self.wait_for_element(self.locators_mob.save_listing)
+        self.browser.execute_script('arguments[0].click()', save_listing)
+
+
+     def save_visit_slot(self):
+        self.click(self.locators_mob.save_visit_slot)
+        time.sleep(2)
 
      def fill_listing_details(self):
         """Fill in the self details."""
@@ -29,7 +34,8 @@ class Listing(BasePage):
         self.enter_availability_date()      
         self.select_structure("House")
         time.sleep(2)
-        self.rental_info()       
+        self.rental_info()  
+        time.sleep(3)     
         
 
      def fill_listing_valuation_details(self):
@@ -66,7 +72,7 @@ class Listing(BasePage):
        
        # Select Availability handover date
      def enter_availability_date(self):   
-         date=datetime.datetime.now()      
+         date=datetime.datetime.now()+ datetime.timedelta(days=1)      
          format_date = datetime.date.strftime(date,"%d-%m-%Y")
          input_date=self.wait_for_element(self.locators_mob.availability_date)
          self.type(self.locators_mob.availability_date,format_date)
@@ -89,24 +95,4 @@ class Listing(BasePage):
 
      def set_visit_property_slot(self):     
         self.select_from_dropdown(self.locators_mob.select_day,'Monday')              
-         #   # Wait for property visit modal button to be clickable and trigger click event
-         # visit_day = self.wait_for_element_to_be_clickable(self.locators_mob.select_day)
-         # self.select_from_dropdown(self.locators_mob.select_day,'Monday')
-
-         # # Wait for input fields for start time and end time to be present and set values
-         # start_time_input = self.wait_for_element(self.start_time)
-         # self.browser.execute_script('arguments[0].value = "11:00"', start_time_input)
-
-         # end_time_input = self.wait_for_element(self.end_time)
-         # self.browser.execute_script('arguments[0].value = "15:00"', end_time_input)     
-                
-         # #self.browser.find_element(By.XPATH,"//div[@class='copy-days']//input[@value='SUNDAY']").click()    # mark checkbox sunday for same slot availablity
-         # self.browser.execute_script('$("#btn-save-slots").trigger("click")')  # save slots
-            
-         # self.browser.execute_script('$(".swal-button--confirm").trigger("click")') # Click ok on popup
-         # self.wait_for_jquery_to_complete()
-         # self.browser.execute_script('$(".swal-button--confirm").trigger("click")')
-         # #self.browser.find_element(self.close_slot).click()  # close property visit model       
-      
-      
-           
+        

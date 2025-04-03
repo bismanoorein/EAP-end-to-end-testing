@@ -16,8 +16,14 @@ class Description(BasePage):
         return self.wait_for_element(self.locators_mob.success_message_description)
     
        
-    def save_tab_details(self):
-        self.click(self.locators_mob.savenext_button)
+    def save_tab_details(self):  
+        save_details=self.wait_for_element(self.locators_mob.savenext_button)      
+        self.browser.execute_script('arguments[0].click()',save_details)
+        time.sleep(2)
+
+    def save_price(self):
+        save_price=self.wait_for_element(self.locators_mob.save_price)  
+        self.browser.execute_script('arguments[0].click()',save_price) 
     
     def fill_property_description(self, property_details):
         """Fill in property self details."""
@@ -37,7 +43,6 @@ class Description(BasePage):
         
     def scroll_to_save_button(self):
         save_button=self.wait_for_element(self.locators_mob.savenext_button)
-        # self.scroll_to(self.locators_mob.savenext_button)
         self.browser.execute_script("arguments[0].scrollIntoView();",save_button)
     
     

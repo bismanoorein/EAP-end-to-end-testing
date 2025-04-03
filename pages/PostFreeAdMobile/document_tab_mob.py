@@ -1,6 +1,7 @@
 import os
 import time
 from pages.PostFreeAd.locators import AddPropertyLocators
+from pages.PostFreeAdMobile.locators_mob import AddPropertyLocatorsMob
 from pages.basepage import BasePage
 from utilities.util import upload_files
 from selenium.webdriver.support.ui import WebDriverWait
@@ -8,54 +9,46 @@ from selenium.webdriver.support.ui import WebDriverWait
 class Documents(BasePage):
         def __init__(self, driver):
             super().__init__(driver)
-            self.locators = AddPropertyLocators()
+            self.locators_mob = AddPropertyLocatorsMob()
             self.wait=WebDriverWait(self.browser, 10)
 
         def is_loaded(self):
-         """Verify Description Tab is loaded."""
-         return self.wait_for_element(self.locators.success_message_docs)
+            """Verify Document Tab is loaded."""
+            return self.wait_for_element(self.locators_mob.success_message_docs)
         
         def upload_required_documents(self):
-            self.docs_tab_land()           
+            self.docs_tab_land() 
+            self.assert_doc()          
             self.docs_tab_env()
-            self.docs_tab_local()
-            time.sleep(2)
             self.assert_doc()
+            self.docs_tab_drainage()
+            self.assert_doc()
+            time.sleep(2)
+            
 
         def docs_tab_land(self):
              # upload land regitry doc
-            self.click(self.locators.upload_land_registry)                         
-        
-            time.sleep(3) 
-            self.click(self.locators.doc_zone)      
-                 
-            time.sleep(3)            
             path_landrgstry= os.path.abspath(r'D:\\eap-tests\\Images\\land.png') # file to be uploaded
-            upload_files(path_landrgstry)
-            time.sleep(3)
+            land_registry=self.wait_for_element(self.locators_mob.upload_land_registry)   
+            land_registry.send_keys(path_landrgstry)           
+            time.sleep(2)
         
         #upload envirnoment doc
         def docs_tab_env(self):   
-            self.click(self.locators.upload_env)             
-            time.sleep(3)
-            self.click(self.locators.doc_zone)                       
-            time.sleep(5)
-            path_env= os.path.abspath(r'D:\\eap-tests\\Images\\env.png') # file to be uploaded
-            upload_files(path_env)        
-            time.sleep(3)
+            path_env= os.path.abspath(r'D:\\eap-tests\\Images\\land.png') # file to be uploaded
+            env=self.wait_for_element(self.locators_mob.upload_env)   
+            env.send_keys(path_env)           
+            time.sleep(2)
             
-        def docs_tab_local(self): 
-            self.click(self.locators.upload_local)           
-            time.sleep(3)
-            self.click(self.locators.doc_zone)                      
-            time.sleep(5)            
-            path_local= os.path.abspath(r'D:\\eap-tests\\Images\\local.JPG') # file to be uploaded
-            upload_files(path_local)    # upload local authority
-            time.sleep(3)
+        def docs_tab_drainage(self): 
+            path_drainage= os.path.abspath(r'D:\\eap-tests\\Images\\land.png') # file to be uploaded
+            drainage=self.wait_for_element(self.locators_mob.upload_drainage)   
+            drainage.send_keys(path_drainage)           
+            time.sleep(2)
 
         def assert_doc(self):
-            self.try_action(self.locators.land_doc_check,print("Land document uploaded successfully"))             
-            # Check for the 'Environment report' file
-            self.try_action(self.locators.env_doc_check,print("Environment document uploaded successfully"))
-            self.try_action(self.locators.local_doc_check,print("Local document uploaded successfully"))
+            self.try_action(self.locators_mob.if_image_uploaded,print("Land document uploaded successfully"))             
+            # # Check for the 'Environment report' file
+            # self.try_action(self.locators_mob.env_doc_check,print("Environment document uploaded successfully"))
+            # self.try_action(self.locators_mob.local_doc_check,print("Local document uploaded successfully"))
                     

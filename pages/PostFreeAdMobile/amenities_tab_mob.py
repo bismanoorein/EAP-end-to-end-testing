@@ -1,6 +1,7 @@
 import datetime
 import random
 import time
+from pages.PostFreeAdMobile.locators_mob import AddPropertyLocatorsMob
 from pages.basepage import BasePage
 from pages.PostFreeAd.locators import AddPropertyLocators
 from utilities.util import availability_date
@@ -9,21 +10,20 @@ from selenium.webdriver.support.ui import WebDriverWait
 class Amenities(BasePage):
      def __init__(self, driver):
         super().__init__(driver)
-        self.locators = AddPropertyLocators()
+        self.locators_mob = AddPropertyLocatorsMob()
         self.wait=WebDriverWait(self.browser, 10)
 
      def is_loaded(self):
-         """Verify Description Tab is loaded."""
-         return self.wait_for_element(self.locators.success_message_amenities)
+         """Verify amenities Tab is loaded."""
+         return self.wait_for_element(self.locators_mob.success_message_amenities)
          
 
 
      def select_amenities(self): 
-         # Add WebDriverWait with expected conditions
-        checkboxes =self.wait_for_elements(self.locators.amenities_list)   
-        time.sleep(3)     
-        random_checkbox = random.choice(checkboxes)
-        self.browser.execute_script("arguments[0].checked = true;", random_checkbox)
+         # Add WebDriverWait with expected conditions   
+        amenity=self.wait_for_element(self.locators_mob.amenity)
+        self.browser.execute_script('arguments[0].click()', amenity)  
+ 
       
         
      def submit_valuation(self):
