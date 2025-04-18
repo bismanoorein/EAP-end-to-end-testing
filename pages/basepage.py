@@ -1,3 +1,4 @@
+import json
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -95,6 +96,12 @@ class BasePage:
         add_prop_url = base_url + 'property-add/bG9jYXRpb24tdGFi'
         self.browser.get(add_prop_url)
 
+    def open_page(self,url_slug):
+        """Navigate to the 'requested' page."""
+        base_url = self.browser.current_url
+        add_prop_url = base_url + url_slug
+        self.browser.get(add_prop_url)    
+
     def open_valuation_property_page(self):
         """Navigate to the 'Post Free Ad' page."""
         base_url = self.browser.current_url
@@ -106,4 +113,31 @@ class BasePage:
         self.browser.execute_script(f"getDynamicSection('{tab_id}','')")
         self.wait.until(EC.presence_of_element_located((By.ID, tab_id)))
 
+    def open_registration_page(self):
+        """Navigate to the 'registration' page."""
+        base_url = self.browser.current_url
+        add_prop_url = base_url + 'property-add/bG9jYXRpb24tdGFi'
+        self.browser.get(add_prop_url)
+
+    def append_test_json_file(self, email,password,agent_account):            
+        new_valid_login =  {
+                            'email_address': email,
+                            'password': password
+                             }
+        try:
+         with open('configurations/test.json', 'r') as file:                    
+                    data = json.load(file)
+        except FileNotFoundError:                    
+         data = {
+                        "valid_logindetails": []    
+                        }
+           # Append new login details to respective lists of users 
+        if agent_account==True:        
+            data['valid_agent_logindetails'].append(new_valid_login)            
+        else:
+            data['valid_logindetails'].append(new_valid_login)    
+
+                # Write updated data back to JSON
+        with open('configurations/test.json', 'w') as file:                
+                json.dump(data, file, indent=4)
     

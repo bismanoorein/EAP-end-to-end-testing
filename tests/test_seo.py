@@ -5,7 +5,6 @@ import pytest
 import requests
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.common.by import By
-from pages.PostFreeAd.add_property import AddPropertyPage
 from pages.seopage import  SEOClass
 from tests.driverbasetest import BaseTest
 from tests.conftest import prelogin_urls

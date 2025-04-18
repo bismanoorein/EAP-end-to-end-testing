@@ -3,10 +3,7 @@ from selenium.webdriver.common.by import By
 class Search:
     def __init__(self, driver):
         self.driver = driver
-        #self.url = "https://test.estateagentpower.com/"
-        self.url = "http://estateagentpower.test"
-                    
-
+        
         # Locators
         self.search_box = (By.ID, "search_city")
         self.search_icon = (By.ID, "search_button")

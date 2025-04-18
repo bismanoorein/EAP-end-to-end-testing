@@ -6,7 +6,7 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-from pages.PostFreeAd.location_tab import Location
+from pages.web.PostFreeAd.location_tab import Location
 from pages.basepage import BasePage
 
 

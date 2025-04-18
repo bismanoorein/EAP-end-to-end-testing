@@ -1,6 +1,5 @@
 {
     "valid_logindetails": [
-        {},
         {
             "email_address": "bisma.test+eapfeb@gmail.com",
             "password": "Fibq2'Fn"
@@ -8,7 +7,12 @@
         {
             "email_address": "bisma.test+2025_03_18_16_16_56@gmail.com",
             "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2025_04_17_11_18_37@gmail.com",
+            "password": "Auto123@"
         }
+        
     ],
     "valid_agent_logindetails": [
         {
@@ -29,6 +33,14 @@
         },
         {
             "email_address": "bisma.test+2025_03_26_11_40_13+Agent@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2025_04_15_11_37_43+Agent@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2025_04_17_11_33_16+Agent@gmail.com",
             "password": "Auto123@"
         }
     ],
