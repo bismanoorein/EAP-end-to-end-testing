@@ -1,9 +1,9 @@
 import time
 import pytest
-from tests.driverbasetest import BaseTest
+from utilities.driverbasetest import BaseTest
 from selenium.webdriver.common.by import By
 from pages.web.login_page import LoginPage
-from tests.conftest import test_data
+from conftest import test_data
 
 
 #@pytest.mark.usefixtures("setup_and_teardown", "test_data")      

@@ -10,20 +10,20 @@ class Valuation(BasePage):
 
     def navigate_to_valuation_form(self):
             base_url=self.browser.current_url
-            valuation_page_url=base_url+ 'property-add/valuation/bG9jYXRpb24tdGFi'
+            valuation_page_url=base_url+ 'https://staging.estateagentpower.com/valuation-intro'
             #valuation_page_url=base_url+'valuation-intro'
             self.browser.get(valuation_page_url)
 
     
 
     def free_property_valuation(self):
-            self.click(self.locators_mob.valuation)   
-            self.click(self.locators.name)   
-            self.type(self.locators.name,"Automated Valuation")
+            self.click(self.locators_mob.valuation_mobile)   
+            self.click(self.locators_mob.name)   
+            self.type(self.locators_mob.name,"Automated Valuation")
         #     time.sleep(2)  
-            self.click(self.locators.email)      
-            self.type(self.locators.email,"sellertest29+automated_valuation@gmail.com")        
+            self.click(self.locators_mob.email)      
+            self.type(self.locators_mob.email,"sellertest29+automated_valuation@gmail.com")        
         #     time.sleep(2)
-            self.click(self.locators.submit)
+            self.click(self.locators_mob.submit)
         
             

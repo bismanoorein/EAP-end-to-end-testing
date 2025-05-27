@@ -1,15 +1,11 @@
-
-
-
 import time
 import pytest
-from  selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from pages.search_property_page import Search
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from tests.driverbasetest import BaseTest
+from utilities.driverbasetest import BaseTest
   
   
 class TestSearch(BaseTest):

@@ -1,6 +1,7 @@
 import time
 from pages.basepage import BasePage
 from pages.web.PostFreeAd.locators import AddPropertyLocators
+from selenium.common.exceptions import TimeoutException
 
 class Location(BasePage):
     def __init__(self, browser):
@@ -64,40 +65,56 @@ class Location(BasePage):
                   
 
             # Send keys to flat number field
-    def set_flatnum(self,flat_number):         
-         self.type(self.locators.flat_number,flat_number)
-    
+    def set_flatnum(self,flat_number):       
+        try:                        
+            self.type(self.locators.flat_number,flat_number)            
+                    
+        except TimeoutException:
+            self.type(self.locators.flat_number_val,flat_number)
+                    
+      
     
             # Send keys to street field
     def set_street(self,street):         
          self.type(self.locators.street,street)
     
     def set_pincode(self,zip):  
-         self.type(self.locators.pincode,zip)
+        try:
+            self.type(self.locators.pincode,zip)
+        except TimeoutException:
+            self.type(self.locators.zipcode,zip)    
+
+     
+
     
     def set_lat_long_mobile(self, latitude, longitude): 
-         self.type(self.locators.lat_mob,latitude) 
-         self.type(self.locators.long_mob,longitude)          
+        self.type(self.locators.lat_mob,latitude) 
+        self.type(self.locators.long_mob,longitude)     
+         
     
     def set_map_location(self, latitude, longitude):                 
               # Wait for latitude elements
-               lat_elements = self.wait_for_elements(self.locators.latitude)
-             
+        try:
+            lat_elements = self.wait_for_elements(self.locators.latitude)
+        except TimeoutException:
+            lat_elements = self.wait_for_elements(self.locators.latitude_val) 
 
         # Use the first element if available
-               self.hidden_lat = lat_elements[0] if lat_elements else None
+        self.hidden_lat = lat_elements[0] if lat_elements else None
 
         # Wait for longitude elements
-               long_elements =self.wait_for_elements(self.locators.longitude)
-              
+        try:
+            long_elements =self.wait_for_elements(self.locators.longitude)
+        except TimeoutException:
+            long_elements =self.wait_for_elements(self.locators.longitude_val)  
 
         # Use the first element if available
-               self.hidden_long = long_elements[0] if long_elements else None
+        self.hidden_long = long_elements[0] if long_elements else None
  
         # Set values if elements are found
-               if self.hidden_lat is not None and self.hidden_long is not None:
-                self.browser.execute_script("arguments[0].value = arguments[1];", self.hidden_lat, latitude)
-                self.browser.execute_script("arguments[0].value = arguments[1];", self.hidden_long, longitude)    
+        if self.hidden_lat is not None and self.hidden_long is not None:
+            self.browser.execute_script("arguments[0].value = arguments[1];", self.hidden_lat, latitude)
+            self.browser.execute_script("arguments[0].value = arguments[1];", self.hidden_long, longitude)    
             
     def prop_type(self, property_type):
         if property_type=="Residential":

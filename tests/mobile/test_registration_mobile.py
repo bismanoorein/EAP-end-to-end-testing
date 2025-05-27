@@ -1,7 +1,7 @@
 import time
 from selenium.webdriver.common.by import By
 from pages.mobile.register_page_mobile import RegisterMobile
-from tests.driverbasetest import BaseTest
+from utilities.driverbasetest import BaseTest
 from utilities.util import generate_email_with_time_stamp, generate_password
 from selenium.common.exceptions import NoSuchElementException
 
@@ -22,7 +22,7 @@ class TestRegisteration(BaseTest):
 
       signup.open_signup_form()
       signup.submit_signup_form(new_email,password)
-      #signup.set_flag()
+      signup.set_flag()
       signup.assert_otp_screen()
       signup.append_test_json_file(new_email,password,agent_account)
 
@@ -47,7 +47,7 @@ class TestRegisteration(BaseTest):
       signup.select_agent()
       signup.accept_agency()
       signup.submit_signup_form(new_email,password)
-      #signup.set_flag()
+      signup.set_flag()
 
       signup.assert_otp_screen()
       

@@ -10,8 +10,8 @@ from pages.mobile.PostFreeAdMobile.preview_page import PreviewPage
 from pages.mobile.PostFreeAdMobile.yield_tab_mob import Yield
 from pages.basepage import BasePage
 from pages.mobile.login_page_mobile import LoginPage_Mobile
-from tests.conftest import test_data
-from tests.driverbasetest import BaseTest
+from conftest import test_data
+from utilities.driverbasetest import BaseTest
 
 
 @pytest.mark.usefixtures("setup_and_teardown", "test_data")  

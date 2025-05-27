@@ -3,8 +3,8 @@ import pytest
 from pages.web.login_page import LoginPage
 from pages.web.profile_page import ProfilePage
 from pages.sign_agreement import SIGNAGREEMENTPAGE
-from tests.driverbasetest import BaseTest
-from tests.conftest import setup_and_teardown
+from utilities.driverbasetest import BaseTest
+from conftest import setup_and_teardown
 from selenium.common.exceptions import ElementNotInteractableException
 @pytest.mark.usefixtures("setup_and_teardown", "test_data")  
 class TestProfile(BaseTest):  
@@ -18,8 +18,7 @@ class TestProfile(BaseTest):
         login = LoginPage(self.browser)
         login.login(email_address, password)
         time.sleep(5)  # Assuming you need a delay for the login process to complete   
-        profile_page = ProfilePage(self.browser)
-        profile_page.handle_pop_up()
+        profile_page = ProfilePage(self.browser)        
 
         browser=self.browser
         url=browser.current_url
@@ -39,18 +38,18 @@ class TestProfile(BaseTest):
                      
         # Enter profile details using data loaded from JSON
         time.sleep(3)
-        
+        profile_page.handle_pop_up()
         profile_page.input_details()  
+        profile_page.accept_cookies() 
         profile_page.verify_phone_number()    # Enter phone number and verify
         profile_page.select_place_of_birth(nationality) #Add nationality
-        time.sleep(3)
-        profile_page.accept_cookies() 
+        time.sleep(3)        
         profile_page.upload_files(id_file,address_proof_file)  #upload address and Id proof       
         profile_page.location_details(country,state,city,flat,street,zip)
         time.sleep(3)  # wait to enter address
         profile_page.save_details()
         time.sleep(3)
-        profile_page.pop_up_ok()       
+        #profile_page.pop_up_ok()       
         profile_page.go_to_next_page()        
         
 
@@ -122,7 +121,7 @@ class TestProfile(BaseTest):
            window_handles = profile_page.browser.window_handles
            profile_page.browser.switch_to.window(window_handles[1])
            sign_agreement=SIGNAGREEMENTPAGE(self)
-           sign_agreement.sign_agrmnt()
+           sign_agreement.sign_agremnt()
 
 
      def test_delete_user_agent_profile(self,test_data):

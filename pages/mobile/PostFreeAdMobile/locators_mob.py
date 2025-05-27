@@ -134,7 +134,8 @@ class AddPropertyLocatorsMob:
         success_message_valuation_media = (By.CSS_SELECTOR, "h4.blue-color mtooltip")
         valuation_media_upload=(By.XPATH,"//div//button[@name='property_images']")        
         valuation=(By.XPATH,"//div[@class='col-md-12']//button[@data-bs-target='#propertyEvaluation']")
+        valuation_mobile=(By.XPATH,"//div[@class='valuation-bnr']//button[@class='btn btn-warning radius-12 px-4 shadow']")
         name=(By.XPATH,"//div//input[@id='username' and @name='username']")           
         email=(By.XPATH,"//div//input[@id='EmailId' and @name='email']")          
-        submit=(By.XPATH,"//div//button[@id='submit_val']")
+        submit=(By.XPATH,"//div//button[@id='submit_val' or @text()='Submit']")
        

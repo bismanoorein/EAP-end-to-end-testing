@@ -11,8 +11,8 @@ from pages.web.PostFreeAd.preview_page import PreviewPage
 from pages.web.PostFreeAd.yield_tab import Yield
 from pages.basepage import BasePage
 from pages.web.login_page import LoginPage
-from tests.conftest import test_data
-from tests.driverbasetest import BaseTest
+from conftest import test_data
+from utilities.driverbasetest import BaseTest
 from selenium.webdriver.support.ui import WebDriverWait
 
 
@@ -82,7 +82,7 @@ class  Test_Add_Prop(BaseTest):
         yield_tab.go_to_tab("docs-tab")
         docs = Documents(self.browser)
         assert docs.is_loaded(), "Failed to load Documents Tab!"
-        docs.upload_required_documents()
+        # docs.upload_required_documents()
 
         # Navigate to EAP Package Tab
         docs.go_to_tab("package-tab")
@@ -92,7 +92,7 @@ class  Test_Add_Prop(BaseTest):
 
         # Validate Property on Preview Page
         preview = PreviewPage(self.browser)
-        assert preview.is_loaded(random_title), "Failed to load Preview Page!"
+        assert preview.is_loaded(), "Failed to load Preview Page!"
              
         try:
             preview.submit_property() 

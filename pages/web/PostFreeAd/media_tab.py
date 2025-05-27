@@ -31,7 +31,7 @@ class Media(BasePage):
         
     def Upload_property_image(self):       
         self.click(self.locators.image_drag_drop_zone)          
-        img_path1 =os.path.abspath(r'C:\\Users\\dell\\VSCode\\property.jpg') # image to be uploaded
+        img_path1 =os.path.abspath(r'C:\\Users\\dell\\VSCode\\eap-tests\\Docs\\property.jpg') # image to be uploaded
         upload_files(img_path1)       
                
     def assert_image(self):

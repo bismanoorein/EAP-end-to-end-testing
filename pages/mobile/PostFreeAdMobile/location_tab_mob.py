@@ -17,6 +17,7 @@ class Location(BasePage):
         
     def save_property_type(self,property_type):
         self.prop_type(property_type)
+        self.browser.execute_script("")
         self.click(self.locators_mob.next_button)            
         
 
@@ -97,7 +98,8 @@ class Location(BasePage):
          self.browser.execute_script('arguments[0].click()', select_prop_residential)
 
     def accept_cookies(self):
-        self.click(self.locators_mob.mob_cookies)
+        setcookies=self.wait_for_element(self.locators_mob.mob_cookies)
+        self.browser.execute_script("arguments[0].click()",setcookies)
          
                
 

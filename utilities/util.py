@@ -38,8 +38,7 @@ def availability_date():
     return format_date,current_time
 
 
-def upload_files(path): 
-    
+def upload_files(path):     
     handle = "[CLASS:#32770; TITLE:Open]"
     autoit.win_wait(handle, 100)
     time.sleep(5)

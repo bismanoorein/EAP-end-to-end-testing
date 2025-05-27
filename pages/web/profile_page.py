@@ -5,16 +5,17 @@ from selenium.webdriver.support.ui import Select
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.action_chains import ActionChains 
 from selenium.common.exceptions import NoSuchElementException
+from pages.basepage import BasePage
 from utilities.util import create_dob,generate_random_phone_number
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
 from selenium.common.exceptions import ElementNotInteractableException
 
-class ProfilePage:
+class ProfilePage(BasePage):
     def __init__(self, driver):
         self.browser = driver
-                
+        self.wait=WebDriverWait(self.browser, 10)               
 
         # Locators
         self.fname = (By.ID, "first_name")
@@ -42,23 +43,22 @@ class ProfilePage:
         self.company_country=(By.XPATH,"//div//select[@id='company_country']")
         self.company_address=(By.XPATH,"//div//input[@id='company_address']")
         self.company_consent=(By.XPATH,"//div//input[@id='consent_for_company']")
-        self.alert_pop_up=(By.XPATH,"//div[@class='modal fade show']")
-        self.close_alert=(By.XPATH,"//div[@id='ProfileIncompleteModal']//div[@class='modal-header']//button[@class='btn-close']")
+        self.verification_pop_up=(By.XPATH,"//div[@class='modal fade show']")
+        self.alert_pop_up=(By.XPATH,"//div[@class='modal-header']//h5[@id='Profile-IncompleteModalLabel']")
+        self.close_alert=(By.XPATH,"//div[@id='initiateVerificationModal']//div[@class='modal-footer']//button[@class='btn btn-default']")
 
 
         
     
-    def input_details(self):
-        #self.browser.find_element(*self.fname).send_keys(fname)
-        #self.browser.find_element(*self.lname).send_keys(lname)      
+    def input_details(self):            
         ph_no= generate_random_phone_number()
-        phno=self.browser.find_element(*self.phone_number)
-        phno.click()
-        phno.clear()
-        phno.send_keys(ph_no)
+        #phno=self.wait_for_element(self.phone_number)
+        self.click(self.phone_number)
+        #phno.clear()
+        self.type(self.phone_number,ph_no)
         date_of_birth=create_dob()
         
-        dob=self.browser.find_element(*self.dob)
+        dob=self.wait_for_element(self.dob)
         print(dob)
         self.browser.execute_script('arguments[0].value = "2006-05-13"', dob)
         #self.browser.execute_script('$(".dob-input").val(arguments[0]);',date_of_birth)  
@@ -104,6 +104,7 @@ class ProfilePage:
 
     def upload_files(self,idproof,addressproof):
          self.browser.find_element(*self.id_proof).send_keys(idproof)
+         time.sleep(1)
          self.browser.find_element(*self.address_proof).send_keys(addressproof)
 
     def location_details(self,country_name,state_name,city_name,flat_number,street,zip):
@@ -192,7 +193,8 @@ class ProfilePage:
          self.browser.find_element(*self.cookies).click()
 
     def save_details(self):
-        self.browser.find_element(*self.save_button).click() 
+        save=self.browser.find_element(*self.save_button)
+        self.browser.execute_script("arguments[0].click();",save)
         #self.browser.execute_script('$(".btn btn-rounded btn-success mx-1").trigger("click")')
 
           
@@ -244,12 +246,14 @@ class ProfilePage:
 
     def handle_pop_up(self):
         #self.browser.switch_to.window(self.browser.window_handles[-1])
-        alert=self.browser.find_element(*self.alert_pop_up)        
+        alert=self.browser.find_element(*self.verification_pop_up)        
         if alert:
             assert alert.is_displayed
             print(alert.text)
             dismiss=self.browser.find_element(*self.close_alert)
             dismiss.click()
+            self.go_to_basic_details_tab()
+    
     
     def initiate_verification(self):
         try:

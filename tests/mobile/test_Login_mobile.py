@@ -1,12 +1,12 @@
 import time
 import pytest
-from tests.driverbasetest import BaseTest
+from utilities.driverbasetest import BaseTest
 from selenium.webdriver.common.by import By
 from pages.mobile.login_page_mobile import LoginPage_Mobile
-from tests.conftest import test_data
+from conftest import test_data
 
 
-#@pytest.mark.usefixtures("setup_and_teardown", "test_data")      
+   
 class TestLogin(BaseTest):
     @pytest.mark.usefixtures("setup_and_teardown", "test_data")     
     def test_successful_login(self, test_data):       

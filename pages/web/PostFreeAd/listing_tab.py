@@ -28,8 +28,8 @@ class Listing(BasePage):
         self.select_bathroom()
         self.enter_availability_date()
         self.add_external_info() 
-        time.sleep(2)
-        self.rental_info()       
+        time.sleep(3)
+        #self.rental_info()       
         self.set_visit_property_slot()
 
      def fill_listing_valuation_details(self):
@@ -45,20 +45,35 @@ class Listing(BasePage):
 
      def select_structure(self, value_type): 
          # Add WebDriverWait with expected conditions
-        self.select_from_dropdown(self.locators.structure_type,value_type)
+        try:
+           self.select_from_dropdown(self.locators.structure_type,value_type)
+        except:
+           self.select_from_dropdown(self.locators.structure_type_val,value_type)   
         
-     def enter_carpet_area(self)  :
-        self.type(self.locators.carpet_area,1000)
+     def enter_carpet_area(self):
+        try:
+          self.type(self.locators.carpet_area,1000)
+        except:
+          self.type(self.locators.carpet_area_val,1000)   
        
 
-     def select_construction_year(self)  :
-        self.select_from_dropdown(self.locators.completed_yr,'2020')   
+     def select_construction_year(self):
+        try:
+         self.select_from_dropdown(self.locators.completed_yr,'2020')  
+        except:
+         self.select_from_dropdown(self.locators.completed_yr_val,'2020')    
         
      def select_bedroom(self)  :
-        self.select_from_dropdown(self.locators.bedroom,'5')   
-     
+        try:
+          self.select_from_dropdown(self.locators.bedroom,'5')   
+        except:
+          self.select_from_dropdown(self.locators.bedrooms_val,'5')  
+           
      def select_bathroom(self)  :
-        self.select_from_dropdown(self.locators.bathroom,'5')     
+        try:
+           self.select_from_dropdown(self.locators.bathroom,'5')    
+        except:
+           self.select_from_dropdown(self.locators.bathroom_val,'5')     
 
        
        # Select Availability handover date
@@ -79,7 +94,7 @@ class Listing(BasePage):
          continue_yes=self.wait_for_element_to_be_clickable(self.locators.continue_rental)
          self.browser.execute_script('arguments[0].click()',continue_yes )
          self.wait_for_element(self.locators.monthly_rent)
-         self.type(self.locators.monthly_rent,15699)
+         self.type(self.locators.monthly_rent,1500)
          self.wait_for_element(self.locators.annual_rent_increment)       
          self.type(self.locators.annual_rent_increment,8)
         

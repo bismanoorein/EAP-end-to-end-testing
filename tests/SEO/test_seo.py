@@ -6,8 +6,8 @@ import requests
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.common.by import By
 from pages.seopage import  SEOClass
-from tests.driverbasetest import BaseTest
-from tests.conftest import prelogin_urls
+from utilities.driverbasetest import BaseTest
+from conftest import prelogin_urls
 
 
 @pytest.mark.usefixtures("setup_and_teardown","prelogin_urls")
@@ -25,9 +25,7 @@ class TestSEOTask(BaseTest):
              if canonical_link!=url:
                   print(f"Both are same not same")
                   seo_page.save_to_csv(filename) 
-                  print(f"Canonical Link: {canonical_link}",url)
-
-             
+                  print(f"Canonical Link: {canonical_link}",url)             
              seo_page.check_forms(url)   
          
   
@@ -105,10 +103,10 @@ class TestSEOTask(BaseTest):
          except requests.exceptions.RequestException as e:
                 print(f"Link {prop_url} failed with error: {e}")
 
-    def test_reponse_of_pages(self,test_data) :
+    def test_reponse_of_pages(self,prelogin_urls) :
          output_file=os.path.abspath('C:\\Users\\dell\\VSCode\\eap-tests\\response_url.txt')
          response_with_url = []
-         for link in test_data['urls_list2']:           
+         for link in prelogin_urls['urls_list2']:           
             try:
                 self.browser.get(link) 
                 time.sleep(1)
@@ -122,12 +120,10 @@ class TestSEOTask(BaseTest):
   
     def test_convert_url(self):
         try:
-            file=os.path.abspath('C:\\Users\\dell\\VSCode\\eap-tests\\url.txt')
-
-            with open(file, 'r') as file:
+            file=os.path.abspath('C:\\Users\\dell\\VSCode\\eap-tests\\urls.txt')
+            with open(file, 'r', encoding='utf-8') as file:
                lines = file.readlines()  # Read the file line by line
             
-
             urls = []
 
             # Iterate through the lines and filter URLs

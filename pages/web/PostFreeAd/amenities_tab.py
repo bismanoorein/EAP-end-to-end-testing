@@ -24,10 +24,14 @@ class Amenities(BasePage):
         time.sleep(3)     
         random_checkbox = random.choice(checkboxes)
         self.browser.execute_script("arguments[0].checked = true;", random_checkbox)
+     
+     def go_to_preview(self):
+         save_button=self.wait_for_element(self.locators.save_amenities)   
+         self.browser.execute_script("arguments[0].click();", save_button)
       
         
      def submit_valuation(self):
-        submit=self.wait_for_element(self.locators.submit_button_valuation)
+        submit=self.wait_for_element(self.locators.submit_button)
         self.browser.execute_script('arguments[0].click()', submit)        
         time.sleep(2)
 

@@ -1,7 +1,7 @@
 import time
 from selenium.webdriver.common.by import By
 from pages.web.register_page import RegisterPage
-from tests.driverbasetest import BaseTest
+from utilities.driverbasetest import BaseTest
 from utilities.util import generate_email_with_time_stamp, generate_password
 from selenium.common.exceptions import NoSuchElementException
 

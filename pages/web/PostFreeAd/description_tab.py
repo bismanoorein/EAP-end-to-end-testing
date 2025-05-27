@@ -2,7 +2,7 @@ import random
 import time
 from pages.web.PostFreeAd.locators import AddPropertyLocators
 from pages.basepage import BasePage
-from selenium.common.exceptions import NoSuchElementException
+from selenium.common.exceptions import NoSuchElementException,TimeoutException
 from selenium.webdriver.support.ui import WebDriverWait
 
 class Description(BasePage):
@@ -67,8 +67,10 @@ class Description(BasePage):
 
     def enter_property_description(self, property_description):
         # Wait for the self field to be visible
-        self.type(self.locators.description,property_description)
-        
+        try:            
+           self.type(self.locators.description,property_description)
+        except TimeoutException:
+           self.type(self.locators.description_val,property_description)
             
     def select_property_status(self,select_status):    
         self.select_from_dropdown(self.locators.prop_status,select_status)

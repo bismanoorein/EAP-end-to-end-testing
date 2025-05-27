@@ -17,11 +17,12 @@ class EapPackage(BasePage):
         self.navigate_to_preview()
 
 
-
-
     def accept_terms(self): 
-        self.click(self.locators.consent_checkbox)
+        checkbox=self.wait_for_element(self.locators.consent_checkbox)
+        self.browser.execute_script("arguments[0].click()",checkbox)
         
         
     def navigate_to_preview(self):
-        self.browser.execute_script("getDynamicSection('preview-tab','')")
+        # self.browser.execute_script("getDynamicSection('preview-tab','')")
+        save_preview_button=self.wait_for_element(self.locators.save_preview_button)
+        self.browser.execute_script("arguments[0].click()",save_preview_button)

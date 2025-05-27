@@ -17,12 +17,15 @@ class AddPropertyLocators:
         city=(By.XPATH,"//select[ @id='city']")
         #flat_number=(By.NAME,"flat_no")
         flat_number=(By.XPATH,"//input[@id='formatted_address_1' and @name='address']")
+        flat_number_val=(By.XPATH,"//input[@id='flat_no' and @name='address']")
         house_num=(By.XPATH,"//input[@id='address' and @name='address']")
         street=(By.XPATH,"//input[@id='street' and @name='street']")
         pincode=(By.XPATH,"//input[@placeholder='Zip Code/Post code' and @id='postcode']")
         zipcode=(By.XPATH,"//input[@id='zipcode' and @name='zipcode']")
         latitude=(By.NAME, "txtLatitude")
+        latitude_val=(By.XPATH, "//div//*[@name='latitude']")
         longitude=(By.NAME, "txtLongitude")
+        longitude_val=(By.XPATH, "//div//*[@name='longitude']")
         lat_mob=(By.XPATH,"//input[@id='latitude' and @name='latitude']")
         long_mob=(By.XPATH,"//input[@id='longitude' and @name='longitude']")
         success_message_location = (By.CSS_SELECTOR, "h5.text-warning")
@@ -34,6 +37,7 @@ class AddPropertyLocators:
         title=(By.XPATH,"//input[@name='txtTitle' and @id='txtTitle']")
         #description=(By.XPATH, "//div[@class='note-editable']")
         description=(By.XPATH,"//div//*[@id='txtDescription' and @placeholder='Description']")
+        description_val=(By.XPATH,"//div//*[@id='description' and @placeholder='Description']")
         prop_status=(By.XPATH, "//div//select[@id='hotoffer_text' or @id='property_status']")
         prop_ownership=(By.XPATH,"//div[@id='slidingDiv']//input[@id='free_hold']")
         shared=(By.ID,"no_shared")
@@ -47,10 +51,15 @@ class AddPropertyLocators:
         # Locators of listing tab
         success_message_listing = (By.CSS_SELECTOR, "h5.text-warning")
         structure_type=(By.XPATH, "//div//select[@id='lstStructureType']")
+        structure_type_val=(By.XPATH, "//div//select[@id='structureType']")
         carpet_area=(By.ID, "txtSizeNumber")
+        carpet_area_val=(By.XPATH, "//div//*[@name='carpet_area' and @class='form-control only_number']")
         completed_yr =(By.ID, "lstYear")
+        completed_yr_val=(By.XPATH,"//div[@class='mb-3']//select[@name='YearBuilt' and @class='form-select ']")
         bedroom= (By.ID, "txtBedrooms")
+        bedrooms_val=(By.XPATH,"//div[@class='mb-3']//select[@name='bedrooms' and @class='form-select ']")
         bathroom=(By.ID, "txtBathrooms")
+        bathroom_val=(By.XPATH,"//div[@class='mb-3']//select[@name='bathrooms' and @class='form-select ']")
         availability=(By.XPATH, "//div//input[@name='txtAvailableDate'  and @placeholder='dd-mm-yyyy']")
         availability1=(By.XPATH, "//div[@class='input-group']//input[@name='txtAvailableDate']")  
         date_css=(By.CSS_SELECTOR, ".date-input")  
@@ -73,10 +82,11 @@ class AddPropertyLocators:
        
         # Locators of Amenities tab  
         success_message_amenities = (By.CSS_SELECTOR, "h5.text-warning")
-        amenities_list= (By.ID, "amenities_list") 
-        submit_button_valuation=(By.XPATH,"//div//button[@id='amenities_submit']")
+        amenities_list= (By.XPATH, "//div[@id='append_amenity']//*[@id='amenities_list']") 
+        # submit_button_valuation=(By.XPATH,"//div//button[@id='amenities_submit']")
         swal_msg=(By.XPATH,"//div[@class='swal-modal']//div[@class='swal-text']") 
-        okay=(By.XPATH,"//div//button[@class='swal-button swal-button--confirm']")   
+        okay=(By.XPATH,"//div//button[@class='swal-button swal-button--confirm']")  
+        save_amenities=(By.XPATH,"//div//button[@id='saveProperty']") 
 
         # Locators of yield tab
         success_message_yield = (By.CSS_SELECTOR, "h4.text-warning")
@@ -103,7 +113,10 @@ class AddPropertyLocators:
         # Locators on EAP Package tab
         success_message_eap_package = (By.CSS_SELECTOR, "h4.text-warning")
         percentage=(By.XPATH,"//input[@id='percent_sign']")
-        consent_checkbox=(By.XPATH,"//span[@class='label-text']")
+        consent_checkbox=(By.XPATH,"//div//label//input[@id='pltfrms_consent']")
+        consent_referral_code=(By.XPATH,"//div//label//input[@id='eap-refer']")
+        referral_box=(By.XPATH,"//div//label//input[@id='refer-eap-text']")
+        save_preview_button=(By.XPATH,"//div//button[normalize-space(.)='SAVE & PREVIEW']")
 
         # Locators on preview page
         success_message_preview = (By.XPATH, "//div//p[@class='alert alert-info']")
@@ -126,7 +139,7 @@ class AddPropertyLocators:
         success_message_valuation_listing = (By.CSS_SELECTOR, "h4.blue-color mb-1")
         success_message_valuation_media = (By.CSS_SELECTOR, "h4.blue-color mtooltip")
 
-        valuation_media_upload=(By.XPATH,"//div//button[@name='property_images']")
+        valuation_media_upload=(By.XPATH,"//div[@class='dropzone dz-clickable ui-sortable' and @id='myDrop']")
         
         valuation=(By.XPATH,"//div[@class='col-md-12']//button[@data-bs-target='#propertyEvaluation']")
         name=(By.XPATH,"//div//input[@id='username' and @name='username']")           
