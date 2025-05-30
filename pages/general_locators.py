@@ -56,4 +56,11 @@ class General_Locators:
 #     gmail_password=(By.XPATH,"//div[@class='Xb9hP']//*[@type='password']")
 #     error_msg=(By.XPATH,"//div//p[@class='signin-form-errors']")
      
+
+     # Search page Locators
+
+     # Locators
+    search_box = (By.ID, "search_city")
+    search_icon = (By.ID, "search_button")
+    property_type=(By.XPATH,"//div//select[@class='form-select form-select-sm' and @id='filter_listing_type']")
     

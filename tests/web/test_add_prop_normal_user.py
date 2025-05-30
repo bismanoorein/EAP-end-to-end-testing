@@ -97,13 +97,7 @@ class  Test_Add_Prop(BaseTest):
         except Exception as e:  
             print(f"Not submitted successfully: {e}") 
             
-        # Handle Profile Completion & Agreement
-        # if preview.requires_profile_completion():
-        #     print("User profile is not complete")
-        # else:
-        #     preview.open_sign_agreement()
-        #     sign_agreement = SIGNAGREEMENTPAGE(self.browser)
-        #     sign_agreement.sign_agremnt()
+        
 
     def test_add_property_residential_without_documents_for_normal_user(self,test_data):               
          # Login

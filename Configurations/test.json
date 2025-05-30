@@ -11,6 +11,10 @@
         {
             "email_address": "bisma.test+2025_04_17_11_18_37@gmail.com",
             "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.noorein+staging@digitsc.in",
+            "password": "Test123@"
         }
     ],
     "valid_agent_logindetails": [
