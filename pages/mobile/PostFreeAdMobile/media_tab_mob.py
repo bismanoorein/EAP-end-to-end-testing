@@ -20,9 +20,9 @@ class Media(BasePage):
         """Fill in the self details."""          
         self.Upload_property_image()
         self.assert_image()
-        time.sleep(2)
+        time.sleep(3)
         self.upload_floor_plan()
-        time.sleep(2)
+        time.sleep(3)
 
     def Upload_media_valuation(self):
         """Fill in the self details."""   

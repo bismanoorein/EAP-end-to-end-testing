@@ -75,3 +75,27 @@ class SEOClass:
            next_arrow[-1].click()
            self.browser.execute_script('$(".page-link").trigger("click")')
          
+
+    def get_all_href_links(self,url):
+        self.browser.get(url)
+        href_links = []
+
+        links=self.browser.execute_script("""const links = document.querySelectorAll('a');
+                                        links.forEach((link, index) => {
+                                            console.log(`${index + 1}: ${link.href}`);
+                                        });""")
+        with open("href_links.txt", "w") as file:
+            for link in links:
+                href = link.get_attribute("href")
+                if href:
+                    href_links.append(href)
+                    file.write(f"{href}\n")
+        # try:
+        #     elements = self.browser.find_elements(By.TAG_NAME, "a")
+        #     for element in elements:
+        #         href = element.get_attribute("href")
+        #         if href:
+        #             href_links.append(href)
+        #     return href_links
+        # except NoSuchElementException:
+        #     return "No links found on the page."

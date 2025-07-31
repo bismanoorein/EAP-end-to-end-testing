@@ -24,6 +24,7 @@ class Description(BasePage):
     
     def fill_property_description(self, property_details):
         """Fill in property self details."""
+        self.wait_for_element(self.locators.title)
         random_title = random.choice(property_details['titles'])
         self.set_property_title(random_title)
         self.enter_property_description(property_details['description'])

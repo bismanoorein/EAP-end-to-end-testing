@@ -95,8 +95,12 @@ class RegisterPage(BasePage):
        textmsg=sucsmsg.text    
        print("You have registered with EAP succefully:",textmsg)
        time.sleep(2)   
-       assert sucsmsg.is_displayed()    
-    
+       assert sucsmsg.is_displayed()   
+    def go_to_referral_page(self):
+        # Navigate to the referral signup page        
+        url="https://test.estateagentpower.com/auser/register"
+        self.go_to_url(url)
+
     def append_test_json_file(self, email,password,agent_account):            
         new_valid_login =  {
                             'email_address': email,

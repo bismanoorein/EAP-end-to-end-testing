@@ -1,11 +1,10 @@
-import time
 import pytest
 from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
 from pages.web.search_property_page import Search
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from utilities.driverbasetest import BaseTest
+from tests.conftest import setup_and_teardown, test_data
   
   
 class TestSearch(BaseTest):

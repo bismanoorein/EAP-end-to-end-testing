@@ -4,8 +4,9 @@ from pages.web.login_page import LoginPage
 from pages.web.profile_page import ProfilePage
 from pages.sign_agreement import SIGNAGREEMENTPAGE
 from utilities.driverbasetest import BaseTest
-from conftest import setup_and_teardown
+from tests.conftest import setup_and_teardown, test_data
 from selenium.common.exceptions import ElementNotInteractableException
+
 @pytest.mark.usefixtures("setup_and_teardown", "test_data")  
 class TestProfile(BaseTest):  
      @pytest.mark.order(8)     

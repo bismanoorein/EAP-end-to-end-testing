@@ -2,7 +2,7 @@ from selenium.webdriver.common.by import By
 
 class General_Locators:
     # Signup form Locators for web
-    email_input = (By.ID, "email_login")
+    _email_input = (By.ID, "email_login")
     password_input = (By.ID, "password")
     login_button = (By.ID, "btnFetch")
     first_name = (By.ID, "fname")

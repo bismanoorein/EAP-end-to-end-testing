@@ -1,0 +1,196 @@
+https://test.estateagentpower.com/
+, 404
+https://test.estateagentpower.com/referral/intro
+, 404
+https://test.estateagentpower.com/valuation-intro
+, 404
+https://test.estateagentpower.com/#
+, 200
+https://test.estateagentpower.com/buy-a-property
+, 404
+https://test.estateagentpower.com/sell-your-property
+, 404
+https://test.estateagentpower.com/yield-value
+, 404
+https://test.estateagentpower.com/currency/GBh
+, 500
+https://test.estateagentpower.com/currency/USA
+, 500
+https://test.estateagentpower.com/currency/ARE
+, 500
+https://test.estateagentpower.com/currency/AUS
+, 500
+https://test.estateagentpower.com/currency/HKG
+, 500
+https://test.estateagentpower.com/currency/SAU
+, 500
+https://test.estateagentpower.com/language/en
+, 500
+https://test.estateagentpower.com/language/es
+, 500
+https://test.estateagentpower.com/language/fr
+, 500
+https://test.estateagentpower.com/language/de
+, 500
+https://test.estateagentpower.com/language/zh
+, 500
+https://test.estateagentpower.com/language/ja
+, 500
+https://test.estateagentpower.com/language/ar
+, 500
+https://test.estateagentpower.com/language/ru
+, 500
+https://test.estateagentpower.com/language/it
+, 500
+https://test.estateagentpower.com/language/pt
+, 500
+https://test.estateagentpower.com/profile
+, 404
+https://test.estateagentpower.com/offers
+, 404
+https://test.estateagentpower.com/properties/my-properties
+, 200
+https://test.estateagentpower.com/visit-appointments
+, 404
+https://test.estateagentpower.com/user-favorites
+, 404
+https://test.estateagentpower.com/help
+, 404
+https://test.estateagentpower.com/view/notifications
+, 404
+https://test.estateagentpower.com/logout
+, 404
+https://test.estateagentpower.com/offers/received
+, 404
+https://test.estateagentpower.com/properties/published
+, 200
+https://test.estateagentpower.com/offer/received
+, 404
+https://test.estateagentpower.com/submit-free-add
+, 404
+https://test.estateagentpower.com/search?listing_type=land
+, 200
+https://test.estateagentpower.com/search/house-for-sale-in-uk
+, 404
+https://test.estateagentpower.com/search/land-for-sale-in-malibu-canyon
+, 404
+https://test.estateagentpower.com/search/house-for-sale
+, 404
+https://test.estateagentpower.com/search/land-for-sale-in-uk
+, 404
+https://test.estateagentpower.com/search/plot-for-sale-near-maan-colony-karnal
+, 404
+https://test.estateagentpower.com/search/large-family-home-in-a-great-location-2
+, 404
+https://test.estateagentpower.com/about-us
+, 404
+https://test.estateagentpower.com/guide/how-to-buy
+, 404
+https://test.estateagentpower.com/guide/how-to-sell
+, 404
+https://test.estateagentpower.com/guide/how-to-be-a-referral
+, 404
+https://test.estateagentpower.com/guide/how-to-find-your-yield
+, 404
+https://test.estateagentpower.com/blogs/news
+, 404
+https://test.estateagentpower.com/blogs/investment/harrogate-housing-haven-your-guide-to-houses-for-sale
+, 404
+https://test.estateagentpower.com/blogs/buying/best-location-to-buy-property-in-abu-dhabi
+, 404
+https://test.estateagentpower.com/blogs/property/selling-property-in-london
+, 404
+https://test.estateagentpower.com/blogs/buying/finding-the-perfect-match-for-your-dream-property-abroad
+, 404
+https://test.estateagentpower.com/blogs/lifestyle/canary-wharf-groups-property-values-fall-with-offices-hit-hardest
+, 404
+https://test.estateagentpower.com/blogs/selling/edinburghs-housing-market-house-sale-strategies
+, 404
+https://test.estateagentpower.com/cookie-policy
+, 404
+https://test.estateagentpower.com/properties/city/abbeville
+, 200
+https://test.estateagentpower.com/properties/city/abbey-wood
+, 200
+https://test.estateagentpower.com/properties/city/abbots-bromley
+, 200
+https://test.estateagentpower.com/properties/city/abbots-langley
+, 200
+https://test.estateagentpower.com/properties/city/abbotsford
+, 200
+https://test.estateagentpower.com/properties/city/abbotskerswell
+, 200
+https://test.estateagentpower.com/properties/city/abbotts-ann
+, 200
+https://test.estateagentpower.com/properties/city/aberford
+, 200
+https://test.estateagentpower.com/properties/city/abingdon
+, 200
+https://test.estateagentpower.com/properties/city/abu-dhabi-island-and-internal-islands-city
+, 200
+https://test.estateagentpower.com/properties/city/abu-dhabi-municipality
+, 200
+https://test.estateagentpower.com/properties/city/adams-county
+, 200
+https://test.estateagentpower.com/properties/city/agoura
+, 200
+https://test.estateagentpower.com/properties/city/agra
+, 200
+https://test.estateagentpower.com/properties/city/ahwatukee-foothills
+, 200
+https://test.estateagentpower.com/properties/city/alberschwende
+, 200
+https://test.estateagentpower.com/properties/city/albertville
+, 200
+https://test.estateagentpower.com/properties/city/alcester
+, 200
+https://test.estateagentpower.com/properties/city/arkansas-county
+, 200
+https://test.estateagentpower.com/properties/city/askam-in-furness
+, 200
+https://test.estateagentpower.com/properties/city/badarpur
+, 200
+https://test.estateagentpower.com/properties/city/beauty-point
+, 200
+https://test.estateagentpower.com/properties/city/california-city
+, 200
+https://test.estateagentpower.com/properties/city/curtina
+, 200
+https://test.estateagentpower.com/properties/city/doha
+, 200
+https://test.estateagentpower.com/properties/city/haydan
+, 200
+https://test.estateagentpower.com/properties/city/karnal
+, 200
+https://test.estateagentpower.com/properties/city/liverpool
+, 200
+https://test.estateagentpower.com/properties/city/london
+, 200
+https://test.estateagentpower.com/properties/city/malmesbury
+, 200
+https://test.estateagentpower.com/properties/city/nottingham
+, 200
+https://test.estateagentpower.com/properties/city/panipat
+, 200
+https://test.estateagentpower.com/properties/city/puolanka
+, 200
+https://test.estateagentpower.com/properties/city/reading
+, 200
+https://test.estateagentpower.com/properties/city/shepperton
+, 200
+https://test.estateagentpower.com/properties/city/worcester
+, 200
+https://test.estateagentpower.com/properties/city/yuba-county
+, 200
+https://test.estateagentpower.com/blogs
+, 404
+https://test.estateagentpower.com/terms-conditions
+, 404
+https://test.estateagentpower.com/privacy-policy
+, 404
+https://test.estateagentpower.com/referral-program
+, 404
+https://test.estateagentpower.com/docs/pdf/EAPUserGuide.pdf
+, 404
+https://test.estateagentpower.com/user-preferences
+, 404

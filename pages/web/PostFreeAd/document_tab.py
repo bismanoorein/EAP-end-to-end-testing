@@ -30,7 +30,7 @@ class Documents(BasePage):
             self.click(self.locators.doc_zone)      
                  
             time.sleep(3)            
-            path_landrgstry= os.path.abspath(r'D:\\eap-tests\\Images\\land.png') # file to be uploaded
+            path_landrgstry= os.path.abspath(r'C:\\Users\\dell\\VSCode\\eap-tests\\Docs\\land.png') # file to be uploaded
             upload_files(path_landrgstry)
             time.sleep(3)
         
@@ -40,7 +40,7 @@ class Documents(BasePage):
             time.sleep(3)
             self.click(self.locators.doc_zone)                       
             time.sleep(5)
-            path_env= os.path.abspath(r'D:\\eap-tests\\Images\\env.png') # file to be uploaded
+            path_env= os.path.abspath(r'C:\\Users\\dell\\VSCode\\eap-tests\\Docs\\env.png') # file to be uploaded
             upload_files(path_env)        
             time.sleep(3)
             
@@ -49,7 +49,7 @@ class Documents(BasePage):
             time.sleep(3)
             self.click(self.locators.doc_zone)                      
             time.sleep(5)            
-            path_local= os.path.abspath(r'D:\\eap-tests\\Images\\local.JPG') # file to be uploaded
+            path_local= os.path.abspath(r'C:\\Users\\dell\\VSCode\\eap-tests\\Docs\\local.JPG') # file to be uploaded
             upload_files(path_local)    # upload local authority
             time.sleep(3)
 

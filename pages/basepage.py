@@ -99,8 +99,8 @@ class BasePage:
     def open_page(self,url_slug):
         """Navigate to the 'requested' page."""
         base_url = self.browser.current_url
-        add_prop_url = base_url + url_slug
-        self.browser.get(add_prop_url)    
+        url = base_url + url_slug
+        self.browser.get(url)    
 
     def open_valuation_property_page(self):
         """Navigate to the 'Post Free Ad' page."""

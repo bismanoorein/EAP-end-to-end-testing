@@ -2,6 +2,7 @@ import time
 from pages.basepage import BasePage
 from pages.web.PostFreeAd.locators import AddPropertyLocators
 from selenium.common.exceptions import TimeoutException
+from pages.address_api import AddressAPI  # Make sure this import path is correct
 
 class Location(BasePage):
     def __init__(self, browser):
@@ -47,6 +48,32 @@ class Location(BasePage):
         self.set_street(street)      
         time.sleep(2)  
 
+    def fill_valuation_location_details(self, profile_details):
+        
+        """Fill location details from test data."""     
+        country_name=profile_details['country_name']
+        state_name=profile_details['state_name']
+        city_name=profile_details['city_name']
+        flat_num=profile_details['flat_num']
+        street=profile_details['street']
+        zipcode=profile_details['zipcode']
+        self.set_country(country_name)
+        time.sleep(2)  
+         
+        self.wait_for_element(self.locators.state_loc)
+        self.set_state(state_name)
+        time.sleep(3)  
+        self.wait_for_element(self.locators.city)
+        # time.sleep(2)
+        self.set_city(city_name)
+        # time.sleep(2)     
+        self.set_valuation_flatnum(flat_num)  
+        # time.sleep(2)  
+        self.set_val_pincode(zipcode)
+        # time.sleep(2)  
+        self.set_street(street)      
+        time.sleep(2)  
+
     def set_country(self,country_name):
          # Wait for country dropdown to be present and select country by visible text
          self.wait_for_elements(self.locators.country)   
@@ -69,9 +96,13 @@ class Location(BasePage):
         try:                        
             self.type(self.locators.flat_number,flat_number)            
                     
-        except TimeoutException:
+        except TimeoutException as e:
+            print(e)
             self.type(self.locators.flat_number_val,flat_number)
                     
+             # Send keys to flat number field
+    def set_valuation_flatnum(self,flat_number):       
+        self.type(self.locators.flat_number_val,flat_number)                
       
     
             # Send keys to street field
@@ -79,12 +110,11 @@ class Location(BasePage):
          self.type(self.locators.street,street)
     
     def set_pincode(self,zip):  
-        try:
-            self.type(self.locators.pincode,zip)
-        except TimeoutException:
-            self.type(self.locators.zipcode,zip)    
+        self.type(self.locators.pincode,zip)
+           
 
-     
+    def set_val_pincode(self,zip):  
+        self.type(self.locators.zipcode,zip)    
 
     
     def set_lat_long_mobile(self, latitude, longitude): 
@@ -94,19 +124,14 @@ class Location(BasePage):
     
     def set_map_location(self, latitude, longitude):                 
               # Wait for latitude elements
-        try:
-            lat_elements = self.wait_for_elements(self.locators.latitude)
-        except TimeoutException:
-            lat_elements = self.wait_for_elements(self.locators.latitude_val) 
+        lat_elements = self.wait_for_elements(self.locators.latitude)        
 
         # Use the first element if available
         self.hidden_lat = lat_elements[0] if lat_elements else None
 
         # Wait for longitude elements
-        try:
-            long_elements =self.wait_for_elements(self.locators.longitude)
-        except TimeoutException:
-            long_elements =self.wait_for_elements(self.locators.longitude_val)  
+        
+        long_elements =self.wait_for_elements(self.locators.longitude)        
 
         # Use the first element if available
         self.hidden_long = long_elements[0] if long_elements else None
@@ -115,6 +140,24 @@ class Location(BasePage):
         if self.hidden_lat is not None and self.hidden_long is not None:
             self.browser.execute_script("arguments[0].value = arguments[1];", self.hidden_lat, latitude)
             self.browser.execute_script("arguments[0].value = arguments[1];", self.hidden_long, longitude)    
+
+    def set_val_map_location(self, latitude, longitude): 
+        # latitude, longitude = AddressAPI.get_address_api(latitude, longitude)            
+              # Wait for latitude elements
+        lat_elements = self.wait_for_elements(self.locators.latitude_val) 
+
+        # Use the first element if available
+        self.hidden_lat = lat_elements[0] if lat_elements else None
+
+        long_elements =self.wait_for_elements(self.locators.longitude_val)  
+
+        # Use the first element if available
+        self.hidden_long = long_elements[0] if long_elements else None
+ 
+        # Set values if elements are found
+        if self.hidden_lat is not None and self.hidden_long is not None:
+            self.browser.execute_script("arguments[0].value = arguments[1];", self.hidden_lat, latitude)
+            self.browser.execute_script("arguments[0].value = arguments[1];", self.hidden_long, longitude)        
             
     def prop_type(self, property_type):
         if property_type=="Residential":

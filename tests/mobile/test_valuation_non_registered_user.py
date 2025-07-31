@@ -8,6 +8,7 @@ from pages.mobile.PostFreeAdMobile.media_tab_mob import Media
 from pages.mobile.PostFreeAdMobile.valuation_page_mob import Valuation
 from pages.basepage import BasePage
 from utilities.driverbasetest import BaseTest
+from tests.conftest import setup_and_teardown, test_data  
 
 
 @pytest.mark.usefixtures("setup_and_teardown", "test_data")  

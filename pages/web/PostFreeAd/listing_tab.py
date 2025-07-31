@@ -21,6 +21,7 @@ class Listing(BasePage):
 
      def fill_listing_details(self):
         """Fill in the self details."""
+        self.wait_for_element(self.locators.structure_type)  # Ensure structure type is loaded
         self.select_structure("House")   # structure type is House
         self.enter_carpet_area()
         self.select_construction_year()
@@ -28,9 +29,9 @@ class Listing(BasePage):
         self.select_bathroom()
         self.enter_availability_date()
         self.add_external_info() 
-        time.sleep(3)
+        
         #self.rental_info()       
-        self.set_visit_property_slot()
+        
 
      def fill_listing_valuation_details(self):
         """Fill in the self details."""
@@ -100,23 +101,33 @@ class Listing(BasePage):
         
 
      def set_visit_property_slot(self):                   
-           # Wait for property visit modal button to be clickable and trigger click event
+         # Wait for property visit modal button to be clickable and trigger click event
+         self.wait_for_element(self.locators.visit_modal)
          visit_modal_button = self.wait_for_element_to_be_clickable(self.locators.visit_modal)
          self.browser.execute_script('arguments[0].click()', visit_modal_button)
+         time.sleep(2)
 
          # Wait for input fields for start time and end time to be present and set values
-         start_time_input = self.wait_for_element(self.locators.start_time)
-         self.browser.execute_script('arguments[0].value = "11:00"', start_time_input)
+         select_day= self.wait_for_element(self.locators.select_monday)
+         self.browser.execute_script('arguments[0].click()', select_day)
 
-         end_time_input = self.wait_for_element(self.locators.end_time)
-         self.browser.execute_script('arguments[0].value = "15:00"', end_time_input)     
+         select_time = self.wait_for_element(self.locators.select_time)
+         self.browser.execute_script('arguments[0].click()', select_time)
+
+         # start_time_input = self.wait_for_element(self.locators.start_time)
+         # self.browser.execute_script('arguments[0].value = "11:00"', start_time_input)
+
+         # end_time_input = self.wait_for_element(self.locators.end_time)
+         # self.browser.execute_script('arguments[0].value = "15:00"', end_time_input)     
                 
          #self.browser.find_element(By.XPATH,"//div[@class='copy-days']//input[@value='SUNDAY']").click()    # mark checkbox sunday for same slot availablity
          self.browser.execute_script('$("#btn-save-slots").trigger("click")')  # save slots
             
-         self.browser.execute_script('$(".swal-button--confirm").trigger("click")') # Click ok on popup
+         #self.browser.execute_script('$(".swal-button--confirm").trigger("click")') # Click ok on popup
          self.wait_for_jquery_to_complete()
          self.browser.execute_script('$(".swal-button--confirm").trigger("click")')
+         self.wait_for_jquery_to_complete()
+         time.sleep(2)  # Wait for the modal to close
          #self.browser.find_element(self.close_slot).click()  # close property visit model       
       
       

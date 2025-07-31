@@ -1,5 +1,7 @@
+from time import time
+from typing import Any
 import pytest
-from pages.sign_agreement import SIGNAGREEMENTPAGE
+# from pages.sign_agreement import SIGNAGREEMENTPAGE
 from pages.web.PostFreeAd.amenities_tab import Amenities
 from pages.web.PostFreeAd.description_tab import Description
 from pages.web.PostFreeAd.document_tab import Documents
@@ -11,32 +13,29 @@ from pages.web.PostFreeAd.preview_page import PreviewPage
 from pages.web.PostFreeAd.yield_tab import Yield
 from pages.basepage import BasePage
 from pages.web.login_page import LoginPage
-from conftest import test_data
+from tests.conftest import setup_and_teardown, test_data
 from utilities.driverbasetest import BaseTest
-from selenium.webdriver.support.ui import WebDriverWait
+# from selenium.webdriver.support.ui import WebDriverWait
 
 
 @pytest.mark.usefixtures("setup_and_teardown", "test_data")  
 class  Test_Add_Prop(BaseTest):
     
-  
-    def test_add_property_residential_for_normal_user(self,test_data):               
+    @pytest.mark.SmokeTest
+    def test_add_property_residential_for_normal_user(self,test_data: Any):               
          # Login
         latest_valid_login = test_data['valid_logindetails'][-1]
         login_page = LoginPage(self.browser)
         login_page.login(latest_valid_login['email_address'], latest_valid_login['password'])
         
         # Ensure login was successful
-        #wait.until(EC.url_contains("Estate"))
-        assert login_page.retrieve_success_message(), "Login failed!"
         
-        assert login_page.retrieve_success_message()
-
+        assert login_page.retrieve_success_message(), "Login failed!"        
+        
         # go to postfree ad page and open the form
         base_page=BasePage(self.browser)
         base_page.open_add_property_page()
-
-
+          # Accept cookies if applicable
         
         # assert location tab loaded
         location=Location(self.browser)
@@ -55,13 +54,16 @@ class  Test_Add_Prop(BaseTest):
         description.go_to_tab("listing-tab")
         listing = Listing(self.browser)
         assert listing.is_loaded(), "Failed to load Listing Tab!"
-        listing.fill_listing_details()
+        listing.fill_listing_details()        
+        listing.set_visit_property_slot()  # Set visit property slot
 
         # Navigate to Media Tab
+    
         listing.go_to_tab("media-tab")
         media = Media(self.browser)
         assert media.is_loaded(), "Failed to load Media Tab!"
         media.Upload_media()
+        
 
         # Navigate to Amenities Tab
         media.go_to_tab("amenities-tab")
@@ -99,7 +101,7 @@ class  Test_Add_Prop(BaseTest):
             
         
 
-    def test_add_property_residential_without_documents_for_normal_user(self,test_data):               
+    def test_add_property_residential_without_documents_for_normal_user(self,test_data: Any):               
          # Login
         latest_valid_login = test_data['valid_logindetails'][-1]
         login_page = LoginPage(self.browser)

@@ -3,7 +3,7 @@ import pytest
 from utilities.driverbasetest import BaseTest
 from selenium.webdriver.common.by import By
 from pages.mobile.login_page_mobile import LoginPage_Mobile
-from conftest import test_data
+from tests.conftest import setup_and_teardown, test_data
 
 
    

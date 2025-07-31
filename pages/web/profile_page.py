@@ -63,25 +63,14 @@ class ProfilePage(BasePage):
         self.browser.execute_script('arguments[0].value = "2006-05-13"', dob)
         #self.browser.execute_script('$(".dob-input").val(arguments[0]);',date_of_birth)  
         self.browser.execute_script("$('.date-input').val(arguments[0]);",date_of_birth)
-        # date_input = self.browser.find_element(By.ID, "date_of_birth")
-        # self.browser.execute_script('arguments[0].value = "2006-05-13"', date_input)       
-        # self.browser.execute_script('$("#date_of_birth").val("1989-05-05");')
-        # self.browser.execute_script('$(".flatpickr-input").trigger("click");')
-        # action= ActionChains(self)
-        # action.click(dob).send_keys(date_of_birth)
-        # date_input.send_keys(date_of_birth)
+        
         
       
         
    #select nationality from dropdown 
     def select_place_of_birth(self,nationality):
-         element=self.browser.find_element(*self.birth_place)
-         element.click()
-         city_list=Select(element)
-         city_list.select_by_visible_text(nationality)
-         time.sleep(4)
-        
-        
+         self.wait_for_element(self.birth_place)            
+         self.select_from_dropdown(self.birth_place,nationality)
 
     def verify_phone_number(self):
         actions = ActionChains(self.browser)
@@ -197,7 +186,8 @@ class ProfilePage(BasePage):
         self.browser.execute_script("arguments[0].click();",save)
         #self.browser.execute_script('$(".btn btn-rounded btn-success mx-1").trigger("click")')
 
-          
+    def go_to_referral_profile_page(self, url):
+        return self.go_to_url("https://test.estateagentpower.com/auser/profile")      
 
     def go_to_next_page(self):
        self.browser.find_element(*self.next_button).click()   
@@ -245,15 +235,17 @@ class ProfilePage(BasePage):
 
 
     def handle_pop_up(self):
+        try:
         #self.browser.switch_to.window(self.browser.window_handles[-1])
-        alert=self.browser.find_element(*self.verification_pop_up)        
-        if alert:
-            assert alert.is_displayed
-            print(alert.text)
-            dismiss=self.browser.find_element(*self.close_alert)
-            dismiss.click()
-            self.go_to_basic_details_tab()
-    
+            alert=self.browser.find_element(*self.verification_pop_up)        
+            if alert:
+                assert alert.is_displayed
+                print(alert.text)
+                dismiss=self.browser.find_element(*self.close_alert)
+                dismiss.click()
+                self.go_to_basic_details_tab()
+        except NoSuchElementException:
+            print("No pop up found")    
     
     def initiate_verification(self):
         try:

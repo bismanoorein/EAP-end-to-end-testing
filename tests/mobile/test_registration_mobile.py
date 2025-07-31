@@ -4,14 +4,13 @@ from pages.mobile.register_page_mobile import RegisterMobile
 from utilities.driverbasetest import BaseTest
 from utilities.util import generate_email_with_time_stamp, generate_password
 from selenium.common.exceptions import NoSuchElementException
-
+from tests.conftest import setup_and_teardown, test_data
 
 
 class TestRegisteration(BaseTest):
    
    def test_user_registration_with_all_fields_mobile(self):  
       signup=RegisterMobile(self.browser)
-      #signup.go_to_url("https://test.estateagentpower.com/register")
       signup.open_page("register")
       time.sleep(3)
 

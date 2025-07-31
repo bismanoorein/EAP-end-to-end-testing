@@ -10,7 +10,7 @@ from pages.mobile.PostFreeAdMobile.preview_page import PreviewPage
 from pages.mobile.PostFreeAdMobile.yield_tab_mob import Yield
 from pages.basepage import BasePage
 from pages.mobile.login_page_mobile import LoginPage_Mobile
-from conftest import test_data
+from tests.conftest import setup_and_teardown, test_data
 from utilities.driverbasetest import BaseTest
 
 
@@ -30,7 +30,7 @@ class  Test_Add_Property(BaseTest):
 
         # go to postfree ad page and open the form
         base_page=BasePage(self.browser)
-        base_page.open_add_property_page()
+        base_page.open_page("add-property/location")
 
         
         # assert location tab loaded       
@@ -116,7 +116,7 @@ class  Test_Add_Property(BaseTest):
 
         # go to postfree ad page and open the form
         base_page=BasePage(self.browser)
-        base_page.open_add_property_page()
+        base_page.open_page("add-property/location")
 
         
         # assert location tab loaded       

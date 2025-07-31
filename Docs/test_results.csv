@@ -1,0 +1,26 @@
+Test Name,Status,Duration,Date
+test_add_property_residential_for_AGENT,Passed,1.65 seconds,18-07-2025 08:57
+test_valuation_with_non_registered_account[profile_details0-property_details0],Passed,1.76 seconds,18-07-2025 09:32
+test_profile_page_for_normal_user,Passed,1.25 seconds,18-07-2025 09:34
+test_successful_login,Passed,3.48 seconds,18-07-2025 15:56
+test_unsuccessful_login,Passed,3.48 seconds,18-07-2025 15:56
+test_successful_login_referral,Passed,2.77 seconds,18-07-2025 15:56
+test_register_as_user_with_all_fields,Passed,4.93 seconds,18-07-2025 15:57
+test_user_register_with_empty_fields,Passed,4.93 seconds,18-07-2025 15:57
+test_user_register_with_invalid_email,Passed,1.79 seconds,18-07-2025 15:57
+test_signup_with_short_password,Passed,4.91 seconds,18-07-2025 15:58
+test_signup_with_wrong_password_criteria,Passed,4.56 seconds,18-07-2025 15:58
+test_register_as_external_agent,Passed,1.03 seconds,18-07-2025 15:58
+test_agent_register_with_existing_email,Passed,0.81 seconds,18-07-2025 15:58
+test_auser_register_with_empty_field,Passed,1.73 seconds,18-07-2025 16:09
+test_register_as_referral,Passed,0.77 seconds,18-07-2025 16:09
+test_register_as_referral,Passed,4.63 seconds,18-07-2025 16:15
+test_auser_register_with_empty_field,Passed,2.96 seconds,18-07-2025 16:15
+test_auser_register_with_empty_field,Passed,1.44 seconds,18-07-2025 16:16
+test_successful_login,Passed,1.54 seconds,2025-07-25 16:08:24
+test_convert_url,Passed,3.72 seconds,2025-07-31 11:31:34
+test_convert_url,Passed,3.31 seconds,2025-07-31 11:32:14
+test_convert_url,Passed,3.49 seconds,2025-07-31 11:33:27
+test_convert_url,Passed,3.17 seconds,2025-07-31 11:42:51
+test_reponse_of_pages,Passed,3.23 seconds,2025-07-31 17:26:18
+test_reponse_code_of_pages,Failed,1.15 seconds,2025-07-31 19:19:19

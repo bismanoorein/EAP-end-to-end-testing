@@ -3,10 +3,12 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import NoSuchElementException,ElementClickInterceptedException
+from selenium.common.exceptions import NoSuchElementException,ElementClickInterceptedException,TimeoutException
+
+from pages.basepage import BasePage
 
 
-class LoginPage:
+class LoginPage(BasePage):
     def __init__(self, driver):
         self.browser = driver
         self.wait = WebDriverWait(self.browser, 10)       
@@ -29,18 +31,23 @@ class LoginPage:
         self.next_button=(By.XPATH,"//*[normalize-space(.)='Next']")
         self.gmail_password=(By.XPATH,"//div[@class='Xb9hP']//*[@type='password']")
         self.error_msg=(By.XPATH,"//div//p[@class='signin-form-errors']")
+        self.heading=(By.XPATH,"//div//p[@class='sub-heading']")
 
      
     
     def login(self, email_address, password):
         time.sleep(3)        
-        self.browser.execute_script('$("#loginModal").modal("show")')
-        enter_email=self.browser.find_element(*self.email_input)
-        enter_email.send_keys(Keys.CONTROL + 'a')
-        enter_email.send_keys(email_address)
-        self.browser.find_element(*self.password_input).send_keys(password)
+        self.browser.execute_script('$("#loginModal").modal("show")')   
+        self.wait_for_element(self.email_input)     
+        self.type(self.email_input, email_address)  
+        self.type(self.password_input, password)
+      
+        # enter_email=self.browser.find_element(*self.email_input)
+        # enter_email.send_keys(Keys.CONTROL + 'a')
+        # enter_email.send_keys(email_address)
+        # self.browser.find_element(*self.password_input).send_keys(password)
         # time.sleep(2)
-        self.browser.find_element(*self.login_button).click()             
+        self.click(self.login_button)       
         time.sleep(3)                    
         self.browser.execute_script('$("#btnFetch").trigger("click")')  
         try:
@@ -53,17 +60,20 @@ class LoginPage:
 
 
    
-    def login_referral(self, email_address, password):
-        time.sleep(3)
-        signin_url=self.browser.current_url +"auser/login" 
-        self.browser.get(signin_url)
-        self.browser.execute_script('$("#loginModal").modal("show")')
-        enter_email=self.browser.find_element(*self.email_input_ref)
-        enter_email.send_keys(Keys.CONTROL + 'a')
-        enter_email.send_keys(email_address)
-        self.browser.find_element(*self.password_input_ref).send_keys(password)
-        self.browser.find_element(*self.login_button_ref).click()             
-        time.sleep(3)            
+    def login_referral(self, email_address, password):        
+        signin_url=self.browser.current_url +"auser/login"         
+        self.go_to_url(signin_url)
+
+        self.wait_for_element(self.heading) 
+        print("Login page is displayed")   
+        # self.browser.execute_script('$("#loginModal").modal("show")')
+        self.wait.until(EC.presence_of_element_located((self.email_input_ref)))
+
+        self.type(self.email_input_ref, email_address)  
+        self.type(self.password_input_ref, password)
+       
+        self.click(self.login_button_ref)
+        time.sleep(3)                     
         self.browser.execute_script('$("#btn-login").trigger("click")')  
         try:
             title=self.browser.title
@@ -80,20 +90,27 @@ class LoginPage:
     
     def retrieve_success_message(self):
           try:
-            # Wait for the element to be present and visible                         
+            # Wait for the element to be present and visible  
+            time.sleep(2)                       
             success_login = self.browser.find_element(*self.my_acc).is_displayed()
             if success_login:
                 return success_login
             else:
                 success_login_mobile=self.browser.find_element(*self.my_popup).is_displayed()
                 return success_login_mobile
+            
+          
           except NoSuchElementException:
                 print("NoSuchElementException: Element not found.")
-                self.browser.execute_script('$("#btnFetch").trigger("click")')  
-                login_failed_msg=WebDriverWait(self.browser,10).until(EC.invisibility_of_element(self.error_msg))
-                message=login_failed_msg.text
-                print(message)
-                return False
+                try:
+                    self.browser.execute_script('$("#btnFetch").trigger("click")')  
+                    login_failed_msg=WebDriverWait(self.browser,10).until(EC.invisibility_of_element(self.error_msg))
+                    message=login_failed_msg.text
+                    print(message)
+                    return False
+                except TimeoutException:
+                    print("TimeoutException: Element not found.")
+                    return False
                
 
     def retrieve_validation_error_message(self):

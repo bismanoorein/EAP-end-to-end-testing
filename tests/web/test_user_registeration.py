@@ -1,14 +1,16 @@
 import time
+import pytest
 from selenium.webdriver.common.by import By
 from pages.web.register_page import RegisterPage
 from utilities.driverbasetest import BaseTest
 from utilities.util import generate_email_with_time_stamp, generate_password
 from selenium.common.exceptions import NoSuchElementException
+from tests.conftest import setup_and_teardown, test_data
 
 
 
 class TestRegister(BaseTest):
-   
+   @pytest.mark.SmokeTest
    def test_register_as_user_with_all_fields(self):  
       signup=RegisterPage(self.browser)
       agent_account=False  
@@ -75,7 +77,7 @@ class TestRegister(BaseTest):
       validation_msg= self.browser.find_element(By.XPATH,"//p[@id='new_password-error']")             
       assert validation_msg.text == "Password should match the complexity criteria"   
 
-   
+   @pytest.mark.SmokeTest
    def test_register_as_external_agent(self):  
       self.browser.refresh()
       signup=RegisterPage(self.browser)

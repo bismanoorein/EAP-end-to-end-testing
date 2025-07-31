@@ -7,7 +7,7 @@ from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.common.by import By
 from pages.seopage import  SEOClass
 from utilities.driverbasetest import BaseTest
-from conftest import prelogin_urls
+from tests.conftest import setup_and_teardown, prelogin_urls
 
 
 @pytest.mark.usefixtures("setup_and_teardown","prelogin_urls")
@@ -106,7 +106,7 @@ class TestSEOTask(BaseTest):
     def test_reponse_of_pages(self,prelogin_urls) :
          output_file=os.path.abspath('C:\\Users\\dell\\VSCode\\eap-tests\\response_url.txt')
          response_with_url = []
-         for link in prelogin_urls['urls_list2']:           
+         for link in prelogin_urls['response_urls']:           
             try:
                 self.browser.get(link) 
                 time.sleep(1)
@@ -116,39 +116,14 @@ class TestSEOTask(BaseTest):
             except requests.exceptions.RequestException as e:
                 print(f"Link {link} failed with error: {e}")
 
+            with open(output_file, "w", encoding="utf-8") as txt_file:
+                for url, status in response_with_url:
+                    txt_file.write(f"{url}, {status}\n")
+       
+
                        
   
-    def test_convert_url(self):
-        try:
-            file=os.path.abspath('C:\\Users\\dell\\VSCode\\eap-tests\\urls.txt')
-            with open(file, 'r', encoding='utf-8') as file:
-               lines = file.readlines()  # Read the file line by line
-            
-            urls = []
-
-            # Iterate through the lines and filter URLs
-            for line in lines:
-                line = line.strip()  # Remove leading/trailing whitespace and newline chars
-                if line.startswith("https://"):  # Check if the line is a URL
-                    urls.append(line)
-
-                # Add double quotes to each URL and convert to JSON format (optional)
-                urls_json = json.dumps(urls, indent=4)
-                
-                # Print the formatted output for verification
-                print(urls_json)
-
-                # Write the cleaned URLs to a new JSON file
-                with open("cleaned_urls.json", "w") as json_file:
-                    json_file.write(urls_json)
-
-                print("URLs have been processed and saved to 'cleaned_urls.json'.")
-
-        except FileNotFoundError:
-                    print(f"File not found: ")
-        except Exception as e:
-                    print(f"An error occurred: {e}")
-
+    
     def test_all_properties_titles_on_eap(self):
         browser=self.browser
         browser.get("https:/test.estateagentpower.com/search")

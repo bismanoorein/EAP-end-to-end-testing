@@ -7,6 +7,7 @@ from selenium.webdriver.common.action_chains import ActionChains
 from selenium.common.exceptions import NoSuchElementException
 import time
 from selenium.webdriver.support.ui import Select
+import requests
 
 def generate_random_phone_number():
     first_digit = str(random.randint(7, 9)) 
@@ -76,3 +77,4 @@ def generate_password(length=8):
 
     # Generate the password
 print(generate_password(8))
+

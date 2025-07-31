@@ -14,6 +14,8 @@ class AddPropertyLocators:
         hidden_long=(By.NAME,"txtLongitude")
         country=(By.ID,"country")
         state=(By.ID,"state")
+        state_loc=(By.XPATH,"//div//span[@class='select2-selection__rendered' and @id='select2-state-container']")
+        
         city=(By.XPATH,"//select[ @id='city']")
         #flat_number=(By.NAME,"flat_no")
         flat_number=(By.XPATH,"//input[@id='formatted_address_1' and @name='address']")
@@ -67,6 +69,8 @@ class AddPropertyLocators:
         external_info=(By.ID,"txtExternalConstruction")        
         close_slot=(By.CSS_SELECTOR,"#slotsModal .btn-close")
         visit_modal=(By.ID, "btn-property-visit-modal")
+        select_monday=(By.XPATH,"//div//ul//li[@class='nav-item']//a[@id='monday-tab']")
+        select_time= (By.XPATH,"//div[@class='appointment-text']//label[@for='MONDAY0900']")
         start_time=(By.CSS_SELECTOR, "input[name^='start_time']")
         end_time=(By.CSS_SELECTOR, "input[name^=\'end_time\']")
         ongoing_rental_yes=(By.XPATH,"//div//input[@type='radio' and @id='yes_rental_agreement']")
@@ -84,8 +88,8 @@ class AddPropertyLocators:
         success_message_amenities = (By.CSS_SELECTOR, "h5.text-warning")
         amenities_list= (By.XPATH, "//div[@id='append_amenity']//*[@id='amenities_list']") 
         # submit_button_valuation=(By.XPATH,"//div//button[@id='amenities_submit']")
-        swal_msg=(By.XPATH,"//div[@class='swal-modal']//div[@class='swal-text']") 
-        okay=(By.XPATH,"//div//button[@class='swal-button swal-button--confirm']")  
+        swal_msg=(By.XPATH,"//div[@class='swal2-html-container' and @id='swal2-html-container']") 
+        okay=(By.XPATH,"//div//button[@class='swal2-confirm swal2-styled']") 
         save_amenities=(By.XPATH,"//div//button[@id='saveProperty']") 
 
         # Locators of yield tab

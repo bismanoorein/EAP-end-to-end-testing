@@ -11,18 +11,27 @@ from utilities import ReadConfigurations
 import json
 from selenium.webdriver.chrome.options import Options
 
-csv_file = r"C:\Users\dell\VSCode\eap-tests\test_results.csv"
+csv_file = r"C:\Users\dell\VSCode\eap-tests\Docs\test_results.csv"
 
 # This runs once when pytest session starts
 def pytest_sessionstart(session):
-    with open(csv_file, mode='w', newline='') as file:
+    with open(csv_file, mode='a', newline='') as file:
         writer = csv.writer(file)
-        writer.writerow(['Test Name', 'Status', 'Duration'])
+        #writer.writerow(['Test Name', 'Status', 'Duration'])
     print(f"Initialized CSV log at: {csv_file}")
+
+# @pytest.fixture(scope="class")
+# def login_as_agent(self):
+#         from pages.web.login_page import LoginPage
+#         login_page = LoginPage(self.browser)
+#         latest_valid_login = self.test_data['valid_agent_logindetails'][-1]
+#         login_page.login(latest_valid_login['email_address'], latest_valid_login['password'])
+#         assert login_page.retrieve_success_message(), "Login failed!"
+#         return login_page    
 
 # This runs for every test and logs result
 @pytest.hookimpl(hookwrapper=True)
-def pytest_runtest_makereport(item, call):
+def pytest_runtest_makereport(item):
     start_time = time.time()
     outcome = yield
     result = outcome.get_result()
@@ -38,25 +47,29 @@ def pytest_runtest_makereport(item, call):
                 # Print the page load time
         print(f"Page load time is {page_load_time / 1000:.2f} seconds")
         duration=f"{page_load_time / 1000:.2f} seconds"
+        created_at = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(start_time))
         #duration = f"{(time.time() - start_time):.2f}s"
 
         with open(csv_file, mode='a', newline='') as file:
             writer = csv.writer(file)
-            writer.writerow([test_name, status, duration])
-
-
+            writer.writerow([test_name, status, duration, created_at])
 
 
 @pytest.fixture(scope="class")
 def test_data():
-    config_dir = os.path.join(os.path.dirname(__file__), 'Configurations')
+    # base_dir = os.path.dirname(os.path.abspath(__file__))
+    # config_dir = os.path.join(base_dir, 'Configurations')
+    # file_path = os.path.join(config_dir, 'test.json')
+    base_dir= r"C:\Users\dell\VSCode\eap-tests"
+    config_dir = os.path.join(base_dir, 'Configurations')
     file_path = os.path.join(config_dir, 'test.json')
     with open(file_path, 'r') as file:
         return json.load(file)
     
 @pytest.fixture(scope="class")
 def prelogin_urls():
-    config_dir = os.path.join(os.path.dirname(__file__), 'Configurations')
+    base_dir= r"C:\Users\dell\VSCode\eap-tests"
+    config_dir = os.path.join(base_dir, 'Configurations')
     file_path = os.path.join(config_dir, 'test.json')
     with open(file_path, 'r') as file:
         return json.load(file)

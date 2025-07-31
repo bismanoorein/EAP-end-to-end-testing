@@ -11,15 +11,16 @@ from pages.web.PostFreeAd.preview_page import PreviewPage
 from pages.web.PostFreeAd.yield_tab import Yield
 from pages.basepage import BasePage
 from pages.web.login_page import LoginPage
-from conftest import test_data
+from tests.conftest import setup_and_teardown, test_data
 from utilities.driverbasetest import BaseTest
 from selenium.webdriver.support.ui import WebDriverWait
 
 
 @pytest.mark.usefixtures("setup_and_teardown", "test_data")  
 class  Test_Add_Prop(BaseTest):    
-  
+    @pytest.mark.SmokeTest
      # Test Agent property Flow
+    
     def test_add_property_residential_for_AGENT(self,test_data):       
         
         wait = WebDriverWait(self.browser, 10)   
@@ -29,9 +30,7 @@ class  Test_Add_Prop(BaseTest):
         login_page.login(latest_valid_login['email_address'], latest_valid_login['password'])
         
         # Ensure login was successful
-        #wait.until(EC.url_contains("Estate"))
-        assert login_page.retrieve_success_message(), "Login failed!"
-        
+        assert login_page.retrieve_success_message(), "Login failed!"        
         assert login_page.retrieve_success_message()
 
         # go to postfree ad page and open the form
