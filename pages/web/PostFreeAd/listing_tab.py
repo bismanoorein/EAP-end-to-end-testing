@@ -38,8 +38,9 @@ class Listing(BasePage):
         self.select_structure("House")   # structure type is House
         self.enter_carpet_area()
         self.select_construction_year()
-        self.select_bedroom()
         self.select_bathroom()
+        self.select_bedroom()
+       
         
         
         

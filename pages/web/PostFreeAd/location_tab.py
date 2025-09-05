@@ -116,12 +116,16 @@ class Location(BasePage):
     def set_val_pincode(self,zip):  
         self.type(self.locators.zipcode,zip)    
 
-    
+    def set_time_zone(self, time_zone): 
+        self.type(self.locators.time_zone, time_zone)
+
     def set_lat_long_mobile(self, latitude, longitude): 
         self.type(self.locators.lat_mob,latitude) 
         self.type(self.locators.long_mob,longitude)     
          
     
+
+
     def set_map_location(self, latitude, longitude):                 
               # Wait for latitude elements
         lat_elements = self.wait_for_elements(self.locators.latitude)        

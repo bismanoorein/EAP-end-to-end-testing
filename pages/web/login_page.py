@@ -20,7 +20,7 @@ class LoginPage(BasePage):
         self.password_input_ref = (By.ID, "password")
         self.login_button = (By.XPATH, "//div[@id='addloginbtn']//button[@type='button']")
         self.login_button_ref = (By.ID, "btn-login")
-        self.my_acc=(By.LINK_TEXT,"My Account")
+        self.my_acc=(By.ID,"myAccountDropdown")
         self.my_name=(By.XPATH,"//div//h2[@class='text-warning']")
         self.my_popup=(By.XPATH,"//div//h5[@class='modal-title text-warning']")
         self.invalid_message=(By.XPATH,"//p[@class='signin-form-errors']")
@@ -32,21 +32,18 @@ class LoginPage(BasePage):
         self.gmail_password=(By.XPATH,"//div[@class='Xb9hP']//*[@type='password']")
         self.error_msg=(By.XPATH,"//div//p[@class='signin-form-errors']")
         self.heading=(By.XPATH,"//div//p[@class='sub-heading']")
+        self.sign_in_button = (By.XPATH, "//div//a[@href='#signin']")
 
      
     
     def login(self, email_address, password):
         time.sleep(3)        
-        self.browser.execute_script('$("#loginModal").modal("show")')   
+        #self.browser.execute_script('$("#loginModal").modal("show")')  
+        self.click(self.sign_in_button) 
         self.wait_for_element(self.email_input)     
         self.type(self.email_input, email_address)  
         self.type(self.password_input, password)
       
-        # enter_email=self.browser.find_element(*self.email_input)
-        # enter_email.send_keys(Keys.CONTROL + 'a')
-        # enter_email.send_keys(email_address)
-        # self.browser.find_element(*self.password_input).send_keys(password)
-        # time.sleep(2)
         self.click(self.login_button)       
         time.sleep(3)                    
         self.browser.execute_script('$("#btnFetch").trigger("click")')  

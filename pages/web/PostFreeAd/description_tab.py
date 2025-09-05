@@ -11,10 +11,12 @@ class Description(BasePage):
         self.locators = AddPropertyLocators()
         self.wait = WebDriverWait(self.browser, 10)
 
-    def is_loaded(self):
-        """Verify Description Tab is loaded."""
-        return self.wait_for_element(self.locators.success_message_description)
+    # def is_loaded(self):
+    #     """Verify Description Tab is loaded."""
+    #     return self.wait_for_element(self.locators.success_message_description)
     
+ 
+
     def is_val_description_loaded(self):
         """Verify Description Tab is loaded."""
         return self.wait_for_element(self.locators.success_message_valuation_description)
@@ -22,12 +24,23 @@ class Description(BasePage):
     def save_tab_details(self):
         self.click(self.locators.submit_button_tosavetab)
     
-    def fill_property_description(self, property_details):
-        """Fill in property self details."""
-        self.wait_for_element(self.locators.title)
-        random_title = random.choice(property_details['titles'])
-        self.set_property_title(random_title)
-        self.enter_property_description(property_details['description'])
+    # def fill_property_description(self, property_details):
+    #     """Fill in property self details."""
+    #     self.wait_for_element(self.locators.title)
+    #     random_title = random.choice(property_details['titles'])
+    #     self.set_property_title(random_title)
+    #     self.enter_property_description(property_details['description'])
+    #     self.select_property_status('New')
+    #     self.select_freehold()
+    #     self.enter_price_details(property_details['asking_price'])
+    #     self.enter_minimum_price(property_details['minimum_price'])
+    #     self.select_exclusive()
+    #     self.auto_accept_offer()
+    #     self.accept_less_than_min_offer()
+    #     time.sleep(2)
+    #     return random_title
+    
+    def fill_basic_details(self,property_details):
         self.select_property_status('New')
         self.select_freehold()
         self.enter_price_details(property_details['asking_price'])
@@ -36,9 +49,6 @@ class Description(BasePage):
         self.auto_accept_offer()
         self.accept_less_than_min_offer()
         time.sleep(2)
-        return random_title
-    
-    
     
     def fill_property_valuation_description(self, property_details):
         """Fill in property self details."""       

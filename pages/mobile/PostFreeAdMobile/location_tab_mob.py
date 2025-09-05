@@ -25,6 +25,8 @@ class Location(BasePage):
         
         """Fill location details from test data."""     
         country_name=profile_details['country_name']
+        element=self.wait_for_element(self.locators_mob.state)
+        self.browser.execute_script("arguments[0].scrollIntoView();", element)
         state_name=profile_details['state_name']
         time.sleep(2)
         city_name=profile_details['city_name']

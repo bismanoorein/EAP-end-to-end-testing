@@ -1,129 +1,29 @@
 {
     "valid_logindetails": [
         {
-            "email_address": "bisma.test+eapfeb@gmail.com",
+            "email_address": "+eapfeb@gmail.com",
             "password": "Fibq2'Fn"
         },
         {
-            "email_address": "bisma.test+2025_03_18_16_16_56@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2025_04_17_11_18_37@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.noorein+staging@digitsc.in",
-            "password": "Test123@"
-        },
-        {
-            "email_address": "bisma.test+2025_06_04_16_24_05@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2025_06_09_22_28_25@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2025_07_09_16_43_14@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2025_07_18_07_53_29@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2025_07_18_15_57_14@gmail.com",
+            "email_address": "bisma.test+2025_08_30_13_23_14@gmail.com",
             "password": "Auto123@"
         }
     ],
     "valid_agent_logindetails": [
         {
-            "email_address": "bisma.test+2025_01_31_16_09_23+Agent@gmail.com",
-            "password": "s#uF5gHXNp"
+            "email_address": "bisma.noorein+agent@digitsc.in",
+            "password": "Test123@"
         },
         {
-            "email_address": "bisma.test+2025_02_13_16_59_49+Agent@gmail.com",
-            "password": "7lKzf\\QipH"
-        },
-        {
-            "email_address": "bisma.test+2025_02_27_21_06_27+Agent@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2025_03_25_13_50_32+Agent@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2025_03_26_11_40_13+Agent@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2025_04_15_11_37_43+Agent@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2025_04_17_11_33_16+Agent@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2025_04_25_16_19_09+Agent@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2025_07_04_12_12_11+Agent@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2025_07_09_16_44_16+Agent@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2025_07_18_07_54_33+Agent@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2025_07_18_15_58_30+Agent@gmail.com",
+            "email_address": "bisma.test+2025_08_30_13_24_22+Agent@gmail.com",
             "password": "Auto123@"
         }
     ],
     "invalid_logindetails": [],
     "valid_referral_logindetails": [
         {
-            "email_address": "bisma.2024_11_14_15_19_20+referral@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.2024_11_14_15_21_04+referral@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.2024_11_20_15_28_16+referral@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.2024_12_20_16_52_45+referral@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.2024_12_27_10_44_43+referral@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.2025_01_17_15_53_22+referral@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.2025_01_25_13_30_48+referral@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2025_07_10_18_15_31+referral@gmail.com",
-            "password": "Auto123@"
-        },
-        {
-            "email_address": "bisma.test+2025_07_18_16_15_18+referral@gmail.com",
-            "password": "Auto123@"
+            "email_address": "bisma.noorein+referral@digitsc.in",
+            "password": "Test123@"
         }
     ],
     "profile_details": [
@@ -150,6 +50,19 @@
             "street": " Dr Yorba Linda",
             "zipcode": "91316",
             "nationality": "United Arab Emirates"
+        },
+
+        {
+            "profile_url": "https://estateagentpower.com/profile",
+            "id_proof": "C:\\Users\\dell\\VSCode\\idproof.pdf",
+            "address_proof": "C:\\Users\\dell\\VSCode\\addressproof.pdf",
+            "country_name": "United Kingdom",
+            "state_name": "Scotland",
+            "city_name": "Aberdeen",
+            "flat_num": "56",
+            "street": "ModelTown",
+            "zipcode": "132103",
+            "nationality": "United Kingdom"
         }
     ],
     "property_details": [
@@ -179,10 +92,7 @@
             "commission": 3.0
         }
     ],
-    
     "prelogin_pages": [
-
-
         "https://estateagentpower.com/",
         "https://estateagentpower.com/cookie-policy",
         "https://estateagentpower.com/valuation-intro",
@@ -1866,7 +1776,7 @@
         "https://estateagentpower.com/search/haunted-storage-building",
         "https://estateagentpower.com/search/haveli-in-london"
     ],
-     "response_urls": [
+    "response_urls": [
         "https://translate.google.com/",
         "https://test.estateagentpower.com/",
         "https://test.estateagentpower.com/referral/intro",
@@ -2110,5 +2020,5 @@
         "https://test.estateagentpower.com/referral-program",
         "https://test.estateagentpower.com/docs/pdf/EAPUserGuide.pdf",
         "https://test.estateagentpower.com/user-preferences"
-]
+    ]
 }

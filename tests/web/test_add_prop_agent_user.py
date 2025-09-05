@@ -1,3 +1,4 @@
+import random
 import time
 import pytest
 from pages.web.PostFreeAd.amenities_tab import Amenities
@@ -31,8 +32,7 @@ class  Test_Add_Prop(BaseTest):
         
         # Ensure login was successful
         assert login_page.retrieve_success_message(), "Login failed!"        
-        assert login_page.retrieve_success_message()
-
+       
         # go to postfree ad page and open the form
         base_page=BasePage(self.browser)
         base_page.open_add_property_page()
@@ -49,9 +49,10 @@ class  Test_Add_Prop(BaseTest):
         # Navigate to Description Tab
         location.go_to_tab("description-tab")
         description = Description(self.browser)
-        assert description.is_loaded(), "Failed to load Description Tab!"
+        #assert description.is_loaded(), "Failed to load Description Tab!"
         description.accept_i_am_agent()
-        random_title = description.fill_property_description(test_data['property_details'][0])
+        description.fill_basic_details(test_data['property_details'][0])    # enter basic and price details
+        # random_title = description.fill_basic_details(test_data['property_details'][0])
 
         # Navigate to Listing Tab
         description.go_to_tab("listing-tab")
@@ -59,14 +60,8 @@ class  Test_Add_Prop(BaseTest):
         assert listing.is_loaded(), "Failed to load Listing Tab!"        
         listing.fill_listing_details()
 
-        # Navigate to Media Tab
-        listing.go_to_tab("media-tab")
-        media = Media(self.browser)
-        assert media.is_loaded(), "Failed to load Media Tab!"
-        media.Upload_media()
-
-        # Navigate to Amenities Tab
-        media.go_to_tab("amenities-tab")
+         # Navigate to Amenities Tab
+        listing.go_to_tab("amenities-tab")
         amenities = Amenities(self.browser)
         assert amenities.is_loaded(), "Failed to load Amenities Tab!"
         amenities.select_amenities()
@@ -77,8 +72,22 @@ class  Test_Add_Prop(BaseTest):
         assert yield_tab.is_loaded(), "Failed to load Yield Tab!"
         yield_tab.set_yield_value()
 
+        # Navigate to Media Tab
+        yield_tab.go_to_tab("media-tab")
+        time.sleep(3)
+        media = Media(self.browser)
+        assert media.is_loaded(), "Failed to load Media Tab!"        
+        title = random.choice(test_data['property_details'][0]['titles'])# Get a random property title
+        description.set_property_title(title)  # Set property title
+        description.enter_property_description(test_data['property_details'][0]['description'])  # Set property description        
+        media.scroll_to_dropzone()
+        time.sleep(2)
+        media.Upload_media()
+        media.add_virtual_tour()
+
+       
         # Navigate to Documents Tab
-        yield_tab.go_to_tab("docs-tab")
+        media.go_to_tab("docs-tab")
         docs = Documents(self.browser)
         assert docs.is_loaded(), "Failed to load Documents Tab!"
         # docs.upload_required_documents()

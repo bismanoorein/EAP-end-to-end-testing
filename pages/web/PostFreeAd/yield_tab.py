@@ -27,6 +27,7 @@ class Yield(BasePage):
         # self.type(self.locators.yield_box,5)    
         self.click(self.locators.yield_yes)             
         self.type(self.locators.yield_box,2.5)
+       
         
         
 

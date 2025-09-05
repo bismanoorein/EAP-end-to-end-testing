@@ -15,6 +15,7 @@ class AddPropertyLocators:
         country=(By.ID,"country")
         state=(By.ID,"state")
         state_loc=(By.XPATH,"//div//span[@class='select2-selection__rendered' and @id='select2-state-container']")
+
         
         city=(By.XPATH,"//select[ @id='city']")
         #flat_number=(By.NAME,"flat_no")
@@ -30,6 +31,7 @@ class AddPropertyLocators:
         longitude_val=(By.XPATH, "//div//*[@name='longitude']")
         lat_mob=(By.XPATH,"//input[@id='latitude' and @name='latitude']")
         long_mob=(By.XPATH,"//input[@id='longitude' and @name='longitude']")
+        time_zone=(By.XPATH,"//select[@id='timezone']")
         success_message_location = (By.CSS_SELECTOR, "h5.text-warning")
         submit_button_tosavetab=(By.XPATH,"//button[@type='submit' and @id='btn-save-location']")
         
@@ -81,10 +83,12 @@ class AddPropertyLocators:
         # Locators of Media tab
         success_message_media = (By.CSS_SELECTOR, "h5.text-warning")
         image_drag_drop_zone=(By.XPATH,"//div[@class='dropzone dz-clickable ui-sortable' and @id='myDrop']")
+        drop_ele=(By.XPATH,"//div//h5[@class='text-warning mtooltip'][1]")
         uploaded_images_check=(By.XPATH, "//div/div[@id='imageListId']")
-       
-       
-        # Locators of Amenities tab  
+        virtual_tour_input=(By.XPATH, "//div//*[@type='url' and @name='virtual_tour_urls[]']")
+        
+
+        # Locators of Amenities tab
         success_message_amenities = (By.CSS_SELECTOR, "h5.text-warning")
         amenities_list= (By.XPATH, "//div[@id='append_amenity']//*[@id='amenities_list']") 
         # submit_button_valuation=(By.XPATH,"//div//button[@id='amenities_submit']")

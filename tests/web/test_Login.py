@@ -13,8 +13,8 @@ class TestLogin():
         latest_valid_login = test_data['valid_logindetails'][-1]
         email_address = latest_valid_login['email_address']
         password = latest_valid_login['password']
-        login_page = LoginPage(self.browser)
-        time.sleep(5)            
+        login_page = LoginPage(self.browser)       
+        time.sleep(5)                         
         login_page.login(email_address,password)        
         login_page.retrieve_success_message
         
