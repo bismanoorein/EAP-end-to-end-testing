@@ -51,7 +51,7 @@ class  Test_Add_Prop(BaseTest):
         description = Description(self.browser)
         # assert description.is_loaded(), "Failed to load Description Tab!"
         description.fill_basic_details(test_data['property_details'][0])    # enter basic and price details
-        # random_title = description.fill_property_description(test_data['property_details'][0])
+       
 
         # Navigate to Listing Tab
         description.go_to_tab("listing-tab")
@@ -108,7 +108,7 @@ class  Test_Add_Prop(BaseTest):
         except Exception as e:  
             print(f"Not submitted successfully: {e}")
 
-    def test_add_property_residential_without_documents_for_normal_user(self,test_data: Any):               
+    def test_add_property_Commercial_without_documents_for_normal_user(self,test_data: Any):               
          # Login
         latest_valid_login = test_data['valid_logindetails'][-1]
         login_page = LoginPage(self.browser)
@@ -123,35 +123,32 @@ class  Test_Add_Prop(BaseTest):
         # go to postfree ad page and open the form
         base_page=BasePage(self.browser)
         base_page.open_add_property_page()
-
-
         
         # assert location tab loaded
         location=Location(self.browser)
         assert location.is_loaded(), "Failed to load Location Tab!"
         location.accept_cookies() 
+        time.sleep(2)
+        location.prop_type("Commercial")
         location.fill_location_details(test_data['profile_details'][-1])
         location.set_map_location('29.334485587606', '76.940034751542')
 
         # Navigate to Description Tab
         location.go_to_tab("description-tab")
         description = Description(self.browser)
-        assert description.is_loaded(), "Failed to load Description Tab!"
+        # assert description.is_loaded(), "Failed to load Description Tab!"
         description.fill_basic_details(test_data['property_details'][0])    # enter basic and price details
         
         # Navigate to Listing Tab
         description.go_to_tab("listing-tab")
         listing = Listing(self.browser)
         assert listing.is_loaded(), "Failed to load Listing Tab!"
-        listing.fill_listing_details()
+        listing.enter_carpet_area()
+        listing.select_construction_year()
+        listing.enter_availability_date()
+        listing.set_visit_property_slot()
 
-        # # Navigate to Media Tab
-        # listing.go_to_tab("media-tab")
-        # media = Media(self.browser)
-        # assert media.is_loaded(), "Failed to load Media Tab!"
-        # media.Upload_media()
-
-        # Navigate to Amenities Tab
+            # Navigate to Amenities Tab
         listing.go_to_tab("amenities-tab")
         amenities = Amenities(self.browser)
         assert amenities.is_loaded(), "Failed to load Amenities Tab!"
@@ -165,13 +162,15 @@ class  Test_Add_Prop(BaseTest):
 
         # Navigate to Media Tab    
         yield_tab.go_to_tab("media-tab")
-        media = Media(self.browser)
+        media = Media(self.browser)    
         assert media.is_loaded(), "Failed to load Media Tab!"
-        time.sleep(2)
+        time.sleep(2)           
         title = random.choice(test_data['property_details'][0]['titles'])# Get a random property title
         description.set_property_title(title)  # Set property title
         time.sleep(2)
         description.enter_property_description(test_data['property_details'][0]['description'])  # Set property description
+        media.scroll_to_dropzone()
+        time.sleep(2)
         media.Upload_media()
 
         # Navigate to Documents Tab

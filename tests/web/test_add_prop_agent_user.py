@@ -79,6 +79,7 @@ class  Test_Add_Prop(BaseTest):
         assert media.is_loaded(), "Failed to load Media Tab!"        
         title = random.choice(test_data['property_details'][0]['titles'])# Get a random property title
         description.set_property_title(title)  # Set property title
+        time.sleep(2)
         description.enter_property_description(test_data['property_details'][0]['description'])  # Set property description        
         media.scroll_to_dropzone()
         time.sleep(2)

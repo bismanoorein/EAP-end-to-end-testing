@@ -25,7 +25,8 @@ class Location(BasePage):
 
     def fill_location_details(self, profile_details):
         
-        """Fill location details from test data."""     
+        """Fill location details from test data."""  
+           
         country_name=profile_details['country_name']
         state_name=profile_details['state_name']
         city_name=profile_details['city_name']
@@ -165,18 +166,23 @@ class Location(BasePage):
             
     def prop_type(self, property_type):
         if property_type=="Residential":
-         select_prop_residential = self.wait_for_element(self.locators.property_type)
+         select_prop_residential = self.wait_for_element(self.locators.prop_residential)
          self.browser.execute_script('arguments[0].click()', select_prop_residential)
         if property_type=="Commercial" :
-         select_prop_residential = self.wait_for_element(self.locators.property_type)
+         select_prop_residential = self.wait_for_element(self.locators.prop_commercial)
          self.browser.execute_script('arguments[0].click()', select_prop_residential)
         else:
-         select_prop_residential = self.wait_for_element(self.locators.property_type)
+         select_prop_residential = self.wait_for_element(self.locators.prop_land)
          self.browser.execute_script('arguments[0].click()', select_prop_residential)
 
     def accept_cookies(self):
          self.click(self.locators.cookies)
                
-
-        
-         
+    # def select_property_type(self,property_type):
+    #         if property_type=="Residential":
+    #            self.wait_for_element(self.locators.property_type_residential)
+    #            self.click(self.locators.property_type_residential)  # select property type residential
+    #         elif property_type=="Commercial":
+    #             self.click(self.locators.property_type_commercial)
+    #         elif property_type=="Land":
+    #             self.click(self.locators.property_type_land)

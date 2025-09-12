@@ -32,13 +32,15 @@ class RegisterPage(BasePage):
         self.terms_referral=(By.ID,"check")
         self.auto=(By.XPATH,"//input[@id='auto']")
         self.agent=(By.XPATH,"//div//input[@id='agent']")
+        self.sign_in_button = (By.XPATH, "//div//a[@href='#signin']")
 
         
     # fill the signup form for uSer and Agent      
     def signup_form(self,new_email,password):  
         # wait to load page
         time.sleep(3)
-        #self.browser.execute_script('$("#signupModal").modal("show")')    
+        #self.browser.execute_script('$("#signupModal").modal("show")')   
+        self.click(self.sign_in_button)  
         self.run_jquery('$("#signupModal").modal("show")') 
         self.enter_firstname()
         self.enter_lastname()

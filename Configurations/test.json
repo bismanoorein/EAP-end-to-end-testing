@@ -7,6 +7,10 @@
         {
             "email_address": "bisma.test+2025_08_30_13_23_14@gmail.com",
             "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test@gmail.com",
+            "password": "Test123@"
         }
     ],
     "valid_agent_logindetails": [
@@ -16,6 +20,10 @@
         },
         {
             "email_address": "bisma.test+2025_08_30_13_24_22+Agent@gmail.com",
+            "password": "Auto123@"
+        },
+        {
+            "email_address": "bisma.test+2025_09_08_11_59_06+Agent@gmail.com",
             "password": "Auto123@"
         }
     ],
@@ -51,7 +59,6 @@
             "zipcode": "91316",
             "nationality": "United Arab Emirates"
         },
-
         {
             "profile_url": "https://estateagentpower.com/profile",
             "id_proof": "C:\\Users\\dell\\VSCode\\idproof.pdf",

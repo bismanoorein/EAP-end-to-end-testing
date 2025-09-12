@@ -3,7 +3,9 @@ from selenium.webdriver.common.by import By
 class AddPropertyLocators:        
         # Locators of location tab
         cookies=(By.XPATH,"//div/button[@id='cookie-consent-accept']")
-        property_type = (By.ID, "listing-type-residential")
+        prop_residential = (By.ID, "listing-type-residential")
+        prop_commercial=(By.ID,"listing-type-commercial")
+        prop_land=(By.ID,"listing-type-land")
         save_and_next_button=(By.XPATH,"//button[@class='btn-warning  btn btn-rounded' and @id='saveProperty']")
         next_button=(By.XPATH,"//div[@class='mt-5 text-center ']//button[@type='button']")
         id_proof=(By.XPATH,"//input[@class='form-control fileInput' and @name='identity_proof']")
