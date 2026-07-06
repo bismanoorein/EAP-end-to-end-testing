@@ -1,6 +1,11 @@
 from configparser import ConfigParser
+from pathlib import Path
 
-def read_configuration(category,key):
+
+CONFIG_FILE = Path(__file__).resolve().parents[1] / "Configurations" / "config.ini"
+
+
+def read_configuration(category, key):
     config = ConfigParser()
-    config.read("configurations/config.ini")  #path of file
-    return config.get(category,key)
+    config.read(CONFIG_FILE)
+    return config.get(category, key)

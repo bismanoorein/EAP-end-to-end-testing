@@ -1,0 +1,19 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+
+# Test reports and generated outputs
+allure_results/
+Docs/report.html
+Docs/test_results.csv
+Docs/cleaned_urls.json
+cleaned_urls.json
+response_url.txt
+
+# Local environment files
+.env
